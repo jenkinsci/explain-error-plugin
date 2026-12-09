@@ -220,6 +220,58 @@ class FolderExplanationSwitchTest {
         assertTrue(folder.getProperties().get(ExplainErrorFolderProperty.class).isDisableExplanation());
     }
 
+    @Test
+    void whenFoldersMayNotHaveTheirOwnProviderTheGlobalOneAnswers() throws Exception {
+        config.setAllowFolderProviders(false);
+        FakeAIProvider folderProvider = named("Folder Provider");
+        FreeStyleBuild build = failingBuild(folder("own", ownProvider(folderProvider)));
+
+        assertSame(globalProvider, new ErrorExplainer().providerFor(build));
+        try (JenkinsRule.WebClient client = jenkins.createWebClient()) {
+            JSONObject answer = post(client, build, "console-explain-error/explainConsoleError", List.of());
+            assertEquals("success", answer.getString("status"));
+            assertEquals("Global Provider", answer.getString("providerName"));
+        }
+        assertEquals(0, folderProvider.getCallCount());
+        assertEquals(1, globalProvider.getCallCount());
+    }
+
+    @Test
+    void aFolderProviderNoLongerTurnsExplanationOnWhenNotAllowed() throws Exception {
+        config.setEnableExplanation(false);
+        config.setAllowFolderProviders(false);
+        FreeStyleBuild build = failingBuild(folder("own", ownProvider(named("Folder Provider"))));
+
+        assertFalse(enabled(build));
+        config.setAllowFolderProviders(true);
+        assertTrue(enabled(build));
+    }
+
+    @Test
+    void foldersStillTurnExplanationOffWhenNotAllowedTheirOwnProvider() throws Exception {
+        config.setAllowFolderProviders(false);
+
+        assertFalse(enabled(failingBuild(folder("quiet", turnedOff()))));
+    }
+
+    @Test
+    void allowingFolderProvidersIsOnByDefaultAndSavedFromTheForm() throws Exception {
+        assertTrue(config.isAllowFolderProviders());
+
+        config.setAllowFolderProviders(false);
+        jenkins.configRoundtrip();
+        assertFalse(GlobalConfigurationImpl.get().isAllowFolderProviders());
+
+        Folder folder = folder("own", ownProvider(named("Folder Provider")));
+        try (JenkinsRule.WebClient client = jenkins.createWebClient()) {
+            String html = client.getPage(folder, "configure").getWebResponse().getContentAsString();
+            assertTrue(html.contains("An administrator does not allow folders to use their own AI provider"));
+        }
+        jenkins.configRoundtrip(folder);
+        assertNotNull(folder.getProperties().get(ExplainErrorFolderProperty.class).getAiProvider(),
+                "the folder keeps its provider for when it is allowed again");
+    }
+
     private Folder folder(String name, ExplainErrorFolderProperty property) throws IOException {
         Folder folder = jenkins.jenkins.createProject(Folder.class, name);
         folder.addProperty(property);

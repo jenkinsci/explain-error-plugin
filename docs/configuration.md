@@ -11,7 +11,7 @@ folder that sets it), then global.
 
 | Setting | Description | Default |
 |---|---|---|
-| **Enable AI Error Explanation** | Turns the plugin on for every job. A folder with a provider of its own keeps explanation on while this is off | On |
+| **Enable AI Error Explanation** | Turns the plugin on for every job. A folder with a provider of its own keeps explanation on while this is off, unless folders are not allowed their own provider | On |
 | **AI Provider** | The provider, its key, endpoint and model. See [AI Providers](providers.md) for each provider's fields. **Test Configuration** sends a short request and shows a connection diagnostics report when it fails | OpenAI, `gpt-4.1` |
 | **Custom Context** | Additional instructions for the AI, such as links to your knowledge base or how your team handles certain failures. Explanations are short by default (a summary of one or two sentences, up to four resolution steps, up to two best practices); ask here for more or less detail | Empty |
 | **Language** | Language of the explanations, such as `English`, `中文` or `日本語`. The section labels around the explanation follow it for English, Chinese (Simplified and Traditional), Japanese, Spanish, French and German; other languages get English labels | English |
@@ -24,6 +24,7 @@ folder that sets it), then global.
 | **Additional Redaction Patterns** | Regular expressions of your own, one per line, whose matches are masked as well | Empty |
 | **Do not send a log in which something was masked** | When something is masked, nothing is sent and nothing is explained | Off |
 | **Max Automatic Explanations per Hour** | Provider calls per hour for automatic explanations, on top of the request quota | `30` |
+| **Allow folders to use their own AI provider** | Lets a folder send its jobs' logs to a provider of its own. Uncheck it so that every job uses the provider above; folders keep their other settings. See [Folder settings](#folder-settings) | On |
 
 ## Masking secrets
 
@@ -101,6 +102,11 @@ error explanation for this folder** under **Properties** and set:
 Whether a job is explained at all is decided by the nearest folder that turns explanation off or has a provider of its
 own, otherwise by the global setting.
 
+With **Allow folders to use their own AI provider** unchecked in the global configuration, providers set on folders
+are ignored: their jobs use the global provider, and a folder's provider no longer turns explanation on. The folder
+keeps its provider, which is used again once folders are allowed. Its other settings, and turning explanation off,
+still apply.
+
 ## Job settings
 
 A job can opt out of automatic explanation, for example a flaky test job, or opt in while the global toggle is off,
@@ -141,6 +147,7 @@ unclassified:
     #   \b[a-z0-9-]+\.corp\.example\.com\b
     # blockWhenRedacted: false             # Send nothing when something was masked
     # autoExplainMaxPerHour: 30            # Provider calls per hour for automatic explanations
+    # allowFolderProviders: true           # Let folders use their own AI provider
 ```
 
 The folder property is `explainErrorFolder`, with the same fields as the form; `disableExplanation: true` turns

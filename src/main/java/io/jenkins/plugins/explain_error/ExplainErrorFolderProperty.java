@@ -267,7 +267,8 @@ public class ExplainErrorFolderProperty extends AbstractFolderProperty<AbstractF
     }
 
     private boolean providesOwnProvider() {
-        return aiProvider != null && enableExplanation && !disableExplanation;
+        return aiProvider != null && enableExplanation && !disableExplanation
+                && GlobalConfigurationImpl.get().isAllowFolderProviders();
     }
 
     /**
@@ -377,6 +378,10 @@ public class ExplainErrorFolderProperty extends AbstractFolderProperty<AbstractF
         @Override
         public String getDisplayName() {
             return "Explain Error Configuration";
+        }
+
+        public boolean isAllowFolderProviders() {
+            return GlobalConfigurationImpl.get().isAllowFolderProviders();
         }
 
         /**

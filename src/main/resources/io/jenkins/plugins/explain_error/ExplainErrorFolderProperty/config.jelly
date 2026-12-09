@@ -5,6 +5,14 @@
         <f:entry field="disableExplanation">
             <f:checkbox title="Turn off AI error explanation for jobs in this folder"/>
         </f:entry>
+        <j:if test="${!descriptor.allowFolderProviders}">
+            <f:block>
+                <p class="jenkins-!-margin-bottom-1">
+                    An administrator does not allow folders to use their own AI provider: jobs in this folder use the
+                    global provider, whatever is set below.
+                </p>
+            </f:block>
+        </j:if>
         <f:optionalBlock name="providerOverride" title="Use a different AI provider for this folder"
                          checked="${instance.aiProvider != null}"
                          help="${descriptor.getHelpFile('providerOverride')}">

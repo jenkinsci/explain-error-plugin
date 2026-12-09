@@ -55,5 +55,9 @@
           </f:entry>
         </f:optionalBlock>
       </f:optionalBlock>
+      <f:entry field="allowFolderProviders"
+               description="When unchecked, folders cannot send logs to an AI provider of their own: every job uses the provider above. Folders can still set language, custom context, temperature and quota, and turn explanation off.">
+        <f:checkbox title="Allow folders to use their own AI provider" default="true" />
+      </f:entry>
     </f:section>
 </j:jelly>

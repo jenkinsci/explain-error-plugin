@@ -35,6 +35,7 @@ public class GlobalConfigurationImpl extends GlobalConfiguration {
     private transient String apiUrl;
     private transient String model;
     private boolean enableExplanation = true;
+    private boolean allowFolderProviders = true;
     private String customContext;
     private String language;
     private Double temperature;
@@ -199,6 +200,18 @@ public class GlobalConfigurationImpl extends GlobalConfiguration {
     @DataBoundSetter
     public void setRedactSecrets(boolean redactSecrets) {
         this.redactSecrets = redactSecrets;
+    }
+
+    /**
+     * Whether a folder may use an AI provider of its own. When not, every job uses the global provider.
+     */
+    public boolean isAllowFolderProviders() {
+        return allowFolderProviders;
+    }
+
+    @DataBoundSetter
+    public void setAllowFolderProviders(boolean allowFolderProviders) {
+        this.allowFolderProviders = allowFolderProviders;
     }
 
     /**
