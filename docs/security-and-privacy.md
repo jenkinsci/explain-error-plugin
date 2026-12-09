@@ -1,0 +1,77 @@
+# Security and Privacy
+
+Explain Error sends part of a build's log to an AI provider. This page says what leaves Jenkins, where it goes, what
+is kept, and who controls it, for administrators and for the security review before the plugin is installed.
+
+## What is sent
+
+Nothing is sent until an explanation is asked for: by the **Explain Error** button, by an `explainError()` step, or by
+[automatic explanation](auto-explain.md) when an administrator turns it on. Then one request goes to the provider, with:
+
+| What | When |
+|---|---|
+| Log lines of the steps that failed, not the whole console: **Max Log Lines** for automatic explanations, at least 200 for the button, `maxLines` for the step. With **Log Pattern**, only the lines it matches | Always |
+| The **Custom Context** of the global configuration, the folder or the step | When one is set |
+| The names of the failed steps and stages, and the plugin's own instructions in the chosen **Language** | Always |
+| Logs and full names of failed downstream builds, only those that match `downstreamJobPattern` and that the build's user can read | `explainError(collectDownstreamLogs: true)` only |
+| Files from the workspace, each cut to 8,000 bytes, up to `workspaceContextMaxBytes` in all | `explainError(includeWorkspaceContext: true)` only |
+| The log again, to ask for a fix | `explainError(autoFix: true)` only. The repository's files are read and written through the SCM's API and are not sent to the AI provider |
+
+Not sent: credentials, environment variables, build parameters, the rest of the console, artifacts, or anything about
+the controller, unless a step prints them into the failing step's log.
+
+## Masking
+
+Before anything is sent, tokens, keys, private keys, passwords in URLs and values given to keys such as `PASSWORD` or
+`api_key` are replaced with `[REDACTED]`, in the log, the context and the workspace files alike. Credentials bound with
+`withCredentials` are already masked by Jenkins. Add patterns of your own for host names, IP addresses or customer IDs.
+See [Masking secrets](configuration.md#masking-secrets) for the rules.
+
+Masking finds secrets by their shape or their name. A password printed on its own, with nothing to say what it is, is
+sent. If that is not acceptable:
+
+- check **Do not send a log in which something was masked**: when anything is masked, nothing is sent
+- use **Preview what is sent**, next to the Explain Error button, to see the masked lines without sending anything
+- set a **Log Pattern** so that only matching lines leave Jenkins
+
+## Where it goes
+
+Only to the provider and endpoint configured in Jenkins, plus your SCM's API when auto-fix is on. The plugin sends no
+telemetry. Requests go through the Jenkins proxy (**Manage Jenkins → System → HTTP Proxy Configuration**) and respect
+its **No Proxy Host** list; proxy credentials are sent to the proxy only. See [AI Providers](providers.md).
+
+To keep logs inside your network, use a model you host:
+
+- [Ollama](providers.md#ollama) on your own machines
+- [OpenAI Compatible](providers.md#openai-compatible) with an internal gateway such as LiteLLM or OpenWebUI
+- a cloud provider through a private endpoint, such as [AWS Bedrock](providers.md#aws-bedrock) with a VPC endpoint
+
+## What is kept
+
+- **By the provider**: what the provider's terms for API use say. The OpenAI Compatible provider with the Responses
+  API sends `store: false`. Check your provider's data retention and training terms before choosing it.
+- **In Jenkins**: the explanation is saved to the build, next to its log, and anyone who can read the build can read
+  it. Usage metrics count requests per provider and model and hold no log content. At `FINE`, the
+  `io.jenkins.plugins.explain_error.ErrorExplainer` logger records the job, the number of lines sent, the provider and
+  model and how many secrets were masked, not the lines themselves.
+
+## Who controls it
+
+| Who | Can |
+|---|---|
+| Administrators (Overall/Administer) | Choose the global provider and key, masking, quotas and automatic explanation, and whether folders may use a provider of their own |
+| Folder configurators (Job/Configure on the folder) | Turn explanation off for the folder; set its language, context, temperature and quota; and, when allowed, choose a provider of its own |
+| Users who can build the job (Job/Build) | Ask for a new explanation with the Explain Error button |
+| Users who can read the build (Job/Read) | Read a saved explanation and use **Preview what is sent** |
+| Pipeline authors | Call `explainError()` with their own options, including workspace files and downstream logs |
+
+Folders can use a provider of their own by default. To make every job use the provider you approved, uncheck
+**Allow folders to use their own AI provider** in the global configuration. See
+[Folder settings](configuration.md#folder-settings).
+
+To turn the plugin off entirely, uncheck **Enable AI Error Explanation** and **Allow folders to use their own AI
+provider**, or uninstall it.
+
+## Reporting a vulnerability
+
+Follow the [Jenkins security process](https://www.jenkins.io/security/#reporting-vulnerabilities).
