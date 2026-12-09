@@ -25,7 +25,7 @@ through a long console to find the one line that matters.
   LangGraph Platform, Microsoft Foundry, Ollama, OpenAI, OpenAI Compatible (LiteLLM, OpenWebUI and other gateways) and
   Qwen, including private endpoints, company gateways and models you host yourself
 - **Secrets masked before sending**: tokens, keys and passwords in the log are replaced with `[REDACTED]`, with
-  patterns of your own and a preview of what is sent. See [Masking secrets](docs/configuration.md#masking-secrets)
+  patterns of your own and a preview of what is sent. See [Security and Privacy](docs/security-and-privacy.md)
 - **Folder settings**, so each team can use its own provider, language and instructions
 - **Request quotas and usage metrics** to keep provider costs in check
 - **AI auto-fix** *(experimental)*: opens a pull request on GitHub, GitLab or Bitbucket with a proposed fix
@@ -141,6 +141,7 @@ the supported SCM services and the files it may change.
 | [Automatic Explanation](docs/auto-explain.md) | Explaining every failed build, its limits and per-job overrides |
 | [AI Provider Call Quotas](docs/usage-quota.md) | Request quotas, metrics and dashboards |
 | [AI Auto-Fix](docs/auto-fix.md) | Pull requests with AI-proposed fixes |
+| [Security and Privacy](docs/security-and-privacy.md) | What is sent to the AI provider, what is kept, and who controls it |
 
 ## Troubleshooting
 
