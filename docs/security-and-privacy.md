@@ -59,18 +59,18 @@ To keep logs inside your network, use a model you host:
 
 | Who | Can |
 |---|---|
-| Administrators (Overall/Administer) | Choose the global provider and key, masking, quotas and automatic explanation, and whether folders may use a provider of their own |
-| Folder configurators (Job/Configure on the folder) | Turn explanation off for the folder; set its language, context, temperature and quota; and, when allowed, choose a provider of its own |
+| Administrators (Overall/Administer) | Choose the global provider and key, masking, quotas and automatic explanation |
+| Folder configurators (Job/Configure on the folder) | Turn explanation off for the folder; set its language, context, temperature and quota; and choose a provider of its own |
 | Users who can build the job (Job/Build) | Ask for a new explanation with the Explain Error button |
 | Users who can read the build (Job/Read) | Read a saved explanation and use **Preview what is sent** |
 | Pipeline authors | Call `explainError()` with their own options, including workspace files and downstream logs |
 
-Folders can use a provider of their own by default. To make every job use the provider you approved, uncheck
-**Allow folders to use their own AI provider** in the global configuration. See
-[Folder settings](configuration.md#folder-settings).
+A folder's provider is used for its jobs and keeps explanation on for them even while it is off globally. To make
+every job use the provider you approved, give Job/Configure on folders only to people you trust with that choice: they
+can also change the folder's jobs, and so what their builds print and send.
 
-To turn the plugin off entirely, uncheck **Enable AI Error Explanation** and **Allow folders to use their own AI
-provider**, or uninstall it.
+To turn the plugin off entirely, uncheck **Enable AI Error Explanation** and turn it off on the folders that have a
+provider of their own, or uninstall it.
 
 ## Reporting a vulnerability
 
