@@ -61,17 +61,18 @@ class ConsoleToolbarTest {
             client.waitForBackgroundJavaScript(10_000);
             DomNode download = page.querySelector("a[href='consoleText'][download]");
             assertNotNull(download, "the console page should have its download link");
-            DomNode button = page.querySelector(".explain-error-btn");
-            assertNotNull(button);
-            assertEquals(download.getParentNode(), button.getParentNode());
+            DomNode split = page.querySelector(".eep-split");
+            assertNotNull(split.querySelector(".explain-error-btn"));
+            assertEquals(download.getParentNode(), split.getParentNode());
 
             // The same toolbar as a translated Jenkins renders it, and the button placed again
-            page.executeJavaScript("document.querySelector('.explain-error-btn').remove();"
+            page.executeJavaScript("document.querySelectorAll('.eep-split, .explain-error-agent-btn')"
+                    + ".forEach(function (e) { e.remove(); });"
                     + "document.querySelectorAll('.jenkins-app-bar__controls a, .jenkins-app-bar__controls button')"
                     + ".forEach(function (e) { e.textContent = 'ダウンロード'; });"
                     + "addExplainErrorButton();");
 
-            DomNode placedAgain = page.querySelector(".explain-error-btn");
+            DomNode placedAgain = page.querySelector(".eep-split");
             assertNotNull(placedAgain);
             assertEquals(download.getParentNode(), placedAgain.getParentNode(),
                     "the button belongs with the console page's own buttons, not above the log");

@@ -21,7 +21,6 @@ import org.htmlunit.HttpMethod;
 import org.htmlunit.Page;
 import org.htmlunit.WebRequest;
 import org.htmlunit.WebResponse;
-import org.htmlunit.html.HtmlElement;
 import org.htmlunit.html.HtmlPage;
 import org.jenkinsci.plugins.workflow.cps.CpsFlowDefinition;
 import org.jenkinsci.plugins.workflow.job.WorkflowJob;
@@ -61,9 +60,10 @@ class RedactionTest {
         String sent = provider.getLastErrorLogs();
         assertFalse(sent.contains("hunter2hunter2") || sent.contains(AWS_KEY_ID), sent);
         assertTrue(sent.contains("DB_PASSWORD=[REDACTED]") && sent.contains("BUILD FAILED"), sent);
-        jenkins.assertLogContains("Masked 2 secrets in what is sent to the AI provider.", run);
+        // Each secret twice: in the command the step ran, in the step's header, and in its log
+        jenkins.assertLogContains("Masked 4 secrets in what is sent to the AI provider.", run);
         ErrorExplanationAction action = run.getAction(ErrorExplanationAction.class);
-        assertEquals(2, action.getRedactedCount());
+        assertEquals(4, action.getRedactedCount());
     }
 
     @Test
@@ -234,16 +234,16 @@ class RedactionTest {
     }
 
     @Test
-    void thePreviewButtonOnTheConsoleOpensThePreview() throws Exception {
+    void thePreviewItemOnTheConsoleOpensThePreview() throws Exception {
         FreeStyleBuild build = leakyFreestyleBuild();
 
         try (JenkinsRule.WebClient client = jenkins.createWebClient()) {
             HtmlPage console = client.getPage(build, "console");
             client.waitForBackgroundJavaScript(10_000);
-            HtmlElement button = console.querySelector("form.explain-error-preview button");
-            assertNotNull(button, "the console page has the preview button");
+            assertNotNull(console.querySelector(".eep-split .eep-more"), "the preview is behind Explain Error's arrow");
 
-            button.click();
+            // What the dropdown's Preview what is sent item runs
+            console.executeJavaScript("openPreview(document.getElementById('explain-error-container'))");
             client.waitForBackgroundJavaScript(5_000);
 
             String preview = client.getTopLevelWindows().stream()

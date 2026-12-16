@@ -58,8 +58,8 @@ function checkBuildStatus(callback) {
 // explanation: what the server says the build has now ("ready", "pending" or "none"). The page
 // may have been rendered while the build was still running, so this wins over its own markup.
 function addExplainErrorButton(explanation) {
-  // Check if button already exists to prevent duplicates
-  if (document.querySelector('.explain-error-btn')) {
+  // Check if the buttons already exist to prevent duplicates
+  if (document.querySelector('.explain-error-btn, .explain-error-agent-btn')) {
     return;
   }
 
@@ -101,41 +101,34 @@ function addExplainErrorButton(explanation) {
   }
 
   const container = document.getElementById('explain-error-container');
-  const providerName = container.dataset.providerName;
   const hasExplanation = container.dataset.hasExplanation === 'true';
   const enabled = container.dataset.pluginEnabled === 'true';
+  const agentContext = container.dataset.agentContext === 'true';
   const state = explanation || (hasExplanation ? 'ready' : 'none');
-  if (!enabled && state === 'none') {
+  const buttons = toolbarButtons(container, enabled || state !== 'none', enabled, agentContext);
+  if (buttons.length === 0) {
       return;
   }
-  const explainBtn = createButton(container.dataset.labelExplain, 'jenkins-button explain-error-btn',
-    openExplanation, providerName);
-
-  const previewLink = enabled ? createPreviewLink(container) : null;
-
-  // If we found the button container, add our button there
+  // If we found the button container, add our buttons there
   if (buttonContainer) {
-    buttonContainer.insertBefore(explainBtn, buttonContainer.firstChild);
-    if (previewLink) {
-      explainBtn.after(previewLink);
-    }
+    const first = buttonContainer.firstChild;
+    buttons.forEach(button => buttonContainer.insertBefore(button, first));
     Behaviour.applySubtree(buttonContainer, true);
   } else {
     // Fallback: create a simple container above console output
-    const container = document.createElement('div');
-    container.className = 'explain-error-container';
-    container.style.marginBottom = '10px';
-    container.appendChild(explainBtn);
-    if (previewLink) {
-      container.appendChild(previewLink);
-    }
-    consoleOutput.parentNode.insertBefore(container, consoleOutput);
-    Behaviour.applySubtree(container, true);
+    const box = document.createElement('div');
+    box.className = 'explain-error-container';
+    box.style.marginBottom = '10px';
+    buttons.forEach(button => box.appendChild(button));
+    consoleOutput.parentNode.insertBefore(box, consoleOutput);
+    Behaviour.applySubtree(box, true);
   }
 
-  setButtonState(state);
-  if (state === 'pending') {
-    waitForPendingExplanation();
+  if (document.querySelector('.explain-error-btn')) {
+    setButtonState(state);
+    if (state === 'pending') {
+      waitForPendingExplanation();
+    }
   }
 }
 
@@ -148,12 +141,13 @@ function setButtonState(state) {
   }
   const labels = document.getElementById('explain-error-container').dataset;
   btn.disabled = state === 'pending';
+  const label = btn.querySelector('.eep-label') || btn;
   if (state === 'ready') {
-    btn.textContent = labels.labelShow;
+    label.textContent = labels.labelShow;
   } else if (state === 'pending') {
-    btn.textContent = labels.labelPending;
+    label.textContent = labels.labelPending;
   } else {
-    btn.textContent = labels.labelExplain;
+    label.textContent = labels.labelExplain;
   }
 }
 
@@ -181,9 +175,40 @@ function openExplanation() {
   sendExplainRequest(false);
 }
 
+// Explain Error with the other actions behind its arrow, in core's split button and dropdown. Without a
+// provider and an explanation, Copy for AI agent is the only action and stands alone.
+function toolbarButtons(container, explain, preview, agent) {
+  const template = document.getElementById('eep-toolbar-template');
+  if (!explain) {
+    return agent ? [createAgentButton(container, template)] : [];
+  }
+  const explainBtn = createButton(container.dataset.labelExplain, 'jenkins-button explain-error-btn',
+    openExplanation, container.dataset.providerName);
+  withIcon(explainBtn, template, '.eep-icon-explain');
+  if (!template || !(agent || preview)) {
+    return [explainBtn];
+  }
+  const split = template.content.querySelector('.eep-split').cloneNode(true);
+  split.insertBefore(explainBtn, split.firstChild);
+  return [split];
+}
+
+// Puts the template's icon in front of the label, which setButtonState changes
+function withIcon(button, template, iconSelector) {
+  const icon = template && template.content.querySelector(iconSelector + ' svg');
+  const label = document.createElement('span');
+  label.className = 'eep-label';
+  label.textContent = button.textContent;
+  button.textContent = '';
+  if (icon) {
+    button.appendChild(icon.cloneNode(true));
+  }
+  button.appendChild(label);
+}
+
 // Opens, in a new tab, the text a new explanation would send to the provider, after masking. The preview
-// takes a POST with the crumb, so it is a form.
-function createPreviewLink(container) {
+// takes a POST with the crumb, so a form is submitted.
+function openPreview(container) {
   const form = document.createElement('form');
   const rootURL = document.head.getAttribute("data-rooturl");
   form.method = 'post';
@@ -191,16 +216,89 @@ function createPreviewLink(container) {
   form.target = '_blank';
   form.rel = 'noopener';
   // no-json: Jenkins adds a json field to a form it sees; the preview takes none
-  form.className = 'explain-error-preview no-json';
-  form.style.display = 'contents';
+  form.className = 'explain-error-preview no-json jenkins-hidden';
   crumb.appendToForm(form);
+  document.body.appendChild(form);
+  form.submit();
+  form.remove();
+}
+
+// Copies the failed build, written up for a coding agent, to the clipboard. No AI provider is called.
+function createAgentButton(container, template) {
   const button = document.createElement('button');
-  button.type = 'submit';
-  button.className = 'jenkins-button jenkins-button--tertiary';
-  button.textContent = container.dataset.labelPreview;
-  button.setAttribute('tooltip', container.dataset.tooltipPreview);
-  form.appendChild(button);
-  return form;
+  button.type = 'button';
+  button.className = 'jenkins-button explain-error-agent-btn';
+  button.textContent = container.dataset.labelAgent;
+  withIcon(button, template, '.eep-icon-agent');
+  button.setAttribute('tooltip', container.dataset.tooltipAgent);
+  button.addEventListener('click', () => copyForAgent(container));
+  return button;
+}
+
+// The dropdown's items are made by core each time it opens
+document.addEventListener('click', function (event) {
+  const item = event.target.closest && event.target.closest('.eep-agent-item, .eep-preview-item');
+  if (!item) {
+    return;
+  }
+  event.preventDefault();
+  const more = document.querySelector('.eep-more');
+  if (more && more._tippy) {
+    more._tippy.hide();
+  }
+  const container = document.getElementById('explain-error-container');
+  if (item.classList.contains('eep-agent-item')) {
+    copyForAgent(container);
+  } else {
+    openPreview(container);
+  }
+});
+
+function fetchAgentContext(container) {
+  const rootURL = document.head.getAttribute('data-rooturl');
+  return fetch(rootURL + '/' + container.dataset.runUrl + 'console-explain-error/agentContext', {
+    method: 'POST',
+    headers: crumb.wrap({ 'Content-Type': 'application/x-www-form-urlencoded' }),
+    body: ''
+  }).then(response => response.text().then(text => {
+    if (!response.ok) {
+      throw new Error(text || response.statusText);
+    }
+    return text;
+  }));
+}
+
+function copyForAgent(container) {
+  const copied = () => notificationBar.show(container.dataset.labelAgentCopied, notificationBar.SUCCESS);
+  const failed = error => notificationBar.show(
+    container.dataset.labelAgentFailed.replace('{0}', error.message), notificationBar.ERROR);
+  // The clipboard takes the text while it is still being fetched, so that the click still counts as the
+  // user's own. Where there is no clipboard (a Jenkins served over plain HTTP) or it refuses, the text is
+  // shown to be copied by hand.
+  if (window.isSecureContext && navigator.clipboard && window.ClipboardItem) {
+    let text = null;
+    const blob = fetchAgentContext(container).then(fetched => {
+      text = fetched;
+      return new Blob([fetched], { type: 'text/plain' });
+    });
+    navigator.clipboard.write([new ClipboardItem({ 'text/plain': blob })])
+      .then(copied)
+      .catch(() => blob.then(() => showAgentContext(container, text), failed));
+    return;
+  }
+  fetchAgentContext(container).then(text => showAgentContext(container, text), failed);
+}
+
+function showAgentContext(container, text) {
+  // Core's own copy pattern, rendered by Jelly in a template: its copy button reads the text at click
+  // time, and disables itself with an explanation on plain HTTP, where the text is copied by hand
+  const content = document.getElementById('eep-agent-template').content.firstElementChild.cloneNode(true);
+  content.querySelector('pre').textContent = text;
+  // Jenkins makes a dialog at least 450px wide, wider than a phone
+  dialog.modal(content, { title: container.dataset.labelAgentDialog, maxWidth: '960px',
+    minWidth: 'min(450px, calc(100vw - 2rem))' });
+  // dialog.modal does not run behaviours on its content; the copy button needs them for its click handler
+  Behaviour.applySubtree(content, true);
 }
 
 function createButton(text, className, onClick, providerName) {
