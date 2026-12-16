@@ -70,7 +70,7 @@ Open the console of a failed build and click **Explain Error**. The explanation 
 at the top: a title that names the root cause, a summary, the steps to fix it, the log lines where it failed and, when
 there are any, practices that would have prevented it. It reads up to 200 lines of the steps that failed, or the global
 **Max Log Lines** when that is higher, and only the lines the global **Log Pattern** matches when one is set.
-**Preview what is sent**, next to the button, shows those lines as the provider would get them, with secrets masked,
+**Preview what is sent**, in the menu of the arrow next to the button, shows those lines as the provider would get them, with secrets masked,
 without sending anything.
 
 Once a build has an explanation, the button reads **Show explanation**, and the card says when the explanation was
@@ -87,7 +87,8 @@ A coding agent such as Claude Code or Codex can fix what an explanation only des
 checkout of the repository: it reads the code, runs the command that failed and changes what is wrong. What it lacks is
 the failure, which is in Jenkins, often behind a login or on a network the agent cannot reach.
 
-On the console page of a failed build, **Copy for AI agent** copies the failure, written up for the agent:
+On the console page of a failed build, **Copy for AI agent** copies the failure, written up for the agent. It is in
+the menu of the arrow next to Explain Error, or the button itself where no provider is configured:
 
 - the build, its result, and where its code came from: repository, branch, commit and, for a multibranch pull
   request, the pull request

@@ -79,7 +79,7 @@ masking: when anything is masked, in the log or in the context, nothing is sent 
 explanation leaves the build without one, saying why at `FINE` in the system log. Usage metrics count these requests
 as `blocked`.
 
-**Preview what is sent**, next to the Explain Error button on the console page, shows as plain text the log lines a
+**Preview what is sent**, in the menu of the arrow next to the Explain Error button on the console page, shows as plain text the log lines a
 new explanation would send, masked, without sending anything or using the quota. Anyone who can read the build's log
 can open it. The Custom Context is sent with those lines and masked with them; the preview counts what is masked in
 it and whether that would stop the request, but does not show it.

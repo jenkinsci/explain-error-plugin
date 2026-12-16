@@ -1,5 +1,5 @@
 <?jelly escape-by-default='true'?>
-<j:jelly xmlns:j="jelly:core" xmlns:st="jelly:stapler" xmlns:l="/lib/layout">
+<j:jelly xmlns:j="jelly:core" xmlns:st="jelly:stapler" xmlns:l="/lib/layout" xmlns:dd="/lib/layout/dropdowns">
   <st:documentation>
     The card an explanation is requested from and shown in: spinner, failure with a way to try again,
     the explanation itself and the controls to re-explain or close. explain-error-footer.js drives it;
@@ -90,6 +90,23 @@
         </div>
       </j:if>
     </l:card>
+    <j:if test="${attrs.surface == 'console'}">
+      <!-- The console toolbar: one split button, its other actions in core's dropdown -->
+      <template id="eep-toolbar-template">
+        <div class="jenkins-split-button eep-split">
+          <l:overflowButton icon="symbol-chevron-down-outline plugin-ionicons-api" tooltip="${%More actions}" clazz="eep-more">
+            <j:if test="${attrs.agentContext == true}">
+              <dd:item icon="symbol-copy-outline plugin-ionicons-api" text="${%Copy for AI agent}" clazz="eep-agent-item"/>
+            </j:if>
+            <j:if test="${attrs.enabled}">
+              <dd:item icon="symbol-eye-outline plugin-ionicons-api" text="${%Preview what is sent}" clazz="eep-preview-item"/>
+            </j:if>
+          </l:overflowButton>
+        </div>
+        <span class="eep-icon-explain"><l:icon src="symbol-sparkles-outline plugin-ionicons-api"/></span>
+        <span class="eep-icon-agent"><l:icon src="symbol-copy-outline plugin-ionicons-api"/></span>
+      </template>
+    </j:if>
     <j:if test="${attrs.agentContext == true}">
       <!-- The fallback where the clipboard did not take the context: core's copy button next to the text,
            disabled by core itself on plain HTTP, where the text is selected and copied by hand -->

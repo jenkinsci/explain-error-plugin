@@ -26,6 +26,7 @@ import org.eclipse.jgit.lib.ObjectId;
 import org.htmlunit.HttpMethod;
 import org.htmlunit.Page;
 import org.htmlunit.WebRequest;
+import org.htmlunit.html.DomNode;
 import org.htmlunit.html.HtmlElement;
 import org.htmlunit.html.HtmlPage;
 import org.jenkinsci.plugins.workflow.cps.CpsFlowDefinition;
@@ -211,7 +212,7 @@ class AgentContextTest {
     }
 
     @Test
-    void withAProviderBothButtonsAreThere() throws Exception {
+    void withAProviderCopyForAiAgentIsBehindExplainErrorsArrow() throws Exception {
         GlobalConfigurationImpl.get().setAiProvider(new FakeAIProvider());
         jenkins.jenkins.setAuthorizationStrategy(new MockAuthorizationStrategy()
                 .grant(Jenkins.READ, Item.READ, Item.BUILD).everywhere().to("builder"));
@@ -220,11 +221,20 @@ class AgentContextTest {
         try (JenkinsRule.WebClient client = jenkins.createWebClient().login("builder")) {
             HtmlPage console = client.getPage(build, "console");
             client.waitForBackgroundJavaScript(10_000);
-            HtmlElement explain = console.querySelector(".explain-error-btn");
-            HtmlElement agent = console.querySelector(".explain-error-agent-btn");
-            assertNotNull(explain);
-            assertNotNull(agent);
-            assertEquals(explain.getParentNode(), agent.getParentNode(), "both are in the console's toolbar");
+            DomNode split = console.querySelector(".eep-split");
+            assertNotNull(split, "Explain Error is a split button");
+            assertNotNull(split.querySelector(".explain-error-btn"));
+            assertNotNull(split.querySelector(".eep-more[data-dropdown]"), "core's dropdown holds the other actions");
+            assertNull(console.querySelector(".explain-error-agent-btn"), "no separate button");
+            String items = console.executeJavaScript("Array.from(document.querySelector('.eep-split template')"
+                    + ".content.querySelectorAll('[data-dropdown-clazz]')).map(t => t.dataset.dropdownClazz).join()")
+                    .getJavaScriptResult().toString();
+            assertEquals("eep-agent-item,eep-preview-item", items);
+
+            // The item copies as the standalone button does
+            console.executeJavaScript("copyForAgent(document.getElementById('explain-error-container'))");
+            client.waitForBackgroundJavaScript(5_000);
+            assertNotNull(console.querySelector("pre.eep-agent-context"), "the text is shown in a dialog");
         }
     }
 

@@ -31,7 +31,7 @@ Masking finds secrets by their shape or their name. A password printed on its ow
 sent. If that is not acceptable:
 
 - check **Do not send a log in which something was masked**: when anything is masked, nothing is sent
-- use **Preview what is sent**, next to the Explain Error button, to see the masked lines without sending anything
+- use **Preview what is sent**, in the menu next to the Explain Error button, to see the masked lines without sending anything
 - set a **Log Pattern** so that only matching lines leave Jenkins
 
 ## Where it goes

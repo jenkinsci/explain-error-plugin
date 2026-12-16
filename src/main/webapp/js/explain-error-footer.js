@@ -101,22 +101,14 @@ function addExplainErrorButton(explanation) {
   }
 
   const container = document.getElementById('explain-error-container');
-  const providerName = container.dataset.providerName;
   const hasExplanation = container.dataset.hasExplanation === 'true';
   const enabled = container.dataset.pluginEnabled === 'true';
   const agentContext = container.dataset.agentContext === 'true';
   const state = explanation || (hasExplanation ? 'ready' : 'none');
-  // Explain Error asks the provider, or shows what it said; Copy for AI agent needs no provider
-  const explainBtn = enabled || state !== 'none'
-    ? createButton(container.dataset.labelExplain, 'jenkins-button explain-error-btn', openExplanation,
-      providerName)
-    : null;
-  const buttons = [explainBtn, agentContext ? createAgentButton(container) : null,
-    enabled ? createPreviewLink(container) : null].filter(Boolean);
+  const buttons = toolbarButtons(container, enabled || state !== 'none', enabled, agentContext);
   if (buttons.length === 0) {
       return;
   }
-
   // If we found the button container, add our buttons there
   if (buttonContainer) {
     const first = buttonContainer.firstChild;
@@ -132,7 +124,7 @@ function addExplainErrorButton(explanation) {
     Behaviour.applySubtree(box, true);
   }
 
-  if (explainBtn) {
+  if (document.querySelector('.explain-error-btn')) {
     setButtonState(state);
     if (state === 'pending') {
       waitForPendingExplanation();
@@ -149,12 +141,13 @@ function setButtonState(state) {
   }
   const labels = document.getElementById('explain-error-container').dataset;
   btn.disabled = state === 'pending';
+  const label = btn.querySelector('.eep-label') || btn;
   if (state === 'ready') {
-    btn.textContent = labels.labelShow;
+    label.textContent = labels.labelShow;
   } else if (state === 'pending') {
-    btn.textContent = labels.labelPending;
+    label.textContent = labels.labelPending;
   } else {
-    btn.textContent = labels.labelExplain;
+    label.textContent = labels.labelExplain;
   }
 }
 
@@ -182,9 +175,40 @@ function openExplanation() {
   sendExplainRequest(false);
 }
 
+// Explain Error with the other actions behind its arrow, in core's split button and dropdown. Without a
+// provider and an explanation, Copy for AI agent is the only action and stands alone.
+function toolbarButtons(container, explain, preview, agent) {
+  const template = document.getElementById('eep-toolbar-template');
+  if (!explain) {
+    return agent ? [createAgentButton(container, template)] : [];
+  }
+  const explainBtn = createButton(container.dataset.labelExplain, 'jenkins-button explain-error-btn',
+    openExplanation, container.dataset.providerName);
+  withIcon(explainBtn, template, '.eep-icon-explain');
+  if (!template || !(agent || preview)) {
+    return [explainBtn];
+  }
+  const split = template.content.querySelector('.eep-split').cloneNode(true);
+  split.insertBefore(explainBtn, split.firstChild);
+  return [split];
+}
+
+// Puts the template's icon in front of the label, which setButtonState changes
+function withIcon(button, template, iconSelector) {
+  const icon = template && template.content.querySelector(iconSelector + ' svg');
+  const label = document.createElement('span');
+  label.className = 'eep-label';
+  label.textContent = button.textContent;
+  button.textContent = '';
+  if (icon) {
+    button.appendChild(icon.cloneNode(true));
+  }
+  button.appendChild(label);
+}
+
 // Opens, in a new tab, the text a new explanation would send to the provider, after masking. The preview
-// takes a POST with the crumb, so it is a form.
-function createPreviewLink(container) {
+// takes a POST with the crumb, so a form is submitted.
+function openPreview(container) {
   const form = document.createElement('form');
   const rootURL = document.head.getAttribute("data-rooturl");
   form.method = 'post';
@@ -192,28 +216,43 @@ function createPreviewLink(container) {
   form.target = '_blank';
   form.rel = 'noopener';
   // no-json: Jenkins adds a json field to a form it sees; the preview takes none
-  form.className = 'explain-error-preview no-json';
-  form.style.display = 'contents';
+  form.className = 'explain-error-preview no-json jenkins-hidden';
   crumb.appendToForm(form);
-  const button = document.createElement('button');
-  button.type = 'submit';
-  button.className = 'jenkins-button jenkins-button--tertiary';
-  button.textContent = container.dataset.labelPreview;
-  button.setAttribute('tooltip', container.dataset.tooltipPreview);
-  form.appendChild(button);
-  return form;
+  document.body.appendChild(form);
+  form.submit();
+  form.remove();
 }
 
 // Copies the failed build, written up for a coding agent, to the clipboard. No AI provider is called.
-function createAgentButton(container) {
+function createAgentButton(container, template) {
   const button = document.createElement('button');
   button.type = 'button';
   button.className = 'jenkins-button explain-error-agent-btn';
   button.textContent = container.dataset.labelAgent;
+  withIcon(button, template, '.eep-icon-agent');
   button.setAttribute('tooltip', container.dataset.tooltipAgent);
   button.addEventListener('click', () => copyForAgent(container));
   return button;
 }
+
+// The dropdown's items are made by core each time it opens
+document.addEventListener('click', function (event) {
+  const item = event.target.closest && event.target.closest('.eep-agent-item, .eep-preview-item');
+  if (!item) {
+    return;
+  }
+  event.preventDefault();
+  const more = document.querySelector('.eep-more');
+  if (more && more._tippy) {
+    more._tippy.hide();
+  }
+  const container = document.getElementById('explain-error-container');
+  if (item.classList.contains('eep-agent-item')) {
+    copyForAgent(container);
+  } else {
+    openPreview(container);
+  }
+});
 
 function fetchAgentContext(container) {
   const rootURL = document.head.getAttribute('data-rooturl');
