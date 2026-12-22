@@ -8,19 +8,16 @@ import java.io.IOException;
 import java.io.OutputStream;
 import java.nio.charset.Charset;
 import java.nio.charset.StandardCharsets;
-import java.util.ArrayDeque;
-import java.util.ArrayList;
-import java.util.Deque;
 import java.util.List;
 import java.util.regex.Pattern;
 
 /**
- * Reads the lines of a build or step log that are sent to the AI provider: the last ones, at most
- * {@code maxLines} of them, or with a pattern the last lines it matches. Jenkins annotations and
- * terminal colour codes are taken out, and a very long line is cut short.
+ * Reads the lines of a build or step log that are sent to the AI provider: at most {@code maxLines} from the
+ * end of the log and around its errors, see {@link LogExcerpt}, or with a pattern the last lines it matches.
+ * Jenkins annotations and terminal colour codes are taken out, and a very long line is cut short.
  * <p>
- * Memory stays bounded whatever the size of the log: without a pattern only the end of the log is
- * read, and with one the log is read through once, line by line, keeping no more lines than asked for.
+ * Memory stays bounded whatever the size of the log: it is read through once, line by line, keeping little
+ * more than the lines asked for.
  */
 final class LogLines {
 
@@ -32,12 +29,8 @@ final class LogLines {
     /** The most bytes of one line that are looked at; the rest of the line is skipped as it is read. */
     private static final int MAX_RAW_LINE_LENGTH = 64 * 1024;
 
-    /** How much of the end of a log is read first, per line asked for. Read again from further back if short. */
-    private static final long BYTES_PER_LINE = 256;
-
-    private static final long MIN_TAIL_BYTES = 8 * 1024;
-
-    private static final long MAX_TAIL_BYTES = 16L * 1024 * 1024;
+    /** How much of the end of a log is searched for errors, which takes a few seconds for a log this long. */
+    private static final long MAX_SEARCHED_BYTES = 32L * 1024 * 1024;
 
     /** Terminal escape sequences: colours and cursor moves (CSI), titles and links (OSC), and the rest. */
     private static final Pattern ANSI_ESCAPE =
@@ -50,44 +43,32 @@ final class LogLines {
      * @param text     the log
      * @param maxLines the most lines to return
      * @param pattern  when set, only lines it finds a match in count
-     * @return the last {@code maxLines} lines of the log, or of the lines {@code pattern} matches, oldest first
+     * @return the lines to send, oldest first
      */
     static List<String> read(AnnotatedLargeText<?> text, int maxLines, @CheckForNull Pattern pattern)
             throws IOException {
-        return read(text, StandardCharsets.UTF_8, maxLines, pattern);
+        return excerpt(text, StandardCharsets.UTF_8, maxLines, pattern).take(maxLines);
     }
 
     /**
+     * As {@link #read}, for a caller that decides how many lines to take once it knows how many there are.
+     *
      * @param charset what the log is written in
-     * @see #read(AnnotatedLargeText, int, Pattern)
      */
-    static List<String> read(AnnotatedLargeText<?> text, Charset charset, int maxLines,
-                             @CheckForNull Pattern pattern) throws IOException {
+    static LogExcerpt excerpt(AnnotatedLargeText<?> text, Charset charset, int maxLines,
+                               @CheckForNull Pattern pattern) throws IOException {
+        LogExcerpt excerpt = new LogExcerpt(maxLines, pattern == null);
         long length = text.length();
         if (maxLines <= 0 || length <= 0) {
-            return List.of();
+            return excerpt;
         }
-        if (pattern != null) {
-            Collector collector = new Collector(charset, maxLines, pattern, false);
-            if (text.writeRawLogTo(0, collector) <= 0) {
-                return List.of();
-            }
-            return collector.finish();
+        long start = pattern == null ? Math.max(0, length - MAX_SEARCHED_BYTES) : 0;
+        // Reading from the middle of the log starts in the middle of a line, which is left out
+        Collector collector = new Collector(charset, excerpt, pattern, start > 0);
+        if (text.writeRawLogTo(start, collector) > start) {
+            collector.finish();
         }
-        long window = Math.min(length, Math.max(MIN_TAIL_BYTES, maxLines * BYTES_PER_LINE));
-        while (true) {
-            long start = length - window;
-            // Reading from the middle of the log starts in the middle of a line, which is left out
-            Collector collector = new Collector(charset, maxLines, null, start > 0);
-            if (text.writeRawLogTo(start, collector) <= start) {
-                return List.of();
-            }
-            List<String> lines = collector.finish();
-            if (lines.size() >= maxLines || start == 0 || window >= MAX_TAIL_BYTES) {
-                return lines;
-            }
-            window = Math.min(length, Math.min(MAX_TAIL_BYTES, window * 4));
-        }
+        return excerpt;
     }
 
     /** One line as it is sent: without annotations, colours or what a carriage return wrote over. */
@@ -113,22 +94,21 @@ final class LogLines {
     }
 
     /**
-     * Takes the log as it is written, byte by byte, and keeps the last lines that count. Lines are split on
+     * Takes the log as it is written, byte by byte, and hands on the lines that count. Lines are split on
      * the newline byte, which UTF-8 never uses inside a character, and decoded one by one.
      */
     private static final class Collector extends OutputStream {
 
         private final Charset charset;
-        private final int maxLines;
+        private final LogExcerpt excerpt;
         @CheckForNull
         private final Pattern pattern;
-        private final Deque<String> lines = new ArrayDeque<>();
         private final ByteArrayOutputStream current = new ByteArrayOutputStream();
         private boolean skipFirstLine;
 
-        Collector(Charset charset, int maxLines, @CheckForNull Pattern pattern, boolean skipFirstLine) {
+        Collector(Charset charset, LogExcerpt excerpt, @CheckForNull Pattern pattern, boolean skipFirstLine) {
             this.charset = charset;
-            this.maxLines = maxLines;
+            this.excerpt = excerpt;
             this.pattern = pattern;
             this.skipFirstLine = skipFirstLine;
         }
@@ -169,20 +149,16 @@ final class LogLines {
             } else {
                 String line = clean(current.toString(charset));
                 if (pattern == null || pattern.matcher(line).find()) {
-                    lines.addLast(line);
-                    if (lines.size() > maxLines) {
-                        lines.removeFirst();
-                    }
+                    excerpt.add(line);
                 }
             }
             current.reset();
         }
 
-        List<String> finish() {
+        void finish() {
             if (current.size() > 0) {
                 endLine();
             }
-            return new ArrayList<>(lines);
         }
     }
 }

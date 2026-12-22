@@ -21,7 +21,7 @@
           <f:number clazz="setting-input" min="1" default="100" />
         </f:entry>
         <f:entry title="Log Pattern" field="logPattern"
-                 description="Optional regular expression, matched without regard to case. Only the log lines it matches are sent, searched for in the whole log of each failing step; when it matches nothing, the last lines are sent as they are. Applies to automatic explanations, the Explain Error button and explainError() steps that set no logPattern of their own.">
+                 description="Optional regular expression, matched without regard to case. Only the log lines it matches are sent, searched for in the whole log of each failing step; when it matches nothing, the lines are picked as without a pattern. Applies to automatic explanations, the Explain Error button and explainError() steps that set no logPattern of their own.">
           <f:textbox />
         </f:entry>
         <f:entry field="redactSecrets"
