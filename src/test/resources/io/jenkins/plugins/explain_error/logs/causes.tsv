@@ -1,0 +1,12 @@
+# log	part of the line that says why the build failed	whether the last 100 lines contain it
+cpp/cmake-compile	error: request for member 'value' in 'sum'	false
+cpp/ctest	Failure: expected 5, got 6	false
+go/gh-cli	form.Run() did not complete in time	false
+go/go-redis	[FAILED] Timed out after 1.001s.	false
+go/go-test-compile	undefined: Totals	false
+java/spring-boot-gradle	* src/main/java/org/springframework/boot/actuate/sbom/SbomProperties.java	true
+javascript/typescript-mocha	AssertionError: expected 'Add return type	true
+javascript/workspaces-eslint	'discountRate' is not defined	false
+javascript/workspaces-vitest	expected -50 to be 85	false
+python/pandas-pytest	DeprecationWarning: The 'generic' unit for NumPy timedelta is deprecated	false
+rust/cargo-dependabot	security_update_not_needed	true

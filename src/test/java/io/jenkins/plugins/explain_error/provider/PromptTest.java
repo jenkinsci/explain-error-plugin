@@ -38,7 +38,16 @@ class PromptTest {
         String prompt = BaseAIProvider.SYSTEM_PROMPT;
 
         assertTrue(prompt.contains("never quote them or mention node IDs"), prompt);
-        assertTrue(prompt.contains("do not say what the logs lack or do not contain"), prompt);
+        assertTrue(prompt.contains("describe the failure, not the logs"), prompt);
+    }
+
+    @Test
+    void systemPromptAllowsForLogsThatDoNotShowTheCause() {
+        String prompt = BaseAIProvider.SYSTEM_PROMPT;
+
+        assertTrue(prompt.contains("If the logs do not show the cause, do not make one up"), prompt);
+        assertTrue(prompt.contains("title: The log does not show why the build failed"), prompt);
+        assertTrue(prompt.contains("the place to look next first"), prompt);
     }
 
     @Test

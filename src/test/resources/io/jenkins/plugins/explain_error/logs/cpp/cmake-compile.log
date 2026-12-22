@@ -1,0 +1,440 @@
++ cmake -B build
+-- The CXX compiler identification is GNU 13.3.0
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/c++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Configuring done (0.2s)
+-- Generating done (0.0s)
+-- Build files have been written to: /workspace/cpp-compile/build
++ make -k -j2
+make: Entering directory '/workspace/cpp-compile/build'
+make[1]: Entering directory '/workspace/cpp-compile/build'
+make[2]: Entering directory '/workspace/cpp-compile/build'
+make[2]: Entering directory '/workspace/cpp-compile/build'
+make[2]: Leaving directory '/workspace/cpp-compile/build'
+make[2]: Entering directory '/workspace/cpp-compile/build'
+make[2]: Leaving directory '/workspace/cpp-compile/build'
+make[2]: Entering directory '/workspace/cpp-compile/build'
+[  1%] Building CXX object CMakeFiles/cart.dir/src/cart.cc.o
+[  2%] Building CXX object CMakeFiles/price.dir/src/price.cc.o
+[  3%] Linking CXX static library libprice.a
+[  4%] Linking CXX static library libcart.a
+make[2]: Leaving directory '/workspace/cpp-compile/build'
+make[2]: Leaving directory '/workspace/cpp-compile/build'
+[  4%] Built target price
+make[2]: Entering directory '/workspace/cpp-compile/build'
+[  4%] Built target cart
+make[2]: Leaving directory '/workspace/cpp-compile/build'
+make[2]: Entering directory '/workspace/cpp-compile/build'
+make[2]: Entering directory '/workspace/cpp-compile/build'
+[  5%] Building CXX object CMakeFiles/tax.dir/src/tax.cc.o
+make[2]: Leaving directory '/workspace/cpp-compile/build'
+make[2]: Entering directory '/workspace/cpp-compile/build'
+[  6%] Building CXX object CMakeFiles/user.dir/src/user.cc.o
+[  7%] Linking CXX static library libtax.a
+[  8%] Linking CXX static library libuser.a
+make[2]: Leaving directory '/workspace/cpp-compile/build'
+make[2]: Leaving directory '/workspace/cpp-compile/build'
+[  8%] Built target user
+make[2]: Entering directory '/workspace/cpp-compile/build'
+[  8%] Built target tax
+make[2]: Entering directory '/workspace/cpp-compile/build'
+make[2]: Leaving directory '/workspace/cpp-compile/build'
+make[2]: Entering directory '/workspace/cpp-compile/build'
+[  9%] Building CXX object CMakeFiles/order.dir/src/order.cc.o
+make[2]: Leaving directory '/workspace/cpp-compile/build'
+make[2]: Entering directory '/workspace/cpp-compile/build'
+[ 10%] Building CXX object CMakeFiles/stock.dir/src/stock.cc.o
+[ 11%] Linking CXX static library libstock.a
+make[2]: Leaving directory '/workspace/cpp-compile/build'
+[ 12%] Linking CXX static library liborder.a
+[ 12%] Built target stock
+make[2]: Entering directory '/workspace/cpp-compile/build'
+make[2]: Leaving directory '/workspace/cpp-compile/build'
+make[2]: Entering directory '/workspace/cpp-compile/build'
+[ 13%] Building CXX object CMakeFiles/coupon.dir/src/coupon.cc.o
+make[2]: Leaving directory '/workspace/cpp-compile/build'
+[ 13%] Built target order
+make[2]: Entering directory '/workspace/cpp-compile/build'
+make[2]: Leaving directory '/workspace/cpp-compile/build'
+make[2]: Entering directory '/workspace/cpp-compile/build'
+[ 14%] Building CXX object CMakeFiles/address.dir/src/address.cc.o
+/workspace/cpp-compile/src/coupon.cc: In function 'int couponTotal(const std::vector<int>&)':
+/workspace/cpp-compile/src/coupon.cc:6:14: error: request for member 'value' in 'sum', which is of non-class type 'int'
+    6 |   return sum.value();
+      |              ^~~~~
+make[2]: *** [CMakeFiles/coupon.dir/build.make:76: CMakeFiles/coupon.dir/src/coupon.cc.o] Error 1
+make[2]: Target 'CMakeFiles/coupon.dir/build' not remade because of errors.
+make[2]: Leaving directory '/workspace/cpp-compile/build'
+make[1]: *** [CMakeFiles/Makefile2:493: CMakeFiles/coupon.dir/all] Error 2
+make[2]: Entering directory '/workspace/cpp-compile/build'
+[ 15%] Linking CXX static library libaddress.a
+make[2]: Leaving directory '/workspace/cpp-compile/build'
+make[2]: Entering directory '/workspace/cpp-compile/build'
+[ 16%] Building CXX object CMakeFiles/invoice.dir/src/invoice.cc.o
+make[2]: Leaving directory '/workspace/cpp-compile/build'
+[ 16%] Built target address
+make[2]: Entering directory '/workspace/cpp-compile/build'
+make[2]: Leaving directory '/workspace/cpp-compile/build'
+make[2]: Entering directory '/workspace/cpp-compile/build'
+[ 17%] Building CXX object CMakeFiles/search.dir/src/search.cc.o
+[ 18%] Linking CXX static library libinvoice.a
+[ 19%] Linking CXX static library libsearch.a
+make[2]: Leaving directory '/workspace/cpp-compile/build'
+[ 19%] Built target invoice
+make[2]: Entering directory '/workspace/cpp-compile/build'
+make[2]: Leaving directory '/workspace/cpp-compile/build'
+make[2]: Leaving directory '/workspace/cpp-compile/build'
+make[2]: Entering directory '/workspace/cpp-compile/build'
+[ 19%] Built target search
+make[2]: Entering directory '/workspace/cpp-compile/build'
+make[2]: Leaving directory '/workspace/cpp-compile/build'
+make[2]: Entering directory '/workspace/cpp-compile/build'
+[ 20%] Building CXX object CMakeFiles/menu.dir/src/menu.cc.o
+[ 21%] Building CXX object CMakeFiles/theme.dir/src/theme.cc.o
+[ 22%] Linking CXX static library libtheme.a
+[ 23%] Linking CXX static library libmenu.a
+make[2]: Leaving directory '/workspace/cpp-compile/build'
+make[2]: Leaving directory '/workspace/cpp-compile/build'
+[ 23%] Built target menu
+make[2]: Entering directory '/workspace/cpp-compile/build'
+[ 23%] Built target theme
+make[2]: Entering directory '/workspace/cpp-compile/build'
+make[2]: Leaving directory '/workspace/cpp-compile/build'
+make[2]: Entering directory '/workspace/cpp-compile/build'
+make[2]: Leaving directory '/workspace/cpp-compile/build'
+make[2]: Entering directory '/workspace/cpp-compile/build'
+[ 24%] Building CXX object CMakeFiles/locale.dir/src/locale.cc.o
+[ 25%] Building CXX object CMakeFiles/session.dir/src/session.cc.o
+[ 26%] Linking CXX static library liblocale.a
+[ 27%] Linking CXX static library libsession.a
+make[2]: Leaving directory '/workspace/cpp-compile/build'
+make[2]: Leaving directory '/workspace/cpp-compile/build'
+[ 27%] Built target locale
+[ 27%] Built target session
+make[2]: Entering directory '/workspace/cpp-compile/build'
+make[2]: Entering directory '/workspace/cpp-compile/build'
+make[2]: Leaving directory '/workspace/cpp-compile/build'
+make[2]: Entering directory '/workspace/cpp-compile/build'
+make[2]: Leaving directory '/workspace/cpp-compile/build'
+make[2]: Entering directory '/workspace/cpp-compile/build'
+[ 28%] Building CXX object CMakeFiles/router.dir/src/router.cc.o
+[ 29%] Building CXX object CMakeFiles/upload.dir/src/upload.cc.o
+[ 30%] Linking CXX static library libupload.a
+make[2]: Leaving directory '/workspace/cpp-compile/build'
+[ 30%] Built target upload
+make[2]: Entering directory '/workspace/cpp-compile/build'
+[ 31%] Linking CXX static library librouter.a
+make[2]: Leaving directory '/workspace/cpp-compile/build'
+make[2]: Entering directory '/workspace/cpp-compile/build'
+[ 32%] Building CXX object CMakeFiles/avatar.dir/src/avatar.cc.o
+make[2]: Leaving directory '/workspace/cpp-compile/build'
+[ 32%] Built target router
+make[2]: Entering directory '/workspace/cpp-compile/build'
+make[2]: Leaving directory '/workspace/cpp-compile/build'
+make[2]: Entering directory '/workspace/cpp-compile/build'
+[ 33%] Building CXX object CMakeFiles/rating.dir/src/rating.cc.o
+[ 34%] Linking CXX static library libavatar.a
+make[2]: Leaving directory '/workspace/cpp-compile/build'
+[ 34%] Built target avatar
+make[2]: Entering directory '/workspace/cpp-compile/build'
+make[2]: Leaving directory '/workspace/cpp-compile/build'
+make[2]: Entering directory '/workspace/cpp-compile/build'
+[ 35%] Linking CXX static library librating.a
+[ 36%] Building CXX object CMakeFiles/review.dir/src/review.cc.o
+make[2]: Leaving directory '/workspace/cpp-compile/build'
+[ 36%] Built target rating
+make[2]: Entering directory '/workspace/cpp-compile/build'
+make[2]: Leaving directory '/workspace/cpp-compile/build'
+make[2]: Entering directory '/workspace/cpp-compile/build'
+[ 37%] Building CXX object CMakeFiles/wishlist.dir/src/wishlist.cc.o
+[ 38%] Linking CXX static library libreview.a
+make[2]: Leaving directory '/workspace/cpp-compile/build'
+[ 38%] Built target review
+make[2]: Entering directory '/workspace/cpp-compile/build'
+make[2]: Leaving directory '/workspace/cpp-compile/build'
+make[2]: Entering directory '/workspace/cpp-compile/build'
+[ 39%] Building CXX object CMakeFiles/shipping.dir/src/shipping.cc.o
+[ 40%] Linking CXX static library libwishlist.a
+make[2]: Leaving directory '/workspace/cpp-compile/build'
+[ 40%] Built target wishlist
+make[2]: Entering directory '/workspace/cpp-compile/build'
+make[2]: Leaving directory '/workspace/cpp-compile/build'
+make[2]: Entering directory '/workspace/cpp-compile/build'
+[ 41%] Building CXX object CMakeFiles/payment.dir/src/payment.cc.o
+[ 42%] Linking CXX static library libshipping.a
+make[2]: Leaving directory '/workspace/cpp-compile/build'
+[ 42%] Built target shipping
+make[2]: Entering directory '/workspace/cpp-compile/build'
+make[2]: Leaving directory '/workspace/cpp-compile/build'
+make[2]: Entering directory '/workspace/cpp-compile/build'
+[ 43%] Building CXX object CMakeFiles/refund.dir/src/refund.cc.o
+[ 44%] Linking CXX static library libpayment.a
+make[2]: Leaving directory '/workspace/cpp-compile/build'
+[ 44%] Built target payment
+make[2]: Entering directory '/workspace/cpp-compile/build'
+make[2]: Leaving directory '/workspace/cpp-compile/build'
+make[2]: Entering directory '/workspace/cpp-compile/build'
+[ 45%] Building CXX object CMakeFiles/report.dir/src/report.cc.o
+[ 46%] Linking CXX static library librefund.a
+make[2]: Leaving directory '/workspace/cpp-compile/build'
+[ 46%] Built target refund
+make[2]: Entering directory '/workspace/cpp-compile/build'
+make[2]: Leaving directory '/workspace/cpp-compile/build'
+make[2]: Entering directory '/workspace/cpp-compile/build'
+[ 47%] Building CXX object CMakeFiles/banner.dir/src/banner.cc.o
+[ 48%] Linking CXX static library libreport.a
+make[2]: Leaving directory '/workspace/cpp-compile/build'
+[ 48%] Built target report
+make[2]: Entering directory '/workspace/cpp-compile/build'
+make[2]: Leaving directory '/workspace/cpp-compile/build'
+make[2]: Entering directory '/workspace/cpp-compile/build'
+[ 49%] Linking CXX static library libbanner.a
+[ 50%] Building CXX object CMakeFiles/cart_test.dir/test/cart_test.cc.o
+make[2]: Leaving directory '/workspace/cpp-compile/build'
+[ 50%] Built target banner
+make[2]: Entering directory '/workspace/cpp-compile/build'
+make[2]: Leaving directory '/workspace/cpp-compile/build'
+make[2]: Entering directory '/workspace/cpp-compile/build'
+[ 51%] Building CXX object CMakeFiles/price_test.dir/test/price_test.cc.o
+/workspace/cpp-compile/test/price_test.cc:5:12: warning: 'unusedprice' defined but not used [-Wunused-variable]
+    5 | static int unusedprice;
+      |            ^~~~~~~~~~~
+[ 52%] Linking CXX executable price_test
+/workspace/cpp-compile/test/cart_test.cc:5:12: warning: 'unusedcart' defined but not used [-Wunused-variable]
+    5 | static int unusedcart;
+      |            ^~~~~~~~~~
+make[2]: Leaving directory '/workspace/cpp-compile/build'
+[ 52%] Built target price_test
+make[2]: Entering directory '/workspace/cpp-compile/build'
+make[2]: Leaving directory '/workspace/cpp-compile/build'
+make[2]: Entering directory '/workspace/cpp-compile/build'
+[ 53%] Linking CXX executable cart_test
+[ 54%] Building CXX object CMakeFiles/tax_test.dir/test/tax_test.cc.o
+make[2]: Leaving directory '/workspace/cpp-compile/build'
+[ 54%] Built target cart_test
+make[2]: Entering directory '/workspace/cpp-compile/build'
+make[2]: Leaving directory '/workspace/cpp-compile/build'
+make[2]: Entering directory '/workspace/cpp-compile/build'
+[ 55%] Building CXX object CMakeFiles/user_test.dir/test/user_test.cc.o
+/workspace/cpp-compile/test/tax_test.cc:5:12: warning: 'unusedtax' defined but not used [-Wunused-variable]
+    5 | static int unusedtax;
+      |            ^~~~~~~~~
+[ 56%] Linking CXX executable tax_test
+make[2]: Leaving directory '/workspace/cpp-compile/build'
+[ 56%] Built target tax_test
+make[2]: Entering directory '/workspace/cpp-compile/build'
+make[2]: Leaving directory '/workspace/cpp-compile/build'
+make[2]: Entering directory '/workspace/cpp-compile/build'
+[ 57%] Building CXX object CMakeFiles/order_test.dir/test/order_test.cc.o
+/workspace/cpp-compile/test/user_test.cc:5:12: warning: 'unuseduser' defined but not used [-Wunused-variable]
+    5 | static int unuseduser;
+      |            ^~~~~~~~~~
+[ 58%] Linking CXX executable user_test
+make[2]: Leaving directory '/workspace/cpp-compile/build'
+[ 58%] Built target user_test
+make[2]: Entering directory '/workspace/cpp-compile/build'
+make[2]: Leaving directory '/workspace/cpp-compile/build'
+make[2]: Entering directory '/workspace/cpp-compile/build'
+[ 59%] Building CXX object CMakeFiles/stock_test.dir/test/stock_test.cc.o
+/workspace/cpp-compile/test/order_test.cc:5:12: warning: 'unusedorder' defined but not used [-Wunused-variable]
+    5 | static int unusedorder;
+      |            ^~~~~~~~~~~
+[ 60%] Linking CXX executable order_test
+make[2]: Leaving directory '/workspace/cpp-compile/build'
+[ 60%] Built target order_test
+make[2]: Entering directory '/workspace/cpp-compile/build'
+make[2]: Leaving directory '/workspace/cpp-compile/build'
+make[2]: Entering directory '/workspace/cpp-compile/build'
+[ 61%] Building CXX object CMakeFiles/address_test.dir/test/address_test.cc.o
+/workspace/cpp-compile/test/stock_test.cc:5:12: warning: 'unusedstock' defined but not used [-Wunused-variable]
+    5 | static int unusedstock;
+      |            ^~~~~~~~~~~
+[ 62%] Linking CXX executable stock_test
+make[2]: Leaving directory '/workspace/cpp-compile/build'
+[ 62%] Built target stock_test
+make[2]: Entering directory '/workspace/cpp-compile/build'
+make[2]: Leaving directory '/workspace/cpp-compile/build'
+make[2]: Entering directory '/workspace/cpp-compile/build'
+/workspace/cpp-compile/test/address_test.cc:5:12: warning: 'unusedaddress' defined but not used [-Wunused-variable]
+    5 | static int unusedaddress;
+      |            ^~~~~~~~~~~~~
+[ 63%] Building CXX object CMakeFiles/invoice_test.dir/test/invoice_test.cc.o
+[ 64%] Linking CXX executable address_test
+make[2]: Leaving directory '/workspace/cpp-compile/build'
+[ 64%] Built target address_test
+make[2]: Entering directory '/workspace/cpp-compile/build'
+make[2]: Leaving directory '/workspace/cpp-compile/build'
+make[2]: Entering directory '/workspace/cpp-compile/build'
+[ 65%] Building CXX object CMakeFiles/search_test.dir/test/search_test.cc.o
+/workspace/cpp-compile/test/invoice_test.cc:5:12: warning: 'unusedinvoice' defined but not used [-Wunused-variable]
+    5 | static int unusedinvoice;
+      |            ^~~~~~~~~~~~~
+[ 66%] Linking CXX executable invoice_test
+/workspace/cpp-compile/test/search_test.cc:5:12: warning: 'unusedsearch' defined but not used [-Wunused-variable]
+    5 | static int unusedsearch;
+      |            ^~~~~~~~~~~~
+[ 67%] Linking CXX executable search_test
+make[2]: Leaving directory '/workspace/cpp-compile/build'
+[ 67%] Built target invoice_test
+make[2]: Entering directory '/workspace/cpp-compile/build'
+make[2]: Leaving directory '/workspace/cpp-compile/build'
+make[2]: Entering directory '/workspace/cpp-compile/build'
+[ 68%] Building CXX object CMakeFiles/menu_test.dir/test/menu_test.cc.o
+make[2]: Leaving directory '/workspace/cpp-compile/build'
+[ 68%] Built target search_test
+make[2]: Entering directory '/workspace/cpp-compile/build'
+make[2]: Leaving directory '/workspace/cpp-compile/build'
+make[2]: Entering directory '/workspace/cpp-compile/build'
+[ 69%] Building CXX object CMakeFiles/theme_test.dir/test/theme_test.cc.o
+/workspace/cpp-compile/test/menu_test.cc:5:12: warning: 'unusedmenu' defined but not used [-Wunused-variable]
+    5 | static int unusedmenu;
+      |            ^~~~~~~~~~
+[ 70%] Linking CXX executable menu_test
+make[2]: Leaving directory '/workspace/cpp-compile/build'
+/workspace/cpp-compile/test/theme_test.cc:5:12: warning: 'unusedtheme' defined but not used [-Wunused-variable]
+    5 | static int unusedtheme;
+      |            ^~~~~~~~~~~
+[ 70%] Built target menu_test
+make[2]: Entering directory '/workspace/cpp-compile/build'
+make[2]: Leaving directory '/workspace/cpp-compile/build'
+make[2]: Entering directory '/workspace/cpp-compile/build'
+[ 71%] Building CXX object CMakeFiles/locale_test.dir/test/locale_test.cc.o
+[ 72%] Linking CXX executable theme_test
+make[2]: Leaving directory '/workspace/cpp-compile/build'
+[ 72%] Built target theme_test
+make[2]: Entering directory '/workspace/cpp-compile/build'
+make[2]: Leaving directory '/workspace/cpp-compile/build'
+make[2]: Entering directory '/workspace/cpp-compile/build'
+[ 73%] Building CXX object CMakeFiles/session_test.dir/test/session_test.cc.o
+/workspace/cpp-compile/test/locale_test.cc:5:12: warning: 'unusedlocale' defined but not used [-Wunused-variable]
+    5 | static int unusedlocale;
+      |            ^~~~~~~~~~~~
+[ 74%] Linking CXX executable locale_test
+/workspace/cpp-compile/test/session_test.cc:5:12: warning: 'unusedsession' defined but not used [-Wunused-variable]
+    5 | static int unusedsession;
+      |            ^~~~~~~~~~~~~
+make[2]: Leaving directory '/workspace/cpp-compile/build'
+[ 74%] Built target locale_test
+make[2]: Entering directory '/workspace/cpp-compile/build'
+[ 75%] Linking CXX executable session_test
+make[2]: Leaving directory '/workspace/cpp-compile/build'
+make[2]: Entering directory '/workspace/cpp-compile/build'
+[ 76%] Building CXX object CMakeFiles/router_test.dir/test/router_test.cc.o
+make[2]: Leaving directory '/workspace/cpp-compile/build'
+[ 76%] Built target session_test
+make[2]: Entering directory '/workspace/cpp-compile/build'
+make[2]: Leaving directory '/workspace/cpp-compile/build'
+make[2]: Entering directory '/workspace/cpp-compile/build'
+[ 77%] Building CXX object CMakeFiles/upload_test.dir/test/upload_test.cc.o
+/workspace/cpp-compile/test/router_test.cc:5:12: warning: 'unusedrouter' defined but not used [-Wunused-variable]
+    5 | static int unusedrouter;
+      |            ^~~~~~~~~~~~
+[ 78%] Linking CXX executable router_test
+/workspace/cpp-compile/test/upload_test.cc:5:12: warning: 'unusedupload' defined but not used [-Wunused-variable]
+    5 | static int unusedupload;
+      |            ^~~~~~~~~~~~
+make[2]: Leaving directory '/workspace/cpp-compile/build'
+[ 78%] Built target router_test
+make[2]: Entering directory '/workspace/cpp-compile/build'
+make[2]: Leaving directory '/workspace/cpp-compile/build'
+make[2]: Entering directory '/workspace/cpp-compile/build'
+[ 79%] Building CXX object CMakeFiles/avatar_test.dir/test/avatar_test.cc.o
+[ 80%] Linking CXX executable upload_test
+make[2]: Leaving directory '/workspace/cpp-compile/build'
+[ 80%] Built target upload_test
+make[2]: Entering directory '/workspace/cpp-compile/build'
+make[2]: Leaving directory '/workspace/cpp-compile/build'
+make[2]: Entering directory '/workspace/cpp-compile/build'
+[ 81%] Building CXX object CMakeFiles/rating_test.dir/test/rating_test.cc.o
+/workspace/cpp-compile/test/avatar_test.cc:5:12: warning: 'unusedavatar' defined but not used [-Wunused-variable]
+    5 | static int unusedavatar;
+      |            ^~~~~~~~~~~~
+[ 82%] Linking CXX executable avatar_test
+make[2]: Leaving directory '/workspace/cpp-compile/build'
+/workspace/cpp-compile/test/rating_test.cc:5:12: warning: 'unusedrating' defined but not used [-Wunused-variable]
+    5 | static int unusedrating;
+      |            ^~~~~~~~~~~~
+[ 82%] Built target avatar_test
+make[2]: Entering directory '/workspace/cpp-compile/build'
+make[2]: Leaving directory '/workspace/cpp-compile/build'
+make[2]: Entering directory '/workspace/cpp-compile/build'
+[ 83%] Building CXX object CMakeFiles/review_test.dir/test/review_test.cc.o
+[ 84%] Linking CXX executable rating_test
+make[2]: Leaving directory '/workspace/cpp-compile/build'
+[ 84%] Built target rating_test
+make[2]: Entering directory '/workspace/cpp-compile/build'
+make[2]: Leaving directory '/workspace/cpp-compile/build'
+make[2]: Entering directory '/workspace/cpp-compile/build'
+[ 85%] Building CXX object CMakeFiles/wishlist_test.dir/test/wishlist_test.cc.o
+/workspace/cpp-compile/test/review_test.cc:5:12: warning: 'unusedreview' defined but not used [-Wunused-variable]
+    5 | static int unusedreview;
+      |            ^~~~~~~~~~~~
+[ 86%] Linking CXX executable review_test
+make[2]: Leaving directory '/workspace/cpp-compile/build'
+[ 86%] Built target review_test
+make[2]: Entering directory '/workspace/cpp-compile/build'
+/workspace/cpp-compile/test/wishlist_test.cc:5:12: warning: 'unusedwishlist' defined but not used [-Wunused-variable]
+    5 | static int unusedwishlist;
+      |            ^~~~~~~~~~~~~~
+make[2]: Leaving directory '/workspace/cpp-compile/build'
+make[2]: Entering directory '/workspace/cpp-compile/build'
+[ 87%] Building CXX object CMakeFiles/shipping_test.dir/test/shipping_test.cc.o
+[ 88%] Linking CXX executable wishlist_test
+make[2]: Leaving directory '/workspace/cpp-compile/build'
+[ 88%] Built target wishlist_test
+make[2]: Entering directory '/workspace/cpp-compile/build'
+make[2]: Leaving directory '/workspace/cpp-compile/build'
+make[2]: Entering directory '/workspace/cpp-compile/build'
+[ 89%] Building CXX object CMakeFiles/payment_test.dir/test/payment_test.cc.o
+/workspace/cpp-compile/test/shipping_test.cc:5:12: warning: 'unusedshipping' defined but not used [-Wunused-variable]
+    5 | static int unusedshipping;
+      |            ^~~~~~~~~~~~~~
+[ 90%] Linking CXX executable shipping_test
+/workspace/cpp-compile/test/payment_test.cc:5:12: warning: 'unusedpayment' defined but not used [-Wunused-variable]
+    5 | static int unusedpayment;
+      |            ^~~~~~~~~~~~~
+make[2]: Leaving directory '/workspace/cpp-compile/build'
+[ 91%] Linking CXX executable payment_test
+[ 91%] Built target shipping_test
+make[2]: Entering directory '/workspace/cpp-compile/build'
+make[2]: Leaving directory '/workspace/cpp-compile/build'
+make[2]: Entering directory '/workspace/cpp-compile/build'
+[ 92%] Building CXX object CMakeFiles/refund_test.dir/test/refund_test.cc.o
+make[2]: Leaving directory '/workspace/cpp-compile/build'
+[ 92%] Built target payment_test
+make[2]: Entering directory '/workspace/cpp-compile/build'
+make[2]: Leaving directory '/workspace/cpp-compile/build'
+make[2]: Entering directory '/workspace/cpp-compile/build'
+[ 93%] Building CXX object CMakeFiles/report_test.dir/test/report_test.cc.o
+/workspace/cpp-compile/test/refund_test.cc:5:12: warning: 'unusedrefund' defined but not used [-Wunused-variable]
+    5 | static int unusedrefund;
+      |            ^~~~~~~~~~~~
+[ 94%] Linking CXX executable refund_test
+make[2]: Leaving directory '/workspace/cpp-compile/build'
+/workspace/cpp-compile/test/report_test.cc:5:12: warning: 'unusedreport' defined but not used [-Wunused-variable]
+    5 | static int unusedreport;
+      |            ^~~~~~~~~~~~
+[ 94%] Built target refund_test
+make[2]: Entering directory '/workspace/cpp-compile/build'
+make[2]: Leaving directory '/workspace/cpp-compile/build'
+make[2]: Entering directory '/workspace/cpp-compile/build'
+[ 95%] Building CXX object CMakeFiles/banner_test.dir/test/banner_test.cc.o
+[ 96%] Linking CXX executable report_test
+make[2]: Leaving directory '/workspace/cpp-compile/build'
+[ 96%] Built target report_test
+/workspace/cpp-compile/test/banner_test.cc:5:12: warning: 'unusedbanner' defined but not used [-Wunused-variable]
+    5 | static int unusedbanner;
+      |            ^~~~~~~~~~~~
+[ 97%] Linking CXX executable banner_test
+make[2]: Leaving directory '/workspace/cpp-compile/build'
+[ 97%] Built target banner_test
+make[1]: Target 'all' not remade because of errors.
+make[1]: Leaving directory '/workspace/cpp-compile/build'
+make: *** [Makefile:101: all] Error 2
+make: Target 'default_target' not remade because of errors.
+make: Leaving directory '/workspace/cpp-compile/build'
++ ctest -V
+script returned exit code 2

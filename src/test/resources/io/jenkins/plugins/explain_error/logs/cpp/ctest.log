@@ -1,0 +1,687 @@
++ cmake -B build
+-- The CXX compiler identification is GNU 13.3.0
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/c++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Configuring done (0.2s)
+-- Generating done (0.0s)
+-- Build files have been written to: /workspace/cpp-test/build
++ make -k -j2
+make: Entering directory '/workspace/cpp-test/build'
+make[1]: Entering directory '/workspace/cpp-test/build'
+make[2]: Entering directory '/workspace/cpp-test/build'
+make[2]: Entering directory '/workspace/cpp-test/build'
+make[2]: Leaving directory '/workspace/cpp-test/build'
+make[2]: Entering directory '/workspace/cpp-test/build'
+make[2]: Leaving directory '/workspace/cpp-test/build'
+make[2]: Entering directory '/workspace/cpp-test/build'
+[  1%] Building CXX object CMakeFiles/price.dir/src/price.cc.o
+[  2%] Building CXX object CMakeFiles/cart.dir/src/cart.cc.o
+[  3%] Linking CXX static library libprice.a
+[  4%] Linking CXX static library libcart.a
+make[2]: Leaving directory '/workspace/cpp-test/build'
+[  4%] Built target price
+make[2]: Entering directory '/workspace/cpp-test/build'
+make[2]: Leaving directory '/workspace/cpp-test/build'
+make[2]: Entering directory '/workspace/cpp-test/build'
+make[2]: Leaving directory '/workspace/cpp-test/build'
+[  5%] Building CXX object CMakeFiles/tax.dir/src/tax.cc.o
+[  5%] Built target cart
+make[2]: Entering directory '/workspace/cpp-test/build'
+make[2]: Leaving directory '/workspace/cpp-test/build'
+make[2]: Entering directory '/workspace/cpp-test/build'
+[  6%] Building CXX object CMakeFiles/user.dir/src/user.cc.o
+[  7%] Linking CXX static library libtax.a
+[  8%] Linking CXX static library libuser.a
+make[2]: Leaving directory '/workspace/cpp-test/build'
+[  8%] Built target tax
+make[2]: Entering directory '/workspace/cpp-test/build'
+make[2]: Leaving directory '/workspace/cpp-test/build'
+make[2]: Entering directory '/workspace/cpp-test/build'
+[  9%] Building CXX object CMakeFiles/order.dir/src/order.cc.o
+make[2]: Leaving directory '/workspace/cpp-test/build'
+[  9%] Built target user
+make[2]: Entering directory '/workspace/cpp-test/build'
+make[2]: Leaving directory '/workspace/cpp-test/build'
+make[2]: Entering directory '/workspace/cpp-test/build'
+[ 10%] Building CXX object CMakeFiles/stock.dir/src/stock.cc.o
+[ 11%] Linking CXX static library liborder.a
+make[2]: Leaving directory '/workspace/cpp-test/build'
+[ 11%] Built target order
+make[2]: Entering directory '/workspace/cpp-test/build'
+make[2]: Leaving directory '/workspace/cpp-test/build'
+make[2]: Entering directory '/workspace/cpp-test/build'
+[ 12%] Linking CXX static library libstock.a
+[ 13%] Building CXX object CMakeFiles/coupon.dir/src/coupon.cc.o
+make[2]: Leaving directory '/workspace/cpp-test/build'
+[ 13%] Built target stock
+make[2]: Entering directory '/workspace/cpp-test/build'
+make[2]: Leaving directory '/workspace/cpp-test/build'
+make[2]: Entering directory '/workspace/cpp-test/build'
+[ 14%] Building CXX object CMakeFiles/address.dir/src/address.cc.o
+[ 15%] Linking CXX static library libcoupon.a
+make[2]: Leaving directory '/workspace/cpp-test/build'
+[ 15%] Built target coupon
+[ 16%] Linking CXX static library libaddress.a
+make[2]: Entering directory '/workspace/cpp-test/build'
+make[2]: Leaving directory '/workspace/cpp-test/build'
+make[2]: Entering directory '/workspace/cpp-test/build'
+[ 17%] Building CXX object CMakeFiles/invoice.dir/src/invoice.cc.o
+make[2]: Leaving directory '/workspace/cpp-test/build'
+[ 17%] Built target address
+make[2]: Entering directory '/workspace/cpp-test/build'
+make[2]: Leaving directory '/workspace/cpp-test/build'
+make[2]: Entering directory '/workspace/cpp-test/build'
+[ 18%] Building CXX object CMakeFiles/search.dir/src/search.cc.o
+[ 19%] Linking CXX static library libinvoice.a
+make[2]: Leaving directory '/workspace/cpp-test/build'
+[ 19%] Built target invoice
+make[2]: Entering directory '/workspace/cpp-test/build'
+make[2]: Leaving directory '/workspace/cpp-test/build'
+make[2]: Entering directory '/workspace/cpp-test/build'
+[ 20%] Building CXX object CMakeFiles/menu.dir/src/menu.cc.o
+[ 21%] Linking CXX static library libsearch.a
+make[2]: Leaving directory '/workspace/cpp-test/build'
+[ 21%] Built target search
+make[2]: Entering directory '/workspace/cpp-test/build'
+[ 22%] Linking CXX static library libmenu.a
+make[2]: Leaving directory '/workspace/cpp-test/build'
+make[2]: Entering directory '/workspace/cpp-test/build'
+[ 23%] Building CXX object CMakeFiles/theme.dir/src/theme.cc.o
+make[2]: Leaving directory '/workspace/cpp-test/build'
+[ 23%] Built target menu
+make[2]: Entering directory '/workspace/cpp-test/build'
+make[2]: Leaving directory '/workspace/cpp-test/build'
+make[2]: Entering directory '/workspace/cpp-test/build'
+[ 24%] Building CXX object CMakeFiles/locale.dir/src/locale.cc.o
+[ 25%] Linking CXX static library libtheme.a
+[ 26%] Linking CXX static library liblocale.a
+make[2]: Leaving directory '/workspace/cpp-test/build'
+make[2]: Leaving directory '/workspace/cpp-test/build'
+[ 26%] Built target theme
+make[2]: Entering directory '/workspace/cpp-test/build'
+[ 26%] Built target locale
+make[2]: Entering directory '/workspace/cpp-test/build'
+make[2]: Leaving directory '/workspace/cpp-test/build'
+make[2]: Entering directory '/workspace/cpp-test/build'
+make[2]: Leaving directory '/workspace/cpp-test/build'
+make[2]: Entering directory '/workspace/cpp-test/build'
+[ 27%] Building CXX object CMakeFiles/router.dir/src/router.cc.o
+[ 28%] Building CXX object CMakeFiles/session.dir/src/session.cc.o
+[ 29%] Linking CXX static library librouter.a
+[ 30%] Linking CXX static library libsession.a
+make[2]: Leaving directory '/workspace/cpp-test/build'
+[ 30%] Built target router
+make[2]: Entering directory '/workspace/cpp-test/build'
+make[2]: Leaving directory '/workspace/cpp-test/build'
+make[2]: Leaving directory '/workspace/cpp-test/build'
+[ 30%] Built target session
+make[2]: Entering directory '/workspace/cpp-test/build'
+make[2]: Entering directory '/workspace/cpp-test/build'
+[ 31%] Building CXX object CMakeFiles/upload.dir/src/upload.cc.o
+make[2]: Leaving directory '/workspace/cpp-test/build'
+make[2]: Entering directory '/workspace/cpp-test/build'
+[ 32%] Building CXX object CMakeFiles/avatar.dir/src/avatar.cc.o
+[ 33%] Linking CXX static library libupload.a
+[ 34%] Linking CXX static library libavatar.a
+make[2]: Leaving directory '/workspace/cpp-test/build'
+[ 34%] Built target upload
+make[2]: Entering directory '/workspace/cpp-test/build'
+make[2]: Leaving directory '/workspace/cpp-test/build'
+make[2]: Leaving directory '/workspace/cpp-test/build'
+make[2]: Entering directory '/workspace/cpp-test/build'
+[ 34%] Built target avatar
+[ 35%] Building CXX object CMakeFiles/rating.dir/src/rating.cc.o
+make[2]: Entering directory '/workspace/cpp-test/build'
+make[2]: Leaving directory '/workspace/cpp-test/build'
+make[2]: Entering directory '/workspace/cpp-test/build'
+[ 36%] Building CXX object CMakeFiles/review.dir/src/review.cc.o
+[ 37%] Linking CXX static library librating.a
+make[2]: Leaving directory '/workspace/cpp-test/build'
+[ 38%] Linking CXX static library libreview.a
+[ 38%] Built target rating
+make[2]: Entering directory '/workspace/cpp-test/build'
+make[2]: Leaving directory '/workspace/cpp-test/build'
+make[2]: Entering directory '/workspace/cpp-test/build'
+[ 39%] Building CXX object CMakeFiles/wishlist.dir/src/wishlist.cc.o
+make[2]: Leaving directory '/workspace/cpp-test/build'
+[ 39%] Built target review
+make[2]: Entering directory '/workspace/cpp-test/build'
+make[2]: Leaving directory '/workspace/cpp-test/build'
+make[2]: Entering directory '/workspace/cpp-test/build'
+[ 40%] Building CXX object CMakeFiles/shipping.dir/src/shipping.cc.o
+[ 41%] Linking CXX static library libwishlist.a
+make[2]: Leaving directory '/workspace/cpp-test/build'
+[ 41%] Built target wishlist
+make[2]: Entering directory '/workspace/cpp-test/build'
+make[2]: Leaving directory '/workspace/cpp-test/build'
+make[2]: Entering directory '/workspace/cpp-test/build'
+[ 42%] Building CXX object CMakeFiles/payment.dir/src/payment.cc.o
+[ 43%] Linking CXX static library libshipping.a
+make[2]: Leaving directory '/workspace/cpp-test/build'
+[ 43%] Built target shipping
+make[2]: Entering directory '/workspace/cpp-test/build'
+make[2]: Leaving directory '/workspace/cpp-test/build'
+make[2]: Entering directory '/workspace/cpp-test/build'
+[ 44%] Building CXX object CMakeFiles/refund.dir/src/refund.cc.o
+[ 45%] Linking CXX static library libpayment.a
+make[2]: Leaving directory '/workspace/cpp-test/build'
+[ 45%] Built target payment
+make[2]: Entering directory '/workspace/cpp-test/build'
+make[2]: Leaving directory '/workspace/cpp-test/build'
+make[2]: Entering directory '/workspace/cpp-test/build'
+[ 46%] Building CXX object CMakeFiles/report.dir/src/report.cc.o
+[ 47%] Linking CXX static library librefund.a
+make[2]: Leaving directory '/workspace/cpp-test/build'
+[ 47%] Built target refund
+make[2]: Entering directory '/workspace/cpp-test/build'
+make[2]: Leaving directory '/workspace/cpp-test/build'
+make[2]: Entering directory '/workspace/cpp-test/build'
+[ 48%] Building CXX object CMakeFiles/banner.dir/src/banner.cc.o
+[ 49%] Linking CXX static library libreport.a
+make[2]: Leaving directory '/workspace/cpp-test/build'
+[ 49%] Built target report
+make[2]: Entering directory '/workspace/cpp-test/build'
+make[2]: Leaving directory '/workspace/cpp-test/build'
+make[2]: Entering directory '/workspace/cpp-test/build'
+[ 50%] Building CXX object CMakeFiles/cart_test.dir/test/cart_test.cc.o
+[ 51%] Linking CXX static library libbanner.a
+make[2]: Leaving directory '/workspace/cpp-test/build'
+[ 51%] Built target banner
+make[2]: Entering directory '/workspace/cpp-test/build'
+make[2]: Leaving directory '/workspace/cpp-test/build'
+make[2]: Entering directory '/workspace/cpp-test/build'
+[ 52%] Building CXX object CMakeFiles/price_test.dir/test/price_test.cc.o
+/workspace/cpp-test/test/cart_test.cc:5:12: warning: 'unusedcart' defined but not used [-Wunused-variable]
+    5 | static int unusedcart;
+      |            ^~~~~~~~~~
+[ 53%] Linking CXX executable cart_test
+make[2]: Leaving directory '/workspace/cpp-test/build'
+[ 53%] Built target cart_test
+make[2]: Entering directory '/workspace/cpp-test/build'
+make[2]: Leaving directory '/workspace/cpp-test/build'
+make[2]: Entering directory '/workspace/cpp-test/build'
+[ 54%] Building CXX object CMakeFiles/tax_test.dir/test/tax_test.cc.o
+/workspace/cpp-test/test/price_test.cc:5:12: warning: 'unusedprice' defined but not used [-Wunused-variable]
+    5 | static int unusedprice;
+      |            ^~~~~~~~~~~
+[ 55%] Linking CXX executable price_test
+make[2]: Leaving directory '/workspace/cpp-test/build'
+[ 55%] Built target price_test
+make[2]: Entering directory '/workspace/cpp-test/build'
+make[2]: Leaving directory '/workspace/cpp-test/build'
+make[2]: Entering directory '/workspace/cpp-test/build'
+[ 56%] Building CXX object CMakeFiles/user_test.dir/test/user_test.cc.o
+/workspace/cpp-test/test/tax_test.cc:5:12: warning: 'unusedtax' defined but not used [-Wunused-variable]
+    5 | static int unusedtax;
+      |            ^~~~~~~~~
+[ 57%] Linking CXX executable tax_test
+/workspace/cpp-test/test/user_test.cc:5:12: warning: 'unuseduser' defined but not used [-Wunused-variable]
+    5 | static int unuseduser;
+      |            ^~~~~~~~~~
+make[2]: Leaving directory '/workspace/cpp-test/build'
+[ 57%] Built target tax_test
+make[2]: Entering directory '/workspace/cpp-test/build'
+make[2]: Leaving directory '/workspace/cpp-test/build'
+make[2]: Entering directory '/workspace/cpp-test/build'
+[ 58%] Linking CXX executable user_test
+[ 59%] Building CXX object CMakeFiles/order_test.dir/test/order_test.cc.o
+make[2]: Leaving directory '/workspace/cpp-test/build'
+[ 59%] Built target user_test
+make[2]: Entering directory '/workspace/cpp-test/build'
+make[2]: Leaving directory '/workspace/cpp-test/build'
+make[2]: Entering directory '/workspace/cpp-test/build'
+[ 60%] Building CXX object CMakeFiles/stock_test.dir/test/stock_test.cc.o
+/workspace/cpp-test/test/order_test.cc:5:12: warning: 'unusedorder' defined but not used [-Wunused-variable]
+    5 | static int unusedorder;
+      |            ^~~~~~~~~~~
+[ 61%] Linking CXX executable order_test
+make[2]: Leaving directory '/workspace/cpp-test/build'
+/workspace/cpp-test/test/stock_test.cc:5:12: warning: 'unusedstock' defined but not used [-Wunused-variable]
+    5 | static int unusedstock;
+      |            ^~~~~~~~~~~
+[ 61%] Built target order_test
+make[2]: Entering directory '/workspace/cpp-test/build'
+make[2]: Leaving directory '/workspace/cpp-test/build'
+make[2]: Entering directory '/workspace/cpp-test/build'
+[ 63%] Linking CXX executable stock_test
+[ 63%] Building CXX object CMakeFiles/coupon_test.dir/test/coupon_test.cc.o
+make[2]: Leaving directory '/workspace/cpp-test/build'
+[ 63%] Built target stock_test
+make[2]: Entering directory '/workspace/cpp-test/build'
+make[2]: Leaving directory '/workspace/cpp-test/build'
+make[2]: Entering directory '/workspace/cpp-test/build'
+[ 64%] Building CXX object CMakeFiles/address_test.dir/test/address_test.cc.o
+/workspace/cpp-test/test/coupon_test.cc:5:12: warning: 'unusedcoupon' defined but not used [-Wunused-variable]
+    5 | static int unusedcoupon;
+      |            ^~~~~~~~~~~~
+[ 65%] Linking CXX executable coupon_test
+/workspace/cpp-test/test/address_test.cc:5:12: warning: 'unusedaddress' defined but not used [-Wunused-variable]
+    5 | static int unusedaddress;
+      |            ^~~~~~~~~~~~~
+[ 66%] Linking CXX executable address_test
+make[2]: Leaving directory '/workspace/cpp-test/build'
+[ 66%] Built target coupon_test
+make[2]: Entering directory '/workspace/cpp-test/build'
+make[2]: Leaving directory '/workspace/cpp-test/build'
+make[2]: Entering directory '/workspace/cpp-test/build'
+[ 67%] Building CXX object CMakeFiles/invoice_test.dir/test/invoice_test.cc.o
+make[2]: Leaving directory '/workspace/cpp-test/build'
+[ 67%] Built target address_test
+make[2]: Entering directory '/workspace/cpp-test/build'
+make[2]: Leaving directory '/workspace/cpp-test/build'
+make[2]: Entering directory '/workspace/cpp-test/build'
+[ 68%] Building CXX object CMakeFiles/search_test.dir/test/search_test.cc.o
+/workspace/cpp-test/test/invoice_test.cc:5:12: warning: 'unusedinvoice' defined but not used [-Wunused-variable]
+    5 | static int unusedinvoice;
+      |            ^~~~~~~~~~~~~
+[ 69%] Linking CXX executable invoice_test
+make[2]: Leaving directory '/workspace/cpp-test/build'
+[ 69%] Built target invoice_test
+make[2]: Entering directory '/workspace/cpp-test/build'
+make[2]: Leaving directory '/workspace/cpp-test/build'
+make[2]: Entering directory '/workspace/cpp-test/build'
+[ 70%] Building CXX object CMakeFiles/menu_test.dir/test/menu_test.cc.o
+/workspace/cpp-test/test/search_test.cc:5:12: warning: 'unusedsearch' defined but not used [-Wunused-variable]
+    5 | static int unusedsearch;
+      |            ^~~~~~~~~~~~
+/workspace/cpp-test/test/menu_test.cc:5:12: warning: 'unusedmenu' defined but not used [-Wunused-variable]
+    5 | static int unusedmenu;
+      |            ^~~~~~~~~~
+[ 71%] Linking CXX executable search_test
+[ 72%] Linking CXX executable menu_test
+make[2]: Leaving directory '/workspace/cpp-test/build'
+[ 72%] Built target menu_test
+make[2]: Entering directory '/workspace/cpp-test/build'
+make[2]: Leaving directory '/workspace/cpp-test/build'
+make[2]: Entering directory '/workspace/cpp-test/build'
+make[2]: Leaving directory '/workspace/cpp-test/build'
+[ 73%] Building CXX object CMakeFiles/theme_test.dir/test/theme_test.cc.o
+[ 72%] Built target search_test
+make[2]: Entering directory '/workspace/cpp-test/build'
+make[2]: Leaving directory '/workspace/cpp-test/build'
+make[2]: Entering directory '/workspace/cpp-test/build'
+[ 74%] Building CXX object CMakeFiles/locale_test.dir/test/locale_test.cc.o
+/workspace/cpp-test/test/theme_test.cc:5:12: warning: 'unusedtheme' defined but not used [-Wunused-variable]
+    5 | static int unusedtheme;
+      |            ^~~~~~~~~~~
+/workspace/cpp-test/test/locale_test.cc:5:12: warning: 'unusedlocale' defined but not used [-Wunused-variable]
+    5 | static int unusedlocale;
+      |            ^~~~~~~~~~~~
+[ 75%] Linking CXX executable theme_test
+[ 76%] Linking CXX executable locale_test
+make[2]: Leaving directory '/workspace/cpp-test/build'
+[ 76%] Built target theme_test
+make[2]: Entering directory '/workspace/cpp-test/build'
+make[2]: Leaving directory '/workspace/cpp-test/build'
+make[2]: Leaving directory '/workspace/cpp-test/build'
+make[2]: Entering directory '/workspace/cpp-test/build'
+[ 76%] Built target locale_test
+make[2]: Entering directory '/workspace/cpp-test/build'
+[ 77%] Building CXX object CMakeFiles/session_test.dir/test/session_test.cc.o
+make[2]: Leaving directory '/workspace/cpp-test/build'
+make[2]: Entering directory '/workspace/cpp-test/build'
+[ 78%] Building CXX object CMakeFiles/router_test.dir/test/router_test.cc.o
+/workspace/cpp-test/test/router_test.cc:5:12: warning: 'unusedrouter' defined but not used [-Wunused-variable]
+    5 | static int unusedrouter;
+      |            ^~~~~~~~~~~~
+[ 79%] Linking CXX executable router_test
+/workspace/cpp-test/test/session_test.cc:5:12: warning: 'unusedsession' defined but not used [-Wunused-variable]
+    5 | static int unusedsession;
+      |            ^~~~~~~~~~~~~
+make[2]: Leaving directory '/workspace/cpp-test/build'
+[ 80%] Linking CXX executable session_test
+[ 80%] Built target router_test
+make[2]: Entering directory '/workspace/cpp-test/build'
+make[2]: Leaving directory '/workspace/cpp-test/build'
+make[2]: Entering directory '/workspace/cpp-test/build'
+[ 81%] Building CXX object CMakeFiles/upload_test.dir/test/upload_test.cc.o
+make[2]: Leaving directory '/workspace/cpp-test/build'
+[ 81%] Built target session_test
+make[2]: Entering directory '/workspace/cpp-test/build'
+make[2]: Leaving directory '/workspace/cpp-test/build'
+make[2]: Entering directory '/workspace/cpp-test/build'
+[ 82%] Building CXX object CMakeFiles/avatar_test.dir/test/avatar_test.cc.o
+/workspace/cpp-test/test/upload_test.cc:5:12: warning: 'unusedupload' defined but not used [-Wunused-variable]
+    5 | static int unusedupload;
+      |            ^~~~~~~~~~~~
+[ 83%] Linking CXX executable upload_test
+/workspace/cpp-test/test/avatar_test.cc:5:12: warning: 'unusedavatar' defined but not used [-Wunused-variable]
+    5 | static int unusedavatar;
+      |            ^~~~~~~~~~~~
+make[2]: Leaving directory '/workspace/cpp-test/build'
+[ 84%] Linking CXX executable avatar_test
+[ 84%] Built target upload_test
+make[2]: Entering directory '/workspace/cpp-test/build'
+make[2]: Leaving directory '/workspace/cpp-test/build'
+make[2]: Entering directory '/workspace/cpp-test/build'
+[ 85%] Building CXX object CMakeFiles/rating_test.dir/test/rating_test.cc.o
+make[2]: Leaving directory '/workspace/cpp-test/build'
+[ 85%] Built target avatar_test
+make[2]: Entering directory '/workspace/cpp-test/build'
+make[2]: Leaving directory '/workspace/cpp-test/build'
+make[2]: Entering directory '/workspace/cpp-test/build'
+[ 86%] Building CXX object CMakeFiles/review_test.dir/test/review_test.cc.o
+/workspace/cpp-test/test/review_test.cc:5:12: warning: 'unusedreview' defined but not used [-Wunused-variable]
+    5 | static int unusedreview;
+      |            ^~~~~~~~~~~~
+/workspace/cpp-test/test/rating_test.cc:5:12: warning: 'unusedrating' defined but not used [-Wunused-variable]
+    5 | static int unusedrating;
+      |            ^~~~~~~~~~~~
+[ 87%] Linking CXX executable rating_test
+[ 88%] Linking CXX executable review_test
+make[2]: Leaving directory '/workspace/cpp-test/build'
+[ 88%] Built target rating_test
+make[2]: Entering directory '/workspace/cpp-test/build'
+make[2]: Leaving directory '/workspace/cpp-test/build'
+[ 88%] Built target review_test
+make[2]: Entering directory '/workspace/cpp-test/build'
+make[2]: Leaving directory '/workspace/cpp-test/build'
+make[2]: Entering directory '/workspace/cpp-test/build'
+make[2]: Leaving directory '/workspace/cpp-test/build'
+make[2]: Entering directory '/workspace/cpp-test/build'
+[ 89%] Building CXX object CMakeFiles/shipping_test.dir/test/shipping_test.cc.o
+[ 90%] Building CXX object CMakeFiles/wishlist_test.dir/test/wishlist_test.cc.o
+/workspace/cpp-test/test/wishlist_test.cc:5:12: warning: 'unusedwishlist' defined but not used [-Wunused-variable]
+    5 | static int unusedwishlist;
+      |            ^~~~~~~~~~~~~~
+/workspace/cpp-test/test/shipping_test.cc:5:12: warning: 'unusedshipping' defined but not used [-Wunused-variable]
+    5 | static int unusedshipping;
+      |            ^~~~~~~~~~~~~~
+[ 91%] Linking CXX executable wishlist_test
+[ 92%] Linking CXX executable shipping_test
+make[2]: Leaving directory '/workspace/cpp-test/build'
+[ 92%] Built target wishlist_test
+make[2]: Entering directory '/workspace/cpp-test/build'
+make[2]: Leaving directory '/workspace/cpp-test/build'
+make[2]: Entering directory '/workspace/cpp-test/build'
+[ 93%] Building CXX object CMakeFiles/payment_test.dir/test/payment_test.cc.o
+make[2]: Leaving directory '/workspace/cpp-test/build'
+[ 93%] Built target shipping_test
+make[2]: Entering directory '/workspace/cpp-test/build'
+make[2]: Leaving directory '/workspace/cpp-test/build'
+make[2]: Entering directory '/workspace/cpp-test/build'
+[ 94%] Building CXX object CMakeFiles/refund_test.dir/test/refund_test.cc.o
+/workspace/cpp-test/test/payment_test.cc:5:12: warning: 'unusedpayment' defined but not used [-Wunused-variable]
+    5 | static int unusedpayment;
+      |            ^~~~~~~~~~~~~
+[ 95%] Linking CXX executable payment_test
+make[2]: Leaving directory '/workspace/cpp-test/build'
+[ 95%] Built target payment_test
+make[2]: Entering directory '/workspace/cpp-test/build'
+make[2]: Leaving directory '/workspace/cpp-test/build'
+make[2]: Entering directory '/workspace/cpp-test/build'
+[ 96%] Building CXX object CMakeFiles/report_test.dir/test/report_test.cc.o
+/workspace/cpp-test/test/refund_test.cc:5:12: warning: 'unusedrefund' defined but not used [-Wunused-variable]
+    5 | static int unusedrefund;
+      |            ^~~~~~~~~~~~
+[ 97%] Linking CXX executable refund_test
+make[2]: Leaving directory '/workspace/cpp-test/build'
+[ 97%] Built target refund_test
+make[2]: Entering directory '/workspace/cpp-test/build'
+make[2]: Leaving directory '/workspace/cpp-test/build'
+make[2]: Entering directory '/workspace/cpp-test/build'
+[ 98%] Building CXX object CMakeFiles/banner_test.dir/test/banner_test.cc.o
+/workspace/cpp-test/test/report_test.cc:5:12: warning: 'unusedreport' defined but not used [-Wunused-variable]
+    5 | static int unusedreport;
+      |            ^~~~~~~~~~~~
+[ 99%] Linking CXX executable report_test
+make[2]: Leaving directory '/workspace/cpp-test/build'
+[ 99%] Built target report_test
+/workspace/cpp-test/test/banner_test.cc:5:12: warning: 'unusedbanner' defined but not used [-Wunused-variable]
+    5 | static int unusedbanner;
+      |            ^~~~~~~~~~~~
+[100%] Linking CXX executable banner_test
+make[2]: Leaving directory '/workspace/cpp-test/build'
+[100%] Built target banner_test
+make[1]: Leaving directory '/workspace/cpp-test/build'
+make: Leaving directory '/workspace/cpp-test/build'
++ ctest -V
+Internal ctest changing into directory: /workspace/cpp-test/build
+UpdateCTestConfiguration  from :/workspace/cpp-test/build/DartConfiguration.tcl
+UpdateCTestConfiguration  from :/workspace/cpp-test/build/DartConfiguration.tcl
+Test project /workspace/cpp-test/build
+Constructing a list of tests
+Done constructing a list of tests
+Updating test list for fixtures
+Added 0 tests to meet fixture requirements
+Checking test dependency graph...
+Checking test dependency graph end
+test 1
+      Start  1: cart_test
+
+1: Test command: /workspace/cpp-test/build/cart_test
+1: Working Directory: /workspace/cpp-test/build
+1: Test timeout computed to be: 10000000
+1: cartTotal: 5
+1: cart:a
+ 1/25 Test  #1: cart_test ........................   Passed    0.00 sec
+test 2
+      Start  2: price_test
+
+2: Test command: /workspace/cpp-test/build/price_test
+2: Working Directory: /workspace/cpp-test/build
+2: Test timeout computed to be: 10000000
+2: priceTotal: 5
+2: price:a
+ 2/25 Test  #2: price_test .......................   Passed    0.00 sec
+test 3
+      Start  3: tax_test
+
+3: Test command: /workspace/cpp-test/build/tax_test
+3: Working Directory: /workspace/cpp-test/build
+3: Test timeout computed to be: 10000000
+3: taxTotal: 5
+3: tax:a
+ 3/25 Test  #3: tax_test .........................   Passed    0.00 sec
+test 4
+      Start  4: user_test
+
+4: Test command: /workspace/cpp-test/build/user_test
+4: Working Directory: /workspace/cpp-test/build
+4: Test timeout computed to be: 10000000
+4: userTotal: 5
+4: user:a
+ 4/25 Test  #4: user_test ........................   Passed    0.00 sec
+test 5
+      Start  5: order_test
+
+5: Test command: /workspace/cpp-test/build/order_test
+5: Working Directory: /workspace/cpp-test/build
+5: Test timeout computed to be: 10000000
+5: orderTotal: 5
+5: order:a
+ 5/25 Test  #5: order_test .......................   Passed    0.00 sec
+test 6
+      Start  6: stock_test
+
+6: Test command: /workspace/cpp-test/build/stock_test
+6: Working Directory: /workspace/cpp-test/build
+6: Test timeout computed to be: 10000000
+6: stockTotal: 5
+6: stock:a
+ 6/25 Test  #6: stock_test .......................   Passed    0.00 sec
+test 7
+      Start  7: coupon_test
+
+7: Test command: /workspace/cpp-test/build/coupon_test
+7: Working Directory: /workspace/cpp-test/build
+7: Test timeout computed to be: 10000000
+7: couponTotal: 6
+7: coupon_test.cc:10: Failure: expected 5, got 6
+ 7/25 Test  #7: coupon_test ......................***Failed    0.00 sec
+test 8
+      Start  8: address_test
+
+8: Test command: /workspace/cpp-test/build/address_test
+8: Working Directory: /workspace/cpp-test/build
+8: Test timeout computed to be: 10000000
+8: addressTotal: 5
+8: address:a
+ 8/25 Test  #8: address_test .....................   Passed    0.00 sec
+test 9
+      Start  9: invoice_test
+
+9: Test command: /workspace/cpp-test/build/invoice_test
+9: Working Directory: /workspace/cpp-test/build
+9: Test timeout computed to be: 10000000
+9: invoiceTotal: 5
+9: invoice:a
+ 9/25 Test  #9: invoice_test .....................   Passed    0.00 sec
+test 10
+      Start 10: search_test
+
+10: Test command: /workspace/cpp-test/build/search_test
+10: Working Directory: /workspace/cpp-test/build
+10: Test timeout computed to be: 10000000
+10: searchTotal: 5
+10: search:a
+10/25 Test #10: search_test ......................   Passed    0.00 sec
+test 11
+      Start 11: menu_test
+
+11: Test command: /workspace/cpp-test/build/menu_test
+11: Working Directory: /workspace/cpp-test/build
+11: Test timeout computed to be: 10000000
+11: menuTotal: 5
+11: menu:a
+11/25 Test #11: menu_test ........................   Passed    0.00 sec
+test 12
+      Start 12: theme_test
+
+12: Test command: /workspace/cpp-test/build/theme_test
+12: Working Directory: /workspace/cpp-test/build
+12: Test timeout computed to be: 10000000
+12: themeTotal: 5
+12: theme:a
+12/25 Test #12: theme_test .......................   Passed    0.00 sec
+test 13
+      Start 13: locale_test
+
+13: Test command: /workspace/cpp-test/build/locale_test
+13: Working Directory: /workspace/cpp-test/build
+13: Test timeout computed to be: 10000000
+13: localeTotal: 5
+13: locale:a
+13/25 Test #13: locale_test ......................   Passed    0.00 sec
+test 14
+      Start 14: session_test
+
+14: Test command: /workspace/cpp-test/build/session_test
+14: Working Directory: /workspace/cpp-test/build
+14: Test timeout computed to be: 10000000
+14: sessionTotal: 5
+14: session:a
+14/25 Test #14: session_test .....................   Passed    0.00 sec
+test 15
+      Start 15: router_test
+
+15: Test command: /workspace/cpp-test/build/router_test
+15: Working Directory: /workspace/cpp-test/build
+15: Test timeout computed to be: 10000000
+15: routerTotal: 5
+15: router:a
+15/25 Test #15: router_test ......................   Passed    0.00 sec
+test 16
+      Start 16: upload_test
+
+16: Test command: /workspace/cpp-test/build/upload_test
+16: Working Directory: /workspace/cpp-test/build
+16: Test timeout computed to be: 10000000
+16: uploadTotal: 5
+16: upload:a
+16/25 Test #16: upload_test ......................   Passed    0.00 sec
+test 17
+      Start 17: avatar_test
+
+17: Test command: /workspace/cpp-test/build/avatar_test
+17: Working Directory: /workspace/cpp-test/build
+17: Test timeout computed to be: 10000000
+17: avatarTotal: 5
+17: avatar:a
+17/25 Test #17: avatar_test ......................   Passed    0.00 sec
+test 18
+      Start 18: rating_test
+
+18: Test command: /workspace/cpp-test/build/rating_test
+18: Working Directory: /workspace/cpp-test/build
+18: Test timeout computed to be: 10000000
+18: ratingTotal: 5
+18: rating:a
+18/25 Test #18: rating_test ......................   Passed    0.00 sec
+test 19
+      Start 19: review_test
+
+19: Test command: /workspace/cpp-test/build/review_test
+19: Working Directory: /workspace/cpp-test/build
+19: Test timeout computed to be: 10000000
+19: reviewTotal: 5
+19: review:a
+19/25 Test #19: review_test ......................   Passed    0.00 sec
+test 20
+      Start 20: wishlist_test
+
+20: Test command: /workspace/cpp-test/build/wishlist_test
+20: Working Directory: /workspace/cpp-test/build
+20: Test timeout computed to be: 10000000
+20: wishlistTotal: 5
+20: wishlist:a
+20/25 Test #20: wishlist_test ....................   Passed    0.00 sec
+test 21
+      Start 21: shipping_test
+
+21: Test command: /workspace/cpp-test/build/shipping_test
+21: Working Directory: /workspace/cpp-test/build
+21: Test timeout computed to be: 10000000
+21: shippingTotal: 5
+21: shipping:a
+21/25 Test #21: shipping_test ....................   Passed    0.00 sec
+test 22
+      Start 22: payment_test
+
+22: Test command: /workspace/cpp-test/build/payment_test
+22: Working Directory: /workspace/cpp-test/build
+22: Test timeout computed to be: 10000000
+22: paymentTotal: 5
+22: payment:a
+22/25 Test #22: payment_test .....................   Passed    0.00 sec
+test 23
+      Start 23: refund_test
+
+23: Test command: /workspace/cpp-test/build/refund_test
+23: Working Directory: /workspace/cpp-test/build
+23: Test timeout computed to be: 10000000
+23: refundTotal: 5
+23: refund:a
+23/25 Test #23: refund_test ......................   Passed    0.00 sec
+test 24
+      Start 24: report_test
+
+24: Test command: /workspace/cpp-test/build/report_test
+24: Working Directory: /workspace/cpp-test/build
+24: Test timeout computed to be: 10000000
+24: reportTotal: 5
+24: report:a
+24/25 Test #24: report_test ......................   Passed    0.00 sec
+test 25
+      Start 25: banner_test
+
+25: Test command: /workspace/cpp-test/build/banner_test
+25: Working Directory: /workspace/cpp-test/build
+25: Test timeout computed to be: 10000000
+25: bannerTotal: 5
+25: banner:a
+25/25 Test #25: banner_test ......................   Passed    0.00 sec
+
+96% tests passed, 1 tests failed out of 25
+
+Total Test time (real) =   0.05 sec
+
+The following tests FAILED:
+	  7 - coupon_test (Failed)
+Errors while running CTest
+Output from these tests are in: /workspace/cpp-test/build/Testing/Temporary/LastTest.log
+Use "--rerun-failed --output-on-failure" to re-run the failed cases verbosely.
+script returned exit code 2

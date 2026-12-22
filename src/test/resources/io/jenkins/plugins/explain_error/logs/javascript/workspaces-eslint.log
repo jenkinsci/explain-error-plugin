@@ -1,0 +1,723 @@
++ npm test --workspaces
+
+> @shop/admin@1.0.0 test
+> vitest run --reporter=verbose
+
+
+ RUN  v5.1.2 /workspace/ws-eslint/packages/admin
+
+ ✓ test/avatar.test.mjs > avatar > sums the items 2ms
+ ✓ test/avatar.test.mjs > avatar > is zero without items 0ms
+ ✓ test/avatar.test.mjs > avatar > trims the label 0ms
+ ✓ test/address.test.mjs > address > sums the items 2ms
+ ✓ test/address.test.mjs > address > is zero without items 0ms
+ ✓ test/address.test.mjs > address > trims the label 0ms
+ ✓ test/invoice.test.mjs > invoice > sums the items 19ms
+ ✓ test/invoice.test.mjs > invoice > is zero without items 0ms
+ ✓ test/invoice.test.mjs > invoice > trims the label 0ms
+ ✓ test/locale.test.mjs > locale > sums the items 11ms
+ ✓ test/locale.test.mjs > locale > is zero without items 0ms
+ ✓ test/locale.test.mjs > locale > trims the label 0ms
+ ✓ test/banner.test.mjs > banner > sums the items 23ms
+ ✓ test/banner.test.mjs > banner > is zero without items 1ms
+ ✓ test/banner.test.mjs > banner > trims the label 0ms
+ ✓ test/footer.test.mjs > footer > sums the items 23ms
+ ✓ test/footer.test.mjs > footer > is zero without items 0ms
+ ✓ test/footer.test.mjs > footer > trims the label 0ms
+ ✓ test/logout.test.mjs > logout > sums the items 20ms
+ ✓ test/logout.test.mjs > logout > is zero without items 0ms
+ ✓ test/logout.test.mjs > logout > trims the label 0ms
+ ✓ test/format.test.mjs > format > sums the items 2ms
+ ✓ test/format.test.mjs > format > is zero without items 0ms
+ ✓ test/format.test.mjs > format > trims the label 0ms
+ ✓ test/cache.test.mjs > cache > sums the items 16ms
+ ✓ test/cache.test.mjs > cache > is zero without items 1ms
+ ✓ test/cache.test.mjs > cache > trims the label 0ms
+ ✓ test/order.test.mjs > order > sums the items 2ms
+ ✓ test/order.test.mjs > order > is zero without items 0ms
+ ✓ test/order.test.mjs > order > trims the label 0ms
+ ✓ test/color.test.mjs > color > sums the items 2ms
+ ✓ test/color.test.mjs > color > is zero without items 0ms
+ ✓ test/color.test.mjs > color > trims the label 4ms
+ ✓ test/header.test.mjs > header > sums the items 3ms
+ ✓ test/header.test.mjs > header > is zero without items 0ms
+ ✓ test/header.test.mjs > header > trims the label 0ms
+ ✓ test/cart.test.mjs > cart > sums the items 2ms
+ ✓ test/cart.test.mjs > cart > is zero without items 17ms
+ ✓ test/cart.test.mjs > cart > trims the label 0ms
+ ✓ test/date.test.mjs > date > sums the items 13ms
+ ✓ test/date.test.mjs > date > is zero without items 0ms
+ ✓ test/date.test.mjs > date > trims the label 0ms
+ ✓ test/menu.test.mjs > menu > sums the items 14ms
+ ✓ test/menu.test.mjs > menu > is zero without items 0ms
+ ✓ test/menu.test.mjs > menu > trims the label 0ms
+ ✓ test/money.test.mjs > money > sums the items 11ms
+ ✓ test/money.test.mjs > money > is zero without items 0ms
+ ✓ test/money.test.mjs > money > trims the label 0ms
+ ✓ test/login.test.mjs > login > sums the items 11ms
+ ✓ test/login.test.mjs > login > is zero without items 1ms
+ ✓ test/login.test.mjs > login > trims the label 0ms
+ ✓ test/logger.test.mjs > logger > sums the items 2ms
+ ✓ test/logger.test.mjs > logger > is zero without items 0ms
+ ✓ test/logger.test.mjs > logger > trims the label 0ms
+
+ Test Files  18 passed (18)
+      Tests  54 passed (54)
+   Start at  09:49:51
+   Duration  4.14s (import 41%, transform 26%, tests 17%, worker 16%)
+
+    Isolate  18 workers spawned · ~514ms startup each (spawn + environment, per file)
+             at least ~2.57s faster with isolate: false — reuses workers across files instead of one per file
+
+
+> @shop/cart@1.0.0 test
+> vitest run --reporter=verbose --globals
+
+
+ RUN  v5.1.2 /workspace/ws-eslint/packages/cart
+
+ ✓ test/rating.test.mjs > rating > sums the items 1ms
+ ✓ test/rating.test.mjs > rating > is zero without items 0ms
+ ✓ test/rating.test.mjs > rating > trims the label 0ms
+ ✓ test/format.test.mjs > format > sums the items 10ms
+ ✓ test/format.test.mjs > format > is zero without items 0ms
+ ✓ test/format.test.mjs > format > trims the label 0ms
+ ✓ test/invoice.test.mjs > invoice > sums the items 13ms
+ ✓ test/invoice.test.mjs > invoice > is zero without items 0ms
+ ✓ test/invoice.test.mjs > invoice > trims the label 0ms
+ ✓ test/header.test.mjs > header > sums the items 14ms
+ ✓ test/header.test.mjs > header > is zero without items 0ms
+ ✓ test/header.test.mjs > header > trims the label 0ms
+ ✓ test/locale.test.mjs > locale > sums the items 19ms
+ ✓ test/locale.test.mjs > locale > is zero without items 0ms
+ ✓ test/locale.test.mjs > locale > trims the label 0ms
+ ✓ test/color.test.mjs > color > sums the items 10ms
+ ✓ test/color.test.mjs > color > is zero without items 0ms
+ ✓ test/color.test.mjs > color > trims the label 0ms
+ ✓ test/logger.test.mjs > logger > sums the items 2ms
+ ✓ test/logger.test.mjs > logger > is zero without items 0ms
+ ✓ test/logger.test.mjs > logger > trims the label 0ms
+ ✓ test/footer.test.mjs > footer > sums the items 16ms
+ ✓ test/footer.test.mjs > footer > is zero without items 0ms
+ ✓ test/footer.test.mjs > footer > trims the label 0ms
+ ✓ test/date.test.mjs > date > sums the items 2ms
+ ✓ test/date.test.mjs > date > is zero without items 0ms
+ ✓ test/date.test.mjs > date > trims the label 17ms
+ ✓ test/payment.test.mjs > payment > sums the items 2ms
+ ✓ test/payment.test.mjs > payment > is zero without items 0ms
+ ✓ test/payment.test.mjs > payment > trims the label 0ms
+ ✓ test/login.test.mjs > login > sums the items 10ms
+ ✓ test/login.test.mjs > login > is zero without items 1ms
+ ✓ test/login.test.mjs > login > trims the label 0ms
+ ✓ test/logout.test.mjs > logout > sums the items 2ms
+ ✓ test/logout.test.mjs > logout > is zero without items 17ms
+ ✓ test/logout.test.mjs > logout > trims the label 0ms
+ ✓ test/price.test.mjs > price > sums the items 2ms
+ ✓ test/price.test.mjs > price > is zero without items 0ms
+ ✓ test/price.test.mjs > price > trims the label 0ms
+ ✓ test/queue.test.mjs > queue > sums the items 2ms
+ ✓ test/queue.test.mjs > queue > is zero without items 0ms
+ ✓ test/queue.test.mjs > queue > trims the label 0ms
+ ✓ test/money.test.mjs > money > sums the items 8ms
+ ✓ test/money.test.mjs > money > is zero without items 1ms
+ ✓ test/money.test.mjs > money > trims the label 1ms
+ ✓ test/order.test.mjs > order > sums the items 2ms
+ ✓ test/order.test.mjs > order > is zero without items 0ms
+ ✓ test/order.test.mjs > order > trims the label 0ms
+ ✓ test/parse.test.mjs > parse > sums the items 18ms
+ ✓ test/parse.test.mjs > parse > is zero without items 0ms
+ ✓ test/parse.test.mjs > parse > trims the label 0ms
+ ✓ test/menu.test.mjs > menu > sums the items 2ms
+ ✓ test/menu.test.mjs > menu > is zero without items 0ms
+ ✓ test/menu.test.mjs > menu > trims the label 0ms
+
+ Test Files  18 passed (18)
+      Tests  54 passed (54)
+   Start at  09:49:56
+   Duration  3.52s (import 39%, transform 24%, worker 23%, tests 14%, environment 1%)
+
+    Isolate  18 workers spawned · ~430ms startup each (spawn + environment, per file)
+             at least ~2.15s faster with isolate: false — reuses workers across files instead of one per file
+
+
+> @shop/checkout@1.0.0 test
+> jest --verbose --coverage
+
+------------|---------|----------|---------|---------|-------------------
+File        | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s 
+------------|---------|----------|---------|---------|-------------------
+All files   |   66.66 |       50 |      75 |   57.14 |                   
+ invoice.js |   66.66 |       50 |      75 |   57.14 | 11-14             
+ locale.js  |   66.66 |       50 |      75 |   57.14 | 11-14             
+ logger.js  |   66.66 |       50 |      75 |   57.14 | 11-14             
+ login.js   |   66.66 |       50 |      75 |   57.14 | 11-14             
+ logout.js  |   66.66 |       50 |      75 |   57.14 | 11-14             
+ menu.js    |   66.66 |       50 |      75 |   57.14 | 11-14             
+ money.js   |   66.66 |       50 |      75 |   57.14 | 11-14             
+ order.js   |   66.66 |       50 |      75 |   57.14 | 11-14             
+ parse.js   |   66.66 |       50 |      75 |   57.14 | 11-14             
+ payment.js |   66.66 |       50 |      75 |   57.14 | 11-14             
+ price.js   |   66.66 |       50 |      75 |   57.14 | 11-14             
+ queue.js   |   66.66 |       50 |      75 |   57.14 | 11-14             
+ rating.js  |   66.66 |       50 |      75 |   57.14 | 11-14             
+ refund.js  |   66.66 |       50 |      75 |   57.14 | 11-14             
+ report.js  |   66.66 |       50 |      75 |   57.14 | 11-14             
+ retry.js   |   66.66 |       50 |      75 |   57.14 | 11-14             
+ review.js  |   66.66 |       50 |      75 |   57.14 | 11-14             
+ router.js  |   66.66 |       50 |      75 |   57.14 | 11-14             
+------------|---------|----------|---------|---------|-------------------
+Test Suites: 18 passed, 18 total
+Tests:       54 passed, 54 total
+Snapshots:   0 total
+Time:        2.214 s, estimated 3 s
+Ran all test suites.
+
+> @shop/forms@1.0.0 test
+> vitest run --reporter=verbose --coverage
+
+
+ RUN  v5.1.2 /workspace/ws-eslint/packages/forms
+      Coverage enabled with v8
+
+ ✓ test/router.test.mjs > router > sums the items 16ms
+ ✓ test/router.test.mjs > router > is zero without items 0ms
+ ✓ test/router.test.mjs > router > trims the label 14ms
+stderr | test/session.test.mjs > session > reports a failed request
+Error: request failed with status 503, will retry
+
+ ✓ test/session.test.mjs > session > sums the items 7ms
+ ✓ test/session.test.mjs > session > is zero without items 0ms
+ ✓ test/session.test.mjs > session > trims the label 0ms
+ ✓ test/session.test.mjs > session > reports a failed request 22ms
+ ✓ test/review.test.mjs > review > sums the items 15ms
+ ✓ test/review.test.mjs > review > is zero without items 0ms
+ ✓ test/review.test.mjs > review > trims the label 0ms
+ ✓ test/search.test.mjs > search > sums the items 13ms
+ ✓ test/search.test.mjs > search > is zero without items 0ms
+ ✓ test/search.test.mjs > search > trims the label 0ms
+ ✓ test/parse.test.mjs > parse > sums the items 2ms
+ ✓ test/parse.test.mjs > parse > is zero without items 15ms
+ ✓ test/parse.test.mjs > parse > trims the label 0ms
+ ✓ test/order.test.mjs > order > sums the items 3ms
+ ✓ test/order.test.mjs > order > is zero without items 0ms
+ ✓ test/order.test.mjs > order > trims the label 0ms
+ ✓ test/money.test.mjs > money > sums the items 11ms
+ ✓ test/money.test.mjs > money > is zero without items 0ms
+ ✓ test/money.test.mjs > money > trims the label 0ms
+ ✓ test/rating.test.mjs > rating > sums the items 15ms
+ ✓ test/rating.test.mjs > rating > is zero without items 0ms
+ ✓ test/rating.test.mjs > rating > trims the label 0ms
+ ✓ test/refund.test.mjs > refund > sums the items 13ms
+ ✓ test/refund.test.mjs > refund > is zero without items 0ms
+ ✓ test/refund.test.mjs > refund > trims the label 0ms
+ ✓ test/stock.test.mjs > stock > sums the items 19ms
+ ✓ test/stock.test.mjs > stock > is zero without items 0ms
+ ✓ test/stock.test.mjs > stock > trims the label 0ms
+ ✓ test/payment.test.mjs > payment > sums the items 3ms
+ ✓ test/payment.test.mjs > payment > is zero without items 0ms
+ ✓ test/payment.test.mjs > payment > trims the label 0ms
+ ✓ test/report.test.mjs > report > sums the items 16ms
+ ✓ test/report.test.mjs > report > is zero without items 0ms
+ ✓ test/report.test.mjs > report > trims the label 0ms
+ ✓ test/retry.test.mjs > retry > sums the items 19ms
+ ✓ test/retry.test.mjs > retry > is zero without items 0ms
+ ✓ test/retry.test.mjs > retry > trims the label 0ms
+ ✓ test/shipping.test.mjs > shipping > sums the items 15ms
+ ✓ test/shipping.test.mjs > shipping > is zero without items 0ms
+ ✓ test/shipping.test.mjs > shipping > trims the label 0ms
+ ✓ test/signup.test.mjs > signup > sums the items 3ms
+ ✓ test/signup.test.mjs > signup > is zero without items 0ms
+ ✓ test/signup.test.mjs > signup > trims the label 15ms
+ ✓ test/queue.test.mjs > queue > sums the items 11ms
+ ✓ test/queue.test.mjs > queue > is zero without items 0ms
+ ✓ test/queue.test.mjs > queue > trims the label 0ms
+ ✓ test/price.test.mjs > price > sums the items 12ms
+ ✓ test/price.test.mjs > price > is zero without items 0ms
+ ✓ test/price.test.mjs > price > trims the label 0ms
+ ✓ test/menu.test.mjs > menu > sums the items 7ms
+ ✓ test/menu.test.mjs > menu > is zero without items 0ms
+ ✓ test/menu.test.mjs > menu > trims the label 0ms
+
+ Test Files  18 passed (18)
+      Tests  55 passed (55)
+   Start at  09:50:03
+   Duration  4.62s (worker 43%, import 31%, transform 15%, tests 12%)
+
+    Isolate  18 workers spawned · ~457ms startup each (spawn + environment, per file)
+             at least ~2.29s faster with isolate: false — reuses workers across files instead of one per file
+
+ % Coverage report from v8
+-------------|---------|----------|---------|---------|-------------------
+File         | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s 
+-------------|---------|----------|---------|---------|-------------------
+All files    |   66.66 |       50 |      75 |   57.14 |                   
+ menu.js     |   66.66 |       50 |      75 |   57.14 | 11-14             
+ money.js    |   66.66 |       50 |      75 |   57.14 | 11-14             
+ order.js    |   66.66 |       50 |      75 |   57.14 | 11-14             
+ parse.js    |   66.66 |       50 |      75 |   57.14 | 11-14             
+ payment.js  |   66.66 |       50 |      75 |   57.14 | 11-14             
+ price.js    |   66.66 |       50 |      75 |   57.14 | 11-14             
+ queue.js    |   66.66 |       50 |      75 |   57.14 | 11-14             
+ rating.js   |   66.66 |       50 |      75 |   57.14 | 11-14             
+ refund.js   |   66.66 |       50 |      75 |   57.14 | 11-14             
+ report.js   |   66.66 |       50 |      75 |   57.14 | 11-14             
+ retry.js    |   66.66 |       50 |      75 |   57.14 | 11-14             
+ review.js   |   66.66 |       50 |      75 |   57.14 | 11-14             
+ router.js   |   66.66 |       50 |      75 |   57.14 | 11-14             
+ search.js   |   66.66 |       50 |      75 |   57.14 | 11-14             
+ session.js  |   66.66 |       50 |      75 |   57.14 | 11-14             
+ shipping.js |   66.66 |       50 |      75 |   57.14 | 11-14             
+ signup.js   |   66.66 |       50 |      75 |   57.14 | 11-14             
+ stock.js    |   66.66 |       50 |      75 |   57.14 | 11-14             
+-------------|---------|----------|---------|---------|-------------------
+
+=============================== Coverage summary ===============================
+Statements   : 66.66% ( 108/162 )
+Branches     : 50% ( 36/72 )
+Functions    : 75% ( 54/72 )
+Lines        : 57.14% ( 72/126 )
+================================================================================
+
+> @shop/kit@1.0.0 test
+> mocha
+
+
+
+  price
+    ✔ sums the items
+    ✔ is zero without items
+    ✔ trims the label
+
+  queue
+    ✔ sums the items
+    ✔ is zero without items
+    ✔ trims the label
+
+  rating
+    ✔ sums the items
+    ✔ is zero without items
+    ✔ trims the label
+
+  refund
+    ✔ sums the items
+    ✔ is zero without items
+    ✔ trims the label
+
+  report
+    ✔ sums the items
+    ✔ is zero without items
+    ✔ trims the label
+
+  retry
+    ✔ sums the items
+    ✔ is zero without items
+    ✔ trims the label
+
+  review
+    ✔ sums the items
+    ✔ is zero without items
+    ✔ trims the label
+
+  router
+    ✔ sums the items
+    ✔ is zero without items
+    ✔ trims the label
+
+  search
+    ✔ sums the items
+    ✔ is zero without items
+    ✔ trims the label
+
+  session
+    ✔ sums the items
+    ✔ is zero without items
+    ✔ trims the label
+Error: request failed with status 503, will retry
+    ✔ reports a failed request
+
+  shipping
+    ✔ sums the items
+    ✔ is zero without items
+    ✔ trims the label
+
+  signup
+    ✔ sums the items
+    ✔ is zero without items
+    ✔ trims the label
+
+  stock
+    ✔ sums the items
+    ✔ is zero without items
+    ✔ trims the label
+
+  tax
+    ✔ sums the items
+    ✔ is zero without items
+    ✔ trims the label
+
+  theme
+    ✔ sums the items
+    ✔ is zero without items
+    ✔ trims the label
+
+  token
+    ✔ sums the items
+    ✔ is zero without items
+    ✔ trims the label
+
+  upload
+    ✔ sums the items
+    ✔ is zero without items
+    ✔ trims the label
+Error: request failed with status 503, will retry
+    ✔ reports a failed request
+
+  user
+    ✔ sums the items
+    ✔ is zero without items
+    ✔ trims the label
+
+
+  56 passing (28ms)
+
+
+> @shop/lint-rules@1.0.0 test
+> eslint src
+
+
+/workspace/ws-eslint/packages/lint-rules/src/address.js
+  1:7   warning  'unusedaddress' is assigned a value but never used  no-unused-vars
+  2:21  warning  'b' is defined but never used                       no-unused-vars
+  3:3   error    'console' is not defined                            no-undef
+  3:3   warning  Unexpected console statement                        no-console
+
+/workspace/ws-eslint/packages/lint-rules/src/avatar.js
+  1:7   warning  'unusedavatar' is assigned a value but never used  no-unused-vars
+  2:20  warning  'b' is defined but never used                      no-unused-vars
+  3:3   error    'console' is not defined                           no-undef
+  3:3   warning  Unexpected console statement                       no-console
+
+/workspace/ws-eslint/packages/lint-rules/src/banner.js
+  1:7   warning  'unusedbanner' is assigned a value but never used  no-unused-vars
+  2:20  warning  'b' is defined but never used                      no-unused-vars
+  3:3   error    'console' is not defined                           no-undef
+  3:3   warning  Unexpected console statement                       no-console
+
+/workspace/ws-eslint/packages/lint-rules/src/cache.js
+  1:7   warning  'unusedcache' is assigned a value but never used  no-unused-vars
+  2:19  warning  'b' is defined but never used                     no-unused-vars
+  3:3   error    'console' is not defined                          no-undef
+  3:3   warning  Unexpected console statement                      no-console
+
+/workspace/ws-eslint/packages/lint-rules/src/coupon.js
+  1:7   warning  'unusedcoupon' is assigned a value but never used  no-unused-vars
+  2:20  warning  'b' is defined but never used                      no-unused-vars
+  3:3   error    'console' is not defined                           no-undef
+  3:3   warning  Unexpected console statement                       no-console
+  4:14  error    'discountRate' is not defined                      no-undef
+
+/workspace/ws-eslint/packages/lint-rules/src/retry.js
+  1:7   warning  'unusedretry' is assigned a value but never used  no-unused-vars
+  2:19  warning  'b' is defined but never used                     no-unused-vars
+  3:3   error    'console' is not defined                          no-undef
+  3:3   warning  Unexpected console statement                      no-console
+
+/workspace/ws-eslint/packages/lint-rules/src/review.js
+  1:7   warning  'unusedreview' is assigned a value but never used  no-unused-vars
+  2:20  warning  'b' is defined but never used                      no-unused-vars
+  3:3   error    'console' is not defined                           no-undef
+  3:3   warning  Unexpected console statement                       no-console
+
+/workspace/ws-eslint/packages/lint-rules/src/router.js
+  1:7   warning  'unusedrouter' is assigned a value but never used  no-unused-vars
+  2:20  warning  'b' is defined but never used                      no-unused-vars
+  3:3   error    'console' is not defined                           no-undef
+  3:3   warning  Unexpected console statement                       no-console
+
+/workspace/ws-eslint/packages/lint-rules/src/search.js
+  1:7   warning  'unusedsearch' is assigned a value but never used  no-unused-vars
+  2:20  warning  'b' is defined but never used                      no-unused-vars
+  3:3   error    'console' is not defined                           no-undef
+  3:3   warning  Unexpected console statement                       no-console
+
+/workspace/ws-eslint/packages/lint-rules/src/session.js
+  1:7   warning  'unusedsession' is assigned a value but never used  no-unused-vars
+  2:21  warning  'b' is defined but never used                       no-unused-vars
+  3:3   error    'console' is not defined                            no-undef
+  3:3   warning  Unexpected console statement                        no-console
+
+/workspace/ws-eslint/packages/lint-rules/src/shipping.js
+  1:7   warning  'unusedshipping' is assigned a value but never used  no-unused-vars
+  2:22  warning  'b' is defined but never used                        no-unused-vars
+  3:3   error    'console' is not defined                             no-undef
+  3:3   warning  Unexpected console statement                         no-console
+
+/workspace/ws-eslint/packages/lint-rules/src/signup.js
+  1:7   warning  'unusedsignup' is assigned a value but never used  no-unused-vars
+  2:20  warning  'b' is defined but never used                      no-unused-vars
+  3:3   error    'console' is not defined                           no-undef
+  3:3   warning  Unexpected console statement                       no-console
+
+/workspace/ws-eslint/packages/lint-rules/src/stock.js
+  1:7   warning  'unusedstock' is assigned a value but never used  no-unused-vars
+  2:19  warning  'b' is defined but never used                     no-unused-vars
+  3:3   error    'console' is not defined                          no-undef
+  3:3   warning  Unexpected console statement                      no-console
+
+/workspace/ws-eslint/packages/lint-rules/src/tax.js
+  1:7   warning  'unusedtax' is assigned a value but never used  no-unused-vars
+  2:17  warning  'b' is defined but never used                   no-unused-vars
+  3:3   error    'console' is not defined                        no-undef
+  3:3   warning  Unexpected console statement                    no-console
+
+/workspace/ws-eslint/packages/lint-rules/src/theme.js
+  1:7   warning  'unusedtheme' is assigned a value but never used  no-unused-vars
+  2:19  warning  'b' is defined but never used                     no-unused-vars
+  3:3   error    'console' is not defined                          no-undef
+  3:3   warning  Unexpected console statement                      no-console
+
+/workspace/ws-eslint/packages/lint-rules/src/token.js
+  1:7   warning  'unusedtoken' is assigned a value but never used  no-unused-vars
+  2:19  warning  'b' is defined but never used                     no-unused-vars
+  3:3   error    'console' is not defined                          no-undef
+  3:3   warning  Unexpected console statement                      no-console
+
+/workspace/ws-eslint/packages/lint-rules/src/upload.js
+  1:7   warning  'unusedupload' is assigned a value but never used  no-unused-vars
+  2:20  warning  'b' is defined but never used                      no-unused-vars
+  3:3   error    'console' is not defined                           no-undef
+  3:3   warning  Unexpected console statement                       no-console
+
+/workspace/ws-eslint/packages/lint-rules/src/user.js
+  1:7   warning  'unuseduser' is assigned a value but never used  no-unused-vars
+  2:18  warning  'b' is defined but never used                    no-unused-vars
+  3:3   error    'console' is not defined                         no-undef
+  3:3   warning  Unexpected console statement                     no-console
+
+/workspace/ws-eslint/packages/lint-rules/src/wishlist.js
+  1:7   warning  'unusedwishlist' is assigned a value but never used  no-unused-vars
+  2:22  warning  'b' is defined but never used                        no-unused-vars
+  3:3   error    'console' is not defined                             no-undef
+  3:3   warning  Unexpected console statement                         no-console
+
+✖ 77 problems (20 errors, 57 warnings)
+
+npm error Lifecycle script `test` failed with error:
+npm error code 1
+npm error path /workspace/ws-eslint/packages/lint-rules
+npm error workspace @shop/lint-rules@1.0.0
+npm error location /workspace/ws-eslint/packages/lint-rules
+npm error command failed
+npm error command sh -c eslint src
+
+
+> @shop/server@1.0.0 test
+> node --test --test-reporter=spec
+
+▶ address
+  ✔ sums the items (0.999273ms)
+  ✔ is zero without items (0.13158ms)
+  ✔ trims the label (0.19156ms)
+✔ address (14.546081ms)
+▶ avatar
+  ✔ sums the items (13.33948ms)
+  ✔ is zero without items (0.256901ms)
+  ✔ trims the label (0.233145ms)
+✔ avatar (15.12382ms)
+▶ banner
+  ✔ sums the items (1.247937ms)
+  ✔ is zero without items (0.181724ms)
+  ✔ trims the label (0.183047ms)
+✔ banner (6.950502ms)
+▶ cache
+  ✔ sums the items (1.351875ms)
+  ✔ is zero without items (0.191305ms)
+  ✔ trims the label (0.218852ms)
+✔ cache (4.57915ms)
+▶ cart
+  ✔ sums the items (5.288559ms)
+  ✔ is zero without items (0.22364ms)
+  ✔ trims the label (0.211913ms)
+✔ cart (7.118054ms)
+▶ color
+  ✔ sums the items (1.168404ms)
+  ✔ is zero without items (0.196316ms)
+  ✔ trims the label (0.235877ms)
+✔ color (6.551011ms)
+▶ date
+  ✔ sums the items (3.59157ms)
+  ✔ is zero without items (0.246576ms)
+  ✔ trims the label (0.203005ms)
+✔ date (5.354437ms)
+▶ footer
+  ✔ sums the items (2.315997ms)
+  ✔ is zero without items (0.212164ms)
+  ✔ trims the label (0.216024ms)
+✔ footer (4.121891ms)
+▶ format
+  ✔ sums the items (1.202391ms)
+  ✔ is zero without items (0.251146ms)
+  ✔ trims the label (0.348492ms)
+✔ format (15.585272ms)
+▶ shipping
+  ✔ sums the items (1.084055ms)
+  ✔ is zero without items (0.266457ms)
+  ✔ trims the label (0.19805ms)
+✔ shipping (2.747908ms)
+▶ signup
+  ✔ sums the items (3.943569ms)
+  ✔ is zero without items (0.20329ms)
+  ✔ trims the label (4.469314ms)
+✔ signup (9.965133ms)
+▶ stock
+  ✔ sums the items (5.477724ms)
+  ✔ is zero without items (0.205512ms)
+  ✔ trims the label (0.226218ms)
+✔ stock (7.200998ms)
+▶ tax
+  ✔ sums the items (1.124418ms)
+  ✔ is zero without items (0.170918ms)
+  ✔ trims the label (0.189234ms)
+✔ tax (2.684235ms)
+▶ theme
+  ✔ sums the items (1.145274ms)
+  ✔ is zero without items (0.165109ms)
+  ✔ trims the label (0.188275ms)
+✔ theme (2.687408ms)
+▶ token
+  ✔ sums the items (3.489981ms)
+  ✔ is zero without items (0.204594ms)
+  ✔ trims the label (0.196644ms)
+✔ token (5.416639ms)
+Error: request failed with status 503, will retry
+▶ upload
+  ✔ sums the items (1.119413ms)
+  ✔ is zero without items (0.182683ms)
+  ✔ trims the label (0.186426ms)
+  ✔ reports a failed request (4.998668ms)
+✔ upload (7.752468ms)
+▶ user
+  ✔ sums the items (1.349036ms)
+  ✔ is zero without items (0.180219ms)
+  ✔ trims the label (0.197926ms)
+✔ user (9.070053ms)
+▶ wishlist
+  ✔ sums the items (9.287726ms)
+  ✔ is zero without items (0.264599ms)
+  ✔ trims the label (0.204978ms)
+✔ wishlist (11.012022ms)
+ℹ tests 55
+ℹ suites 18
+ℹ pass 55
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1309.360596
+
+> @shop/types@1.0.0 test
+> tsc --noEmit --listFiles
+
+/workspace/node_modules/@typescript/typescript-linux-x64/lib/lib.es5.d.ts
+/workspace/node_modules/@typescript/typescript-linux-x64/lib/lib.es2015.d.ts
+/workspace/node_modules/@typescript/typescript-linux-x64/lib/lib.es2016.d.ts
+/workspace/node_modules/@typescript/typescript-linux-x64/lib/lib.es2017.d.ts
+/workspace/node_modules/@typescript/typescript-linux-x64/lib/lib.es2018.d.ts
+/workspace/node_modules/@typescript/typescript-linux-x64/lib/lib.es2019.d.ts
+/workspace/node_modules/@typescript/typescript-linux-x64/lib/lib.es2020.d.ts
+/workspace/node_modules/@typescript/typescript-linux-x64/lib/lib.es2021.d.ts
+/workspace/node_modules/@typescript/typescript-linux-x64/lib/lib.es2022.d.ts
+/workspace/node_modules/@typescript/typescript-linux-x64/lib/lib.es2023.d.ts
+/workspace/node_modules/@typescript/typescript-linux-x64/lib/lib.es2024.d.ts
+/workspace/node_modules/@typescript/typescript-linux-x64/lib/lib.es2025.d.ts
+/workspace/node_modules/@typescript/typescript-linux-x64/lib/lib.es2026.d.ts
+/workspace/node_modules/@typescript/typescript-linux-x64/lib/lib.dom.d.ts
+/workspace/node_modules/@typescript/typescript-linux-x64/lib/lib.dom.iterable.d.ts
+/workspace/node_modules/@typescript/typescript-linux-x64/lib/lib.dom.asynciterable.d.ts
+/workspace/node_modules/@typescript/typescript-linux-x64/lib/lib.webworker.importscripts.d.ts
+/workspace/node_modules/@typescript/typescript-linux-x64/lib/lib.scripthost.d.ts
+/workspace/node_modules/@typescript/typescript-linux-x64/lib/lib.es2015.core.d.ts
+/workspace/node_modules/@typescript/typescript-linux-x64/lib/lib.es2015.collection.d.ts
+/workspace/node_modules/@typescript/typescript-linux-x64/lib/lib.es2015.generator.d.ts
+/workspace/node_modules/@typescript/typescript-linux-x64/lib/lib.es2015.iterable.d.ts
+/workspace/node_modules/@typescript/typescript-linux-x64/lib/lib.es2015.promise.d.ts
+/workspace/node_modules/@typescript/typescript-linux-x64/lib/lib.es2015.proxy.d.ts
+/workspace/node_modules/@typescript/typescript-linux-x64/lib/lib.es2015.reflect.d.ts
+/workspace/node_modules/@typescript/typescript-linux-x64/lib/lib.es2015.symbol.d.ts
+/workspace/node_modules/@typescript/typescript-linux-x64/lib/lib.es2015.symbol.wellknown.d.ts
+/workspace/node_modules/@typescript/typescript-linux-x64/lib/lib.es2016.array.include.d.ts
+/workspace/node_modules/@typescript/typescript-linux-x64/lib/lib.es2016.intl.d.ts
+/workspace/node_modules/@typescript/typescript-linux-x64/lib/lib.es2017.arraybuffer.d.ts
+/workspace/node_modules/@typescript/typescript-linux-x64/lib/lib.es2017.date.d.ts
+/workspace/node_modules/@typescript/typescript-linux-x64/lib/lib.es2017.object.d.ts
+/workspace/node_modules/@typescript/typescript-linux-x64/lib/lib.es2017.sharedmemory.d.ts
+/workspace/node_modules/@typescript/typescript-linux-x64/lib/lib.es2017.string.d.ts
+/workspace/node_modules/@typescript/typescript-linux-x64/lib/lib.es2017.intl.d.ts
+/workspace/node_modules/@typescript/typescript-linux-x64/lib/lib.es2017.typedarrays.d.ts
+/workspace/node_modules/@typescript/typescript-linux-x64/lib/lib.es2018.asyncgenerator.d.ts
+/workspace/node_modules/@typescript/typescript-linux-x64/lib/lib.es2018.asynciterable.d.ts
+/workspace/node_modules/@typescript/typescript-linux-x64/lib/lib.es2018.intl.d.ts
+/workspace/node_modules/@typescript/typescript-linux-x64/lib/lib.es2018.promise.d.ts
+/workspace/node_modules/@typescript/typescript-linux-x64/lib/lib.es2018.regexp.d.ts
+/workspace/node_modules/@typescript/typescript-linux-x64/lib/lib.es2019.array.d.ts
+/workspace/node_modules/@typescript/typescript-linux-x64/lib/lib.es2019.object.d.ts
+/workspace/node_modules/@typescript/typescript-linux-x64/lib/lib.es2019.string.d.ts
+/workspace/node_modules/@typescript/typescript-linux-x64/lib/lib.es2019.symbol.d.ts
+/workspace/node_modules/@typescript/typescript-linux-x64/lib/lib.es2019.intl.d.ts
+/workspace/node_modules/@typescript/typescript-linux-x64/lib/lib.es2020.bigint.d.ts
+/workspace/node_modules/@typescript/typescript-linux-x64/lib/lib.es2020.date.d.ts
+/workspace/node_modules/@typescript/typescript-linux-x64/lib/lib.es2020.promise.d.ts
+/workspace/node_modules/@typescript/typescript-linux-x64/lib/lib.es2020.sharedmemory.d.ts
+/workspace/node_modules/@typescript/typescript-linux-x64/lib/lib.es2020.string.d.ts
+/workspace/node_modules/@typescript/typescript-linux-x64/lib/lib.es2020.symbol.wellknown.d.ts
+/workspace/node_modules/@typescript/typescript-linux-x64/lib/lib.es2020.intl.d.ts
+/workspace/node_modules/@typescript/typescript-linux-x64/lib/lib.es2020.number.d.ts
+/workspace/node_modules/@typescript/typescript-linux-x64/lib/lib.es2021.promise.d.ts
+/workspace/node_modules/@typescript/typescript-linux-x64/lib/lib.es2021.string.d.ts
+/workspace/node_modules/@typescript/typescript-linux-x64/lib/lib.es2021.weakref.d.ts
+/workspace/node_modules/@typescript/typescript-linux-x64/lib/lib.es2021.intl.d.ts
+/workspace/node_modules/@typescript/typescript-linux-x64/lib/lib.es2022.array.d.ts
+/workspace/node_modules/@typescript/typescript-linux-x64/lib/lib.es2022.error.d.ts
+/workspace/node_modules/@typescript/typescript-linux-x64/lib/lib.es2022.intl.d.ts
+/workspace/node_modules/@typescript/typescript-linux-x64/lib/lib.es2022.object.d.ts
+/workspace/node_modules/@typescript/typescript-linux-x64/lib/lib.es2022.string.d.ts
+/workspace/node_modules/@typescript/typescript-linux-x64/lib/lib.es2022.regexp.d.ts
+/workspace/node_modules/@typescript/typescript-linux-x64/lib/lib.es2023.array.d.ts
+/workspace/node_modules/@typescript/typescript-linux-x64/lib/lib.es2023.collection.d.ts
+/workspace/node_modules/@typescript/typescript-linux-x64/lib/lib.es2023.intl.d.ts
+/workspace/node_modules/@typescript/typescript-linux-x64/lib/lib.es2024.arraybuffer.d.ts
+/workspace/node_modules/@typescript/typescript-linux-x64/lib/lib.es2024.collection.d.ts
+/workspace/node_modules/@typescript/typescript-linux-x64/lib/lib.es2024.object.d.ts
+/workspace/node_modules/@typescript/typescript-linux-x64/lib/lib.es2024.promise.d.ts
+/workspace/node_modules/@typescript/typescript-linux-x64/lib/lib.es2024.regexp.d.ts
+/workspace/node_modules/@typescript/typescript-linux-x64/lib/lib.es2024.sharedmemory.d.ts
+/workspace/node_modules/@typescript/typescript-linux-x64/lib/lib.es2024.string.d.ts
+/workspace/node_modules/@typescript/typescript-linux-x64/lib/lib.es2025.collection.d.ts
+/workspace/node_modules/@typescript/typescript-linux-x64/lib/lib.es2025.float16.d.ts
+/workspace/node_modules/@typescript/typescript-linux-x64/lib/lib.es2025.intl.d.ts
+/workspace/node_modules/@typescript/typescript-linux-x64/lib/lib.es2025.iterator.d.ts
+/workspace/node_modules/@typescript/typescript-linux-x64/lib/lib.es2025.promise.d.ts
+/workspace/node_modules/@typescript/typescript-linux-x64/lib/lib.es2025.regexp.d.ts
+/workspace/node_modules/@typescript/typescript-linux-x64/lib/lib.es2026.array.d.ts
+/workspace/node_modules/@typescript/typescript-linux-x64/lib/lib.es2026.collection.d.ts
+/workspace/node_modules/@typescript/typescript-linux-x64/lib/lib.es2026.error.d.ts
+/workspace/node_modules/@typescript/typescript-linux-x64/lib/lib.es2026.iterator.d.ts
+/workspace/node_modules/@typescript/typescript-linux-x64/lib/lib.es2026.json.d.ts
+/workspace/node_modules/@typescript/typescript-linux-x64/lib/lib.es2026.math.d.ts
+/workspace/node_modules/@typescript/typescript-linux-x64/lib/lib.es2026.typedarrays.d.ts
+/workspace/node_modules/@typescript/typescript-linux-x64/lib/lib.decorators.d.ts
+/workspace/node_modules/@typescript/typescript-linux-x64/lib/lib.decorators.legacy.d.ts
+/workspace/node_modules/@typescript/typescript-linux-x64/lib/lib.es2026.full.d.ts
+/workspace/ws-eslint/packages/types/src/address.ts
+/workspace/ws-eslint/packages/types/src/avatar.ts
+/workspace/ws-eslint/packages/types/src/banner.ts
+/workspace/ws-eslint/packages/types/src/cache.ts
+/workspace/ws-eslint/packages/types/src/cart.ts
+/workspace/ws-eslint/packages/types/src/color.ts
+/workspace/ws-eslint/packages/types/src/date.ts
+/workspace/ws-eslint/packages/types/src/footer.ts
+/workspace/ws-eslint/packages/types/src/token.ts
+/workspace/ws-eslint/packages/types/src/upload.ts
+/workspace/ws-eslint/packages/types/src/user.ts
+/workspace/ws-eslint/packages/types/src/wishlist.ts
+script returned exit code 1

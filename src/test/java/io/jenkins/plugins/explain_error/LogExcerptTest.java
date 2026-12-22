@@ -44,6 +44,16 @@ class LogExcerptTest {
                 List.of("  \u25CF cart \u203A adds an item",
                         "    expect(received).toBe(expected)",
                         "    Received: 2"),
+                // Go, the compiler
+                List.of("internal/cart/cart_test.go:7:13: undefined: Totals"),
+                // Jest and Vitest, the file
+                List.of("FAIL src/cart.test.js", "", "  Cannot find module './cart'"),
+                // Mocha
+                List.of("  1 failing", "", "  1) cart", "       adds an item:", "      -50 !== 85"),
+                // ESLint
+                List.of("  4:14  error    'rate' is not defined  no-undef"),
+                // Ginkgo
+                List.of("  [FAIL] Probing container [It] should be restarted"),
                 // C
                 List.of("src/main.c:12:5: error: 'foo' undeclared (first use in this function)"),
                 // TypeScript
@@ -116,9 +126,9 @@ class LogExcerptTest {
             log.add("Caused by: exception " + "y".repeat(i));
         }
 
+        LogExcerpt excerpt = new LogExcerpt(200, true);
+        log.forEach(excerpt::add);
         for (int limit = 0; limit <= 200; limit++) {
-            LogExcerpt excerpt = new LogExcerpt(200, true);
-            log.forEach(excerpt::add);
             List<String> lines = excerpt.take(limit);
             assertTrue(lines.size() <= limit, lines.size() + " lines, " + limit + " allowed");
             assertTrue(limit == 0 || lines.get(lines.size() - 1).equals(log.get(log.size() - 1)));
@@ -160,5 +170,27 @@ class LogExcerptTest {
         LogExcerpt excerpt = new LogExcerpt(limit, true);
         log.forEach(excerpt::add);
         return excerpt.take(limit);
+    }
+
+    @Test
+    void filesAndOptionsNamedAfterErrorsAreNotErrors() {
+        List<String> log = new ArrayList<>(List.of("cart.js:4 Error: no such item"));
+        for (int i = 0; i < 300; i++) {
+            log.add("cc --error-on-warn -c src/lib" + i + "/error.c lib.error.d.ts");
+        }
+
+        assertTrue(take(log, LIMIT).contains("cart.js:4 Error: no such item"));
+        assertFalse(take(log, LIMIT).contains(log.get(20)));
+    }
+
+    @Test
+    void manyErrorsOfOneKindDoNotHideAnother() {
+        List<String> log = new ArrayList<>();
+        for (int i = 0; i < 200; i++) {
+            log.add(i == 100 ? "--- FAIL: TestCart (0.01s)" : "src/a" + i + ".c:3:1: error: 'x" + i + "' undeclared");
+        }
+        log.addAll(Collections.nCopies(200, "done"));
+
+        assertTrue(take(log, LIMIT).contains("--- FAIL: TestCart (0.01s)"));
     }
 }

@@ -1,0 +1,400 @@
+2026-05-07T22:53:11.6093627Z WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+2026-05-07T22:53:11.6151805Z WARNING: sun.misc.Unsafe::arrayBaseOffset has been called by io.prometheus.metrics.shaded.com_google_protobuf_4_34_0.UnsafeUtil (file:/home/runner/.gradle/caches/modules-2/files-2.1/io.prometheus/prometheus-metrics-exposition-formats/1.5.1/6674936927c33ff402574d499b93914153e1d9e8/prometheus-metrics-exposition-formats-1.5.1.jar)
+2026-05-07T22:53:11.6188225Z WARNING: Please consider reporting this to the maintainers of class io.prometheus.metrics.shaded.com_google_protobuf_4_34_0.UnsafeUtil
+2026-05-07T22:53:11.6217888Z WARNING: sun.misc.Unsafe::arrayBaseOffset will be removed in a future release
+2026-05-07T22:53:15.3073710Z > Task :module:spring-boot-webflux:javadoc
+2026-05-07T22:53:15.5112445Z > Task :module:spring-boot-webflux:javadocJar
+2026-05-07T22:53:15.5113565Z > Task :module:spring-boot-webflux:sourcesJar
+2026-05-07T22:53:15.6091830Z > Task :module:spring-boot-webflux:generateMetadataFileForMavenPublication
+2026-05-07T22:53:15.6093067Z > Task :module:spring-boot-webflux:generatePomFileForMavenPublication
+2026-05-07T22:53:15.6094163Z > Task :module:spring-boot-webflux:publishMavenPublicationToProjectRepository
+2026-05-07T22:53:15.6095216Z > Task :starter:spring-boot-starter-actuator:javadoc NO-SOURCE
+2026-05-07T22:53:15.6096042Z > Task :starter:spring-boot-starter-actuator:javadocJar
+2026-05-07T22:53:15.6096750Z > Task :starter:spring-boot-starter-actuator:sourcesJar
+2026-05-07T22:53:15.6097981Z > Task :starter:spring-boot-starter-actuator:generateMetadataFileForMavenPublication
+2026-05-07T22:53:15.6099131Z > Task :starter:spring-boot-starter-actuator:generatePomFileForMavenPublication
+2026-05-07T22:53:15.7115503Z > Task :starter:spring-boot-starter-actuator:publishMavenPublicationToProjectRepository
+2026-05-07T22:53:15.7137917Z > Task :starter:spring-boot-starter-micrometer-metrics:javadoc NO-SOURCE
+2026-05-07T22:53:15.7207913Z > Task :starter:spring-boot-starter-micrometer-metrics:javadocJar
+2026-05-07T22:53:15.7248001Z > Task :starter:spring-boot-starter-micrometer-metrics:sourcesJar
+2026-05-07T22:53:15.7298432Z > Task :starter:spring-boot-starter-micrometer-metrics:generateMetadataFileForMavenPublication
+2026-05-07T22:53:15.7383607Z > Task :starter:spring-boot-starter-micrometer-metrics:generatePomFileForMavenPublication
+2026-05-07T22:53:15.7408173Z > Task :starter:spring-boot-starter-micrometer-metrics:publishMavenPublicationToProjectRepository
+2026-05-07T22:53:15.7427626Z > Task :starter:spring-boot-starter-reactor-netty:javadoc NO-SOURCE
+2026-05-07T22:53:15.7457720Z > Task :starter:spring-boot-starter-reactor-netty:javadocJar
+2026-05-07T22:53:15.7463025Z > Task :starter:spring-boot-starter-reactor-netty:sourcesJar
+2026-05-07T22:53:15.7464470Z > Task :starter:spring-boot-starter-reactor-netty:generateMetadataFileForMavenPublication
+2026-05-07T22:53:15.7466113Z > Task :starter:spring-boot-starter-reactor-netty:generatePomFileForMavenPublication
+2026-05-07T22:53:15.8099536Z > Task :starter:spring-boot-starter-reactor-netty:publishMavenPublicationToProjectRepository
+2026-05-07T22:53:15.8118924Z > Task :starter:spring-boot-starter-webflux:javadoc NO-SOURCE
+2026-05-07T22:53:15.8146987Z > Task :starter:spring-boot-starter-webflux:javadocJar
+2026-05-07T22:53:15.8177668Z > Task :starter:spring-boot-starter-webflux:sourcesJar
+2026-05-07T22:53:15.8178841Z > Task :starter:spring-boot-starter-webflux:generateMetadataFileForMavenPublication
+2026-05-07T22:53:15.8208037Z > Task :starter:spring-boot-starter-webflux:generatePomFileForMavenPublication
+2026-05-07T22:53:15.8238019Z > Task :starter:spring-boot-starter-webflux:publishMavenPublicationToProjectRepository
+2026-05-07T22:53:16.8078313Z > Task :integration-test:spring-boot-sni-integration-tests:syncMavenRepository
+2026-05-07T22:53:17.7099920Z > Task :integration-test:spring-boot-actuator-integration-tests:check
+2026-05-07T22:53:17.7119653Z > Task :integration-test:spring-boot-actuator-integration-tests:build
+2026-05-07T22:53:17.7225327Z > Task :integration-test:spring-boot-test-integration-tests:assemble
+2026-05-07T22:53:17.7241975Z > Task :integration-test:spring-boot-test-integration-tests:checkAotFactories NO-SOURCE
+2026-05-07T22:53:17.7258102Z > Task :integration-test:spring-boot-test-integration-tests:checkArchitectureMainJava NO-SOURCE
+2026-05-07T22:53:18.0090076Z > Task :spring-boot-sni-client-app:compileJava
+2026-05-07T22:53:18.0157844Z > Task :spring-boot-sni-client-app:processResources
+2026-05-07T22:53:18.0207775Z > Task :spring-boot-sni-client-app:classes
+2026-05-07T22:53:18.0237012Z > Task :spring-boot-sni-client-app:resolveMainClassName
+2026-05-07T22:53:18.3073830Z > Task :spring-boot-sni-client-app:bootJar
+2026-05-07T22:53:18.3101369Z > Task :spring-boot-sni-client-app:jar
+2026-05-07T22:53:18.3127784Z > Task :spring-boot-sni-client-app:assemble
+2026-05-07T22:53:18.3156405Z > Task :spring-boot-sni-client-app:compileTestJava NO-SOURCE
+2026-05-07T22:53:18.3196609Z > Task :spring-boot-sni-client-app:processTestResources NO-SOURCE
+2026-05-07T22:53:18.3198141Z > Task :spring-boot-sni-client-app:testClasses UP-TO-DATE
+2026-05-07T22:53:18.3227639Z > Task :spring-boot-sni-client-app:test NO-SOURCE
+2026-05-07T22:53:18.3247632Z > Task :spring-boot-sni-client-app:check UP-TO-DATE
+2026-05-07T22:53:18.3279234Z > Task :spring-boot-sni-client-app:build
+2026-05-07T22:53:18.3304826Z > Task :integration-test:spring-boot-sni-integration-tests:buildClientApp
+2026-05-07T22:53:18.4099264Z > Task :integration-test:spring-boot-sni-integration-tests:syncReactiveServerAppSource
+2026-05-07T22:53:18.4168033Z > Task :integration-test:spring-boot-test-integration-tests:compileTestJava
+2026-05-07T22:53:18.4228161Z > Task :integration-test:spring-boot-test-integration-tests:processTestResources NO-SOURCE
+2026-05-07T22:53:19.3074132Z > Task :integration-test:spring-boot-test-integration-tests:checkArchitectureTestJava
+2026-05-07T22:53:19.4098365Z > Task :integration-test:spring-boot-test-integration-tests:checkCompileClasspathForProhibitedDependencies
+2026-05-07T22:53:19.4137891Z > Task :integration-test:spring-boot-test-integration-tests:checkFormatMain NO-SOURCE
+2026-05-07T22:53:19.5074349Z > Task :integration-test:spring-boot-test-integration-tests:checkFormatTest
+2026-05-07T22:53:19.5097665Z > Task :integration-test:spring-boot-test-integration-tests:checkFormat
+2026-05-07T22:53:19.5119396Z > Task :integration-test:spring-boot-test-integration-tests:checkRuntimeClasspathForProhibitedDependencies
+2026-05-07T22:53:19.5127983Z > Task :integration-test:spring-boot-test-integration-tests:checkSpringFactories NO-SOURCE
+2026-05-07T22:53:19.5153897Z > Task :integration-test:spring-boot-test-integration-tests:checkTestCompileClasspathForProhibitedDependencies
+2026-05-07T22:53:19.6075196Z > Task :integration-test:spring-boot-test-integration-tests:checkTestRuntimeClasspathForProhibitedDependencies
+2026-05-07T22:53:19.6108035Z > Task :integration-test:spring-boot-test-integration-tests:checkstyleMain NO-SOURCE
+2026-05-07T22:53:19.6109674Z > Task :integration-test:spring-boot-test-integration-tests:checkstyleNohttp FROM-CACHE
+2026-05-07T22:53:19.6135677Z > Task :integration-test:spring-boot-test-integration-tests:testClasses
+2026-05-07T22:53:19.6167598Z > Task :spring-boot-sni-reactive-app:compileJava
+2026-05-07T22:53:19.6197647Z > Task :spring-boot-sni-reactive-app:processResources
+2026-05-07T22:53:19.6198685Z > Task :spring-boot-sni-reactive-app:classes
+2026-05-07T22:53:20.1088319Z > Task :integration-test:spring-boot-test-integration-tests:checkstyleTest
+2026-05-07T22:53:20.2078358Z > Task :spring-boot-sni-reactive-app:nettyServerApp
+2026-05-07T22:53:20.5178750Z > Task :spring-boot-sni-reactive-app:tomcatServerApp
+2026-05-07T22:53:20.5208129Z > Task :integration-test:spring-boot-sni-integration-tests:buildReactiveServerApps
+2026-05-07T22:53:20.5251907Z > Task :integration-test:spring-boot-sni-integration-tests:syncServletServerAppSource
+2026-05-07T22:53:21.4088047Z > Task :spring-boot-sni-servlet-app:compileJava
+2026-05-07T22:53:21.4105144Z > Task :spring-boot-sni-servlet-app:processResources
+2026-05-07T22:53:21.4182296Z > Task :spring-boot-sni-servlet-app:classes
+2026-05-07T22:53:21.7100764Z > Task :spring-boot-sni-servlet-app:tomcatServerApp
+2026-05-07T22:53:21.7135067Z > Task :integration-test:spring-boot-sni-integration-tests:buildServletServerApps
+2026-05-07T22:53:25.3148535Z WARNING: A restricted method in java.lang.System has been called
+2026-05-07T22:53:25.3179170Z WARNING: java.lang.System::load has been called by com.sun.jna.Native in an unnamed module (file:/home/runner/.gradle/caches/modules-2/files-2.1/net.java.dev.jna/jna/5.18.1/b27ba04287cc4abe769642fe8318d39fc89bf937/jna-5.18.1.jar)
+2026-05-07T22:53:25.3218279Z WARNING: Use --enable-native-access=ALL-UNNAMED to avoid a warning for callers in this module
+2026-05-07T22:53:25.3318446Z WARNING: Restricted methods will be blocked in a future release unless native access is enabled
+2026-05-07T22:53:25.3417536Z 
+2026-05-07T22:53:27.7138622Z OpenJDK 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+2026-05-07T22:53:28.8075130Z WARNING: A restricted method in java.lang.System has been called
+2026-05-07T22:53:28.8119488Z WARNING: java.lang.System::loadLibrary has been called by io.netty.util.internal.NativeLibraryUtil in an unnamed module (file:/home/runner/.gradle/caches/modules-2/files-2.1/io.netty/netty-common/4.2.13.Final/f91909ed1b9280cd46d8b0ee260ebff40e1c73d8/netty-common-4.2.13.Final.jar)
+2026-05-07T22:53:28.8178478Z WARNING: Use --enable-native-access=ALL-UNNAMED to avoid a warning for callers in this module
+2026-05-07T22:53:28.8179964Z WARNING: Restricted methods will be blocked in a future release unless native access is enabled
+2026-05-07T22:53:28.8180867Z 
+2026-05-07T22:53:33.2159406Z 2026-05-07T22:53:33.152Z  INFO 104884 --- [ionShutdownHook] o.s.boot.tomcat.GracefulShutdown         : Commencing graceful shutdown. Waiting for active requests to complete
+2026-05-07T22:53:33.2162903Z 2026-05-07T22:53:33.156Z  INFO 104884 --- [tomcat-shutdown] o.s.boot.tomcat.GracefulShutdown         : Graceful shutdown complete
+2026-05-07T22:53:33.5169548Z > Task :documentation:spring-boot-docs:checkAggregatedSpringConfigurationMetadata
+2026-05-07T22:53:33.5206106Z > Task :documentation:spring-boot-docs:checkAotFactories NO-SOURCE
+2026-05-07T22:53:33.7098125Z > Task :integration-test:spring-boot-test-integration-tests:test
+2026-05-07T22:53:33.7199659Z > Task :integration-test:spring-boot-test-integration-tests:check
+2026-05-07T22:53:33.7258394Z > Task :integration-test:spring-boot-test-integration-tests:build
+2026-05-07T22:53:33.7313927Z > Task :loader:spring-boot-jarmode-tools:javadoc FROM-CACHE
+2026-05-07T22:53:33.8089144Z > Task :loader:spring-boot-jarmode-tools:javadocJar
+2026-05-07T22:53:33.8117819Z > Task :loader:spring-boot-jarmode-tools:sourcesJar
+2026-05-07T22:53:33.8207862Z > Task :loader:spring-boot-jarmode-tools:assemble
+2026-05-07T22:53:33.8260117Z > Task :loader:spring-boot-jarmode-tools:checkAotFactories
+2026-05-07T22:53:34.0098770Z > Task :loader:spring-boot-jarmode-tools:checkArchitectureMainJava
+2026-05-07T22:53:37.0075399Z > Task :loader:spring-boot-jarmode-tools:compileTestJava
+2026-05-07T22:53:37.1971776Z > Task :loader:spring-boot-jarmode-tools:processTestResources
+2026-05-07T22:53:37.9074252Z > Task :loader:spring-boot-jarmode-tools:checkArchitectureTestJava
+2026-05-07T22:53:37.9099292Z > Task :loader:spring-boot-jarmode-tools:checkCompileClasspathForProhibitedDependencies
+2026-05-07T22:53:38.1087877Z > Task :loader:spring-boot-jarmode-tools:checkFormatMain
+2026-05-07T22:53:38.3098152Z > Task :loader:spring-boot-jarmode-tools:checkFormatTest
+2026-05-07T22:53:38.3140257Z > Task :loader:spring-boot-jarmode-tools:checkFormat
+2026-05-07T22:53:38.3158373Z > Task :loader:spring-boot-jarmode-tools:checkRuntimeClasspathForProhibitedDependencies
+2026-05-07T22:53:38.3161000Z > Task :loader:spring-boot-jarmode-tools:checkSpringFactories
+2026-05-07T22:53:38.3198707Z > Task :loader:spring-boot-jarmode-tools:checkTestCompileClasspathForProhibitedDependencies
+2026-05-07T22:53:38.3200274Z > Task :loader:spring-boot-jarmode-tools:checkTestRuntimeClasspathForProhibitedDependencies
+2026-05-07T22:53:38.4074479Z > Task :loader:spring-boot-jarmode-tools:checkstyleMain FROM-CACHE
+2026-05-07T22:53:38.4075839Z > Task :loader:spring-boot-jarmode-tools:checkstyleNohttp FROM-CACHE
+2026-05-07T22:53:38.4077129Z > Task :loader:spring-boot-jarmode-tools:testClasses
+2026-05-07T22:53:38.4078142Z > Task :loader:spring-boot-jarmode-tools:checkstyleTest FROM-CACHE
+2026-05-07T22:53:38.4079209Z > Task :loader:spring-boot-jarmode-tools:test FROM-CACHE
+2026-05-07T22:53:38.4080110Z > Task :loader:spring-boot-jarmode-tools:check
+2026-05-07T22:53:38.4080934Z > Task :loader:spring-boot-jarmode-tools:build
+2026-05-07T22:53:38.4081776Z > Task :loader:spring-boot-loader:javadoc FROM-CACHE
+2026-05-07T22:53:38.5079455Z > Task :loader:spring-boot-loader:javadocJar
+2026-05-07T22:53:38.6083183Z > Task :loader:spring-boot-loader:sourcesJar
+2026-05-07T22:53:38.6085914Z > Task :loader:spring-boot-loader:assemble
+2026-05-07T22:53:38.6088506Z > Task :loader:spring-boot-loader:checkAotFactories
+2026-05-07T22:53:39.0074271Z > Task :loader:spring-boot-loader:checkArchitectureMainJava
+2026-05-07T22:53:42.7118237Z > Task :loader:spring-boot-loader:compileTestJava
+2026-05-07T22:53:42.7147809Z > Task :loader:spring-boot-loader:processTestResources
+2026-05-07T22:53:43.7078061Z > Task :documentation:spring-boot-docs:checkArchitectureMainJava
+2026-05-07T22:53:44.3088597Z > Task :loader:spring-boot-loader:checkArchitectureTestJava
+2026-05-07T22:53:44.3091988Z > Task :loader:spring-boot-loader:checkCompileClasspathForProhibitedDependencies
+2026-05-07T22:53:45.2081577Z > Task :loader:spring-boot-loader:checkFormatMain
+2026-05-07T22:53:45.8098095Z > Task :loader:spring-boot-loader:checkFormatTest
+2026-05-07T22:53:45.8147888Z > Task :loader:spring-boot-loader:checkFormat
+2026-05-07T22:53:45.8278457Z > Task :loader:spring-boot-loader:checkRuntimeClasspathForProhibitedDependencies
+2026-05-07T22:53:45.8289881Z > Task :loader:spring-boot-loader:checkSpringFactories
+2026-05-07T22:53:45.8408663Z > Task :loader:spring-boot-loader:checkTestCompileClasspathForProhibitedDependencies
+2026-05-07T22:53:45.9118827Z > Task :loader:spring-boot-loader:checkTestRuntimeClasspathForProhibitedDependencies
+2026-05-07T22:53:45.9147732Z > Task :loader:spring-boot-loader:checkstyleMain FROM-CACHE
+2026-05-07T22:53:46.0088206Z > Task :loader:spring-boot-loader:checkstyleNohttp FROM-CACHE
+2026-05-07T22:53:46.0119076Z > Task :loader:spring-boot-loader:testClasses
+2026-05-07T22:53:46.0177473Z > Task :loader:spring-boot-loader:checkstyleTest FROM-CACHE
+2026-05-07T22:53:46.1077925Z > Task :loader:spring-boot-loader:test FROM-CACHE
+2026-05-07T22:53:46.1137863Z > Task :loader:spring-boot-loader:check
+2026-05-07T22:53:46.1233317Z > Task :loader:spring-boot-loader:build
+2026-05-07T22:53:46.1314644Z > Task :loader:spring-boot-loader-tools:assemble
+2026-05-07T22:53:46.1368442Z > Task :loader:spring-boot-loader-tools:checkAotFactories NO-SOURCE
+2026-05-07T22:53:46.6078223Z > Task :loader:spring-boot-loader-tools:checkArchitectureMainJava
+2026-05-07T22:53:51.2074318Z > Task :loader:spring-boot-loader-tools:compileTestJava
+2026-05-07T22:53:51.2075482Z > Task :loader:spring-boot-loader-tools:processTestResources
+2026-05-07T22:53:51.7111866Z > Task :integration-test:spring-boot-sni-integration-tests:intTest
+2026-05-07T22:53:52.2128296Z > Task :loader:spring-boot-loader-tools:checkArchitectureTestJava
+2026-05-07T22:53:52.2158566Z > Task :loader:spring-boot-loader-tools:checkCompileClasspathForProhibitedDependencies
+2026-05-07T22:53:52.4074039Z > Task :loader:spring-boot-loader-tools:checkFormatMain
+2026-05-07T22:53:52.8098130Z > Task :loader:spring-boot-loader-tools:checkFormatTest
+2026-05-07T22:53:52.8137972Z > Task :loader:spring-boot-loader-tools:checkFormat
+2026-05-07T22:53:52.8162612Z > Task :loader:spring-boot-loader-tools:checkRuntimeClasspathForProhibitedDependencies
+2026-05-07T22:53:52.8248284Z > Task :loader:spring-boot-loader-tools:checkSpringFactories NO-SOURCE
+2026-05-07T22:53:52.8288107Z > Task :loader:spring-boot-loader-tools:checkTestCompileClasspathForProhibitedDependencies
+2026-05-07T22:53:52.8300441Z > Task :loader:spring-boot-loader-tools:checkTestRuntimeClasspathForProhibitedDependencies
+2026-05-07T22:53:52.8358071Z > Task :loader:spring-boot-loader-tools:checkstyleMain FROM-CACHE
+2026-05-07T22:53:52.9078107Z > Task :loader:spring-boot-loader-tools:checkstyleNohttp FROM-CACHE
+2026-05-07T22:53:52.9087568Z > Task :loader:spring-boot-loader-tools:testClasses
+2026-05-07T22:53:52.9107900Z > Task :loader:spring-boot-loader-tools:checkstyleTest FROM-CACHE
+2026-05-07T22:53:52.9137736Z > Task :loader:spring-boot-loader-tools:test FROM-CACHE
+2026-05-07T22:53:52.9167455Z > Task :loader:spring-boot-loader-tools:check
+2026-05-07T22:53:52.9197502Z > Task :loader:spring-boot-loader-tools:build
+2026-05-07T22:53:52.9217462Z > Task :module:spring-boot-activemq:javadoc FROM-CACHE
+2026-05-07T22:53:53.0090791Z > Task :module:spring-boot-activemq:javadocJar
+2026-05-07T22:53:53.0137996Z > Task :module:spring-boot-activemq:sourcesJar
+2026-05-07T22:53:53.0187753Z > Task :module:spring-boot-activemq:assemble
+2026-05-07T22:53:53.0228178Z > Task :module:spring-boot-activemq:checkAdditionalSpringConfigurationMetadata
+2026-05-07T22:53:53.0257791Z > Task :module:spring-boot-activemq:checkAotFactories
+2026-05-07T22:53:53.4104519Z > Task :module:spring-boot-activemq:checkArchitectureMainJava
+2026-05-07T22:53:53.9087536Z > Task :documentation:spring-boot-docs:checkArchitectureMainKotlin
+2026-05-07T22:53:53.9103896Z > Task :documentation:spring-boot-docs:compileTestKotlin NO-SOURCE
+2026-05-07T22:53:56.0098025Z > Task :module:spring-boot-activemq:compileTestJava
+2026-05-07T22:53:56.0125019Z > Task :module:spring-boot-activemq:processTestResources
+2026-05-07T22:53:56.7081387Z > Task :documentation:spring-boot-docs:compileTestJava
+2026-05-07T22:53:56.7104630Z > Task :documentation:spring-boot-docs:processTestResources
+2026-05-07T22:53:56.9089409Z > Task :module:spring-boot-activemq:checkArchitectureTestJava
+2026-05-07T22:53:57.0227321Z > Task :module:spring-boot-activemq:checkAutoConfigurationClasses
+2026-05-07T22:53:57.0257588Z > Task :module:spring-boot-activemq:checkAutoConfigurationImports
+2026-05-07T22:53:57.0290673Z > Task :module:spring-boot-activemq:checkCompileClasspathForProhibitedDependencies
+2026-05-07T22:53:57.0305100Z > Task :module:spring-boot-activemq:checkDockerTestCompileClasspathForProhibitedDependencies
+2026-05-07T22:53:57.0321427Z > Task :module:spring-boot-activemq:checkDockerTestRuntimeClasspathForProhibitedDependencies
+2026-05-07T22:53:57.1074280Z > Task :module:spring-boot-activemq:checkFormatDockerTest
+2026-05-07T22:53:57.2088120Z > Task :module:spring-boot-activemq:checkFormatMain
+2026-05-07T22:53:57.3092408Z > Task :module:spring-boot-activemq:checkFormatTest
+2026-05-07T22:53:57.3198537Z > Task :module:spring-boot-activemq:checkFormat
+2026-05-07T22:53:57.4148256Z > Task :module:spring-boot-activemq:checkRuntimeClasspathForProhibitedDependencies
+2026-05-07T22:53:57.4222625Z > Task :module:spring-boot-activemq:checkSpringConfigurationMetadata
+2026-05-07T22:53:57.4270050Z > Task :module:spring-boot-activemq:checkSpringFactories
+2026-05-07T22:53:57.4318802Z > Task :module:spring-boot-activemq:checkTestCompileClasspathForProhibitedDependencies
+2026-05-07T22:53:57.5074382Z > Task :module:spring-boot-activemq:checkTestRuntimeClasspathForProhibitedDependencies
+2026-05-07T22:53:57.5097822Z > Task :module:spring-boot-activemq:testClasses
+2026-05-07T22:53:57.7109583Z > Task :documentation:spring-boot-docs:checkArchitectureTestJava
+2026-05-07T22:53:57.8096515Z > Task :documentation:spring-boot-docs:checkArchitectureTestKotlin NO-SOURCE
+2026-05-07T22:53:57.8158323Z > Task :documentation:spring-boot-docs:checkCompileClasspathForProhibitedDependencies
+2026-05-07T22:53:58.9075602Z > Task :documentation:spring-boot-docs:checkFormatMain
+2026-05-07T22:53:58.9095735Z > Task :module:spring-boot-activemq:compileDockerTestJava
+2026-05-07T22:53:59.0083641Z > Task :documentation:spring-boot-docs:checkFormatTest
+2026-05-07T22:53:59.0098134Z > Task :module:spring-boot-activemq:processDockerTestResources
+2026-05-07T22:53:59.0119195Z > Task :documentation:spring-boot-docs:checkFormat
+2026-05-07T22:53:59.0147822Z > Task :module:spring-boot-activemq:dockerTestClasses
+2026-05-07T22:53:59.0164396Z > Task :module:spring-boot-activemq:checkstyleDockerTest FROM-CACHE
+2026-05-07T22:53:59.0188524Z > Task :module:spring-boot-activemq:checkstyleMain FROM-CACHE
+2026-05-07T22:53:59.0308077Z > Task :module:spring-boot-activemq:checkstyleNohttp FROM-CACHE
+2026-05-07T22:53:59.0328385Z > Task :module:spring-boot-activemq:checkstyleTest FROM-CACHE
+2026-05-07T22:53:59.1089283Z > Task :module:spring-boot-activemq:test FROM-CACHE
+2026-05-07T22:53:59.1128105Z > Task :module:spring-boot-activemq:dockerTest FROM-CACHE
+2026-05-07T22:53:59.1172336Z > Task :documentation:spring-boot-docs:checkRuntimeClasspathForProhibitedDependencies
+2026-05-07T22:53:59.1219285Z > Task :documentation:spring-boot-docs:checkSpringFactories NO-SOURCE
+2026-05-07T22:53:59.2318179Z > Task :documentation:spring-boot-docs:checkTestCompileClasspathForProhibitedDependencies
+2026-05-07T22:53:59.4100462Z > Task :documentation:spring-boot-docs:checkTestRuntimeClasspathForProhibitedDependencies
+2026-05-07T22:53:59.6077895Z Error response from daemon: conflict: unable to delete f3b50677289c (cannot be forced) - image is being used by running container b5a3def0a0d8
+2026-05-07T22:53:59.6078962Z 
+2026-05-07T22:53:59.6139245Z Error response from daemon: conflict: unable to delete 05e540d2c2f6 (cannot be forced) - image has dependent child images
+2026-05-07T22:53:59.6140515Z > Task :module:spring-boot-activemq:reclaimDockerSpace
+2026-05-07T22:53:59.6217854Z Reclaiming Docker Disk Space
+2026-05-07T22:53:59.6247407Z 
+2026-05-07T22:53:59.6279314Z Considering f3b50677289c localhost/testcontainers/baybye4dibwqorzp:latest 301000000
+2026-05-07T22:53:59.6338359Z Cleaning f3b50677289c localhost/testcontainers/baybye4dibwqorzp:latest
+2026-05-07T22:53:59.6398303Z Considering 2b08a3d47b77 <none>:<none> 284000000
+2026-05-07T22:53:59.6440853Z Ignoring untagged image 2b08a3d47b77 <none>:<none>
+2026-05-07T22:53:59.6470690Z Considering 05e540d2c2f6 eclipse-temurin:17-jre-noble 264000000
+2026-05-07T22:53:59.6508859Z Cleaning 05e540d2c2f6 eclipse-temurin:17-jre-noble
+2026-05-07T22:53:59.6547640Z Considering da031122e287 ghcr.io/github/gh-aw-firewall/api-proxy:latest 170000000
+2026-05-07T22:53:59.6598014Z Ignoring small image da031122e287 ghcr.io/github/gh-aw-firewall/api-proxy:latest
+2026-05-07T22:53:59.6636402Z Considering 4f3a2fdcf421 ghcr.io/github/gh-aw-mcpg:latest 64000000
+2026-05-07T22:53:59.6687849Z Ignoring small image 4f3a2fdcf421 ghcr.io/github/gh-aw-mcpg:latest
+2026-05-07T22:53:59.6737092Z Considering 5b7da589d110 ghcr.io/github/github-mcp-server:latest 41000000
+2026-05-07T22:53:59.6738637Z Ignoring small image 5b7da589d110 ghcr.io/github/github-mcp-server:latest
+2026-05-07T22:53:59.6789794Z Considering 9a5f93e8f930 testcontainers/ryuk:0.14.0 2000000
+2026-05-07T22:53:59.6828876Z Ignoring small image 9a5f93e8f930 testcontainers/ryuk:0.14.0
+2026-05-07T22:53:59.6857884Z Finished cleanup, leaving the following containers:
+2026-05-07T22:53:59.6917257Z 
+2026-05-07T22:53:59.6935306Z 301MB f3b50677289c localhost/testcontainers/baybye4dibwqorzp:latest
+2026-05-07T22:53:59.6997807Z 284MB 39e80506eb0b <none>:<none>
+2026-05-07T22:53:59.7037799Z 264MB 05e540d2c2f6 eclipse-temurin:17-jre-noble
+2026-05-07T22:53:59.7097870Z 170MB da031122e287 ghcr.io/github/gh-aw-firewall/api-proxy:latest
+2026-05-07T22:53:59.7152581Z 64.4MB 4f3a2fdcf421 ghcr.io/github/gh-aw-mcpg:latest
+2026-05-07T22:53:59.7227886Z 41.2MB 5b7da589d110 ghcr.io/github/github-mcp-server:latest
+2026-05-07T22:53:59.7299162Z 2.4MB 9a5f93e8f930 testcontainers/ryuk:0.14.0
+2026-05-07T22:53:59.7317477Z 
+2026-05-07T22:53:59.7330191Z Filesystem      Size  Used Avail Use% Mounted on
+2026-05-07T22:53:59.7387766Z /dev/root       145G   33G  112G  23% /
+2026-05-07T22:53:59.7397574Z tmpfs           7.9G   84K  7.9G   1% /dev/shm
+2026-05-07T22:53:59.7427521Z tmpfs           3.2G  1.2M  3.2G   1% /run
+2026-05-07T22:53:59.7437490Z tmpfs           5.0M     0  5.0M   0% /run/lock
+2026-05-07T22:53:59.7498251Z efivarfs        128M   32K  128M   1% /sys/firmware/efi/efivars
+2026-05-07T22:53:59.7518936Z /dev/sda16      881M   64M  756M   8% /boot
+2026-05-07T22:53:59.7542288Z /dev/sda15      105M  6.2M   99M   6% /boot/efi
+2026-05-07T22:53:59.7567701Z tmpfs           1.6G   12K  1.6G   1% /run/user/1001
+2026-05-07T22:53:59.7597503Z 
+2026-05-07T22:53:59.7657437Z 
+2026-05-07T22:53:59.7672612Z > Task :module:spring-boot-activemq:check
+2026-05-07T22:53:59.7689187Z > Task :module:spring-boot-activemq:build
+2026-05-07T22:53:59.7722226Z > Task :module:spring-boot-actuator:assemble
+2026-05-07T22:53:59.7727807Z > Task :module:spring-boot-actuator:checkAdditionalSpringConfigurationMetadata
+2026-05-07T22:53:59.7749520Z > Task :module:spring-boot-actuator:checkAotFactories
+2026-05-07T22:54:01.1101815Z > Task :module:spring-boot-actuator:checkArchitectureMainJava
+2026-05-07T22:54:05.7158164Z > Task :documentation:spring-boot-docs:checkstyleMain
+2026-05-07T22:54:05.7228185Z > Task :documentation:spring-boot-docs:testClasses
+2026-05-07T22:54:07.0170399Z > Task :documentation:spring-boot-docs:checkstyleTest
+2026-05-07T22:54:07.4656877Z > Task :documentation:spring-boot-docs:checkstyleNohttp
+2026-05-07T22:54:10.9083231Z > Task :documentation:spring-boot-docs:detekt
+2026-05-07T22:54:11.5090711Z > Task :integration-test:spring-boot-server-integration-tests:check
+2026-05-07T22:54:11.5097828Z > Task :integration-test:spring-boot-server-integration-tests:build
+2026-05-07T22:54:11.5121763Z > Task :module:spring-boot-actuator-autoconfigure:assemble
+2026-05-07T22:54:11.5124388Z > Task :module:spring-boot-actuator-autoconfigure:checkAdditionalSpringConfigurationMetadata
+2026-05-07T22:54:11.5126060Z > Task :module:spring-boot-actuator-autoconfigure:checkAotFactories
+2026-05-07T22:54:12.2271087Z > Task :module:spring-boot-actuator-autoconfigure:checkArchitectureMainJava
+2026-05-07T22:54:12.6078514Z > Task :module:spring-boot-actuator-autoconfigure:compileTestFixturesJava
+2026-05-07T22:54:14.8078362Z > Task :module:spring-boot-web-server:compileTestFixturesJava
+2026-05-07T22:54:17.0098241Z > Task :module:spring-boot-actuator:compileTestJava
+2026-05-07T22:54:17.0138160Z > Task :module:spring-boot-actuator:processTestResources
+2026-05-07T22:54:19.0074496Z > Task :module:spring-boot-actuator:checkArchitectureTestJava
+2026-05-07T22:54:19.0108938Z > Task :module:spring-boot-actuator:checkCompileClasspathForProhibitedDependencies
+2026-05-07T22:54:20.3819957Z > Task :module:spring-boot-actuator:checkFormatMain FAILED
+2026-05-07T22:54:20.8098284Z > Task :module:spring-boot-actuator-autoconfigure:compileTestJava
+2026-05-07T22:54:21.6076230Z OpenJDK 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+2026-05-07T22:54:25.9075623Z 2026-05-07T22:54:25.824Z  INFO 106437 --- [ionShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown initiated...
+2026-05-07T22:54:25.9078080Z 2026-05-07T22:54:25.829Z  INFO 106437 --- [ionShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown completed.
+2026-05-07T22:54:25.9081371Z 2026-05-07T22:54:25.830Z  INFO 106437 --- [ionShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-2 - Shutdown initiated...
+2026-05-07T22:54:25.9084450Z 2026-05-07T22:54:25.834Z  INFO 106437 --- [ionShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-2 - Shutdown completed.
+2026-05-07T22:54:25.9086598Z 2026-05-07T22:54:25.835Z  INFO 106437 --- [ionShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-3 - Shutdown initiated...
+2026-05-07T22:54:25.9088689Z 2026-05-07T22:54:25.841Z  INFO 106437 --- [ionShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-3 - Shutdown completed.
+2026-05-07T22:54:25.9090584Z 2026-05-07T22:54:25.842Z  INFO 106437 --- [ionShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-4 - Shutdown initiated...
+2026-05-07T22:54:25.9093675Z 2026-05-07T22:54:25.844Z  INFO 106437 --- [ionShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-4 - Shutdown completed.
+2026-05-07T22:54:25.9103458Z 2026-05-07T22:54:25.844Z  INFO 106437 --- [ionShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-5 - Shutdown initiated...
+2026-05-07T22:54:25.9105896Z 2026-05-07T22:54:25.848Z  INFO 106437 --- [ionShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-5 - Shutdown completed.
+2026-05-07T22:54:25.9108400Z 2026-05-07T22:54:25.849Z  INFO 106437 --- [ionShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-6 - Shutdown initiated...
+2026-05-07T22:54:25.9110306Z 2026-05-07T22:54:25.853Z  INFO 106437 --- [ionShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-6 - Shutdown completed.
+2026-05-07T22:54:25.9112374Z 2026-05-07T22:54:25.855Z  INFO 106437 --- [ionShutdownHook] o.s.boot.tomcat.GracefulShutdown         : Commencing graceful shutdown. Waiting for active requests to complete
+2026-05-07T22:54:25.9114388Z 2026-05-07T22:54:25.865Z  INFO 106437 --- [tomcat-shutdown] o.s.boot.tomcat.GracefulShutdown         : Graceful shutdown complete
+2026-05-07T22:54:26.0074013Z > Task :documentation:spring-boot-docs:test
+2026-05-07T22:54:47.9078336Z 
+2026-05-07T22:54:47.9079333Z gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/build-1778193804005.json
+2026-05-07T22:54:47.9080336Z 
+2026-05-07T22:54:47.9081325Z [Incubating] Problems report is available at: file:///home/runner/work/spring-boot/spring-boot/build/reports/problems/problems-report.html
+2026-05-07T22:54:47.9082421Z 
+2026-05-07T22:54:47.9082924Z Deprecated Gradle features were used in this build, making it incompatible with Gradle 10.
+2026-05-07T22:54:47.9083649Z 
+2026-05-07T22:54:47.9084486Z You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.
+2026-05-07T22:54:47.9085537Z 
+2026-05-07T22:54:47.9086549Z For more on this, please refer to https://docs.gradle.org/9.5.0/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
+2026-05-07T22:54:47.9088300Z 2594 actionable tasks: 2454 executed, 139 from cache, 1 up-to-date
+2026-05-07T22:54:47.9089765Z FAILURE: Build failed with an exception.
+2026-05-07T22:54:47.9090374Z 
+2026-05-07T22:54:47.9090716Z * What went wrong:
+2026-05-07T22:54:47.9091555Z Execution failed for task ':module:spring-boot-actuator:checkFormatMain'.
+2026-05-07T22:54:47.9093139Z > Formatting violations found in the following files:
+2026-05-07T22:54:47.9094212Z    * src/main/java/org/springframework/boot/actuate/sbom/SbomProperties.java
+2026-05-07T22:54:47.9095140Z   
+2026-05-07T22:54:47.9095663Z   Run `format` to fix.
+2026-05-07T22:54:47.9096108Z 
+2026-05-07T22:54:47.9096421Z * Try:
+2026-05-07T22:54:47.9097379Z > Run with --stacktrace option to get the stack trace.
+2026-05-07T22:54:47.9098316Z > Run with --info or --debug option to get more log output.
+2026-05-07T22:54:47.9099194Z > Get more help at https://help.gradle.org.
+2026-05-07T22:54:47.9099765Z 
+2026-05-07T22:54:47.9100104Z BUILD FAILED in 11m 27s
+2026-05-07T22:54:48.9746771Z ##[error]Process completed with exit code 1.
+2026-05-07T22:54:48.9874606Z ##[group]Run actions/upload-artifact@v7
+2026-05-07T22:54:48.9874943Z with:
+2026-05-07T22:54:48.9875171Z   name: build-reports
+2026-05-07T22:54:48.9875440Z   path: **/build/reports/
+2026-05-07T22:54:48.9875722Z   if-no-files-found: warn
+2026-05-07T22:54:48.9875987Z   compression-level: 6
+2026-05-07T22:54:48.9876238Z   overwrite: false
+2026-05-07T22:54:48.9876479Z   include-hidden-files: false
+2026-05-07T22:54:48.9876749Z   archive: true
+2026-05-07T22:54:48.9877164Z env:
+2026-05-07T22:54:48.9877475Z   JAVA_HOME: /opt/hostedtoolcache/Java_Liberica_jdk/25.0.3-11/x64
+2026-05-07T22:54:48.9877954Z   JAVA_HOME_25_X64: /opt/hostedtoolcache/Java_Liberica_jdk/25.0.3-11/x64
+2026-05-07T22:54:48.9878373Z   GRADLE_ACTION_ID: gradle/actions/setup-gradle
+2026-05-07T22:54:48.9878715Z   GRADLE_USER_HOME: /home/runner/.gradle
+2026-05-07T22:54:48.9879035Z   GRADLE_BUILD_ACTION_SETUP_COMPLETED: true
+2026-05-07T22:54:48.9879359Z   GRADLE_BUILD_ACTION_CACHE_RESTORED: true
+2026-05-07T22:54:48.9879862Z   DEVELOCITY_INJECTION_INIT_SCRIPT_NAME: gradle-actions.inject-develocity.init.gradle
+2026-05-07T22:54:48.9880376Z   DEVELOCITY_INJECTION_CUSTOM_VALUE: gradle-actions
+2026-05-07T22:54:48.9880723Z   GITHUB_DEPENDENCY_GRAPH_ENABLED: false
+2026-05-07T22:54:48.9881027Z ##[endgroup]
+2026-05-07T22:54:58.8974136Z With the provided path, there will be 3527 files uploaded
+2026-05-07T22:54:58.8980571Z Artifact name is valid!
+2026-05-07T22:54:58.8981080Z Root directory input is valid!
+2026-05-07T22:54:59.0670695Z Uploading artifact: build-reports.zip
+2026-05-07T22:54:59.0718380Z Beginning upload of artifact content to blob storage
+2026-05-07T22:55:01.6527541Z Uploaded bytes 4935452
+2026-05-07T22:55:01.6814270Z Finished uploading artifact content to blob storage!
+2026-05-07T22:55:01.6817999Z SHA256 digest of uploaded artifact is a6b86a3cfa4852de9b015e396b209cf3d0e32f43ca9c5c028df54d8db8f54e3b
+2026-05-07T22:55:01.6820847Z Finalizing artifact upload
+2026-05-07T22:55:01.8727329Z Artifact build-reports successfully finalized. Artifact ID 6868200700
+2026-05-07T22:55:01.8728584Z Artifact build-reports has been successfully uploaded! Final size is 4935452 bytes. Artifact ID is 6868200700
+2026-05-07T22:55:01.8733955Z Artifact download URL: https://github.com/spring-projects/spring-boot/actions/runs/25525927228/artifacts/6868200700
+2026-05-07T22:55:01.9170119Z Post job cleanup.
+2026-05-07T22:55:01.9263578Z Post job cleanup.
+2026-05-07T22:55:02.3168043Z In post-action step
+2026-05-07T22:55:02.3178739Z Cache is read-only: will not save state for use in subsequent builds.
+2026-05-07T22:55:02.3186317Z Generating Job Summary
+2026-05-07T22:55:02.3207593Z Completed post-action step
+2026-05-07T22:55:02.3431447Z Post job cleanup.
+2026-05-07T22:55:02.4912391Z Post job cleanup.
+2026-05-07T22:55:02.5899448Z [command]/usr/bin/git version
+2026-05-07T22:55:02.5938927Z git version 2.53.0
+2026-05-07T22:55:02.5981370Z Temporarily overriding HOME='/home/runner/work/_temp/4c8ad115-981a-4d6f-8534-c0c76490b94f' before making global git config changes
+2026-05-07T22:55:02.5983081Z Adding repository directory to the temporary git global config as a safe directory
+2026-05-07T22:55:02.5987074Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/spring-boot/spring-boot
+2026-05-07T22:55:02.6021338Z Removing SSH command configuration
+2026-05-07T22:55:02.6028700Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-05-07T22:55:02.6066760Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-05-07T22:55:02.6402520Z Removing HTTP extra header
+2026-05-07T22:55:02.6409212Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-05-07T22:55:02.6447220Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-05-07T22:55:02.6696633Z Removing includeIf entries pointing to credentials config files
+2026-05-07T22:55:02.6704383Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-05-07T22:55:02.6730810Z includeif.gitdir:/home/runner/work/spring-boot/spring-boot/.git.path
+2026-05-07T22:55:02.6731931Z includeif.gitdir:/home/runner/work/spring-boot/spring-boot/.git/worktrees/*.path
+2026-05-07T22:55:02.6734418Z includeif.gitdir:/github/workspace/.git.path
+2026-05-07T22:55:02.6735182Z includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-05-07T22:55:02.6740924Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/spring-boot/spring-boot/.git.path
+2026-05-07T22:55:02.6762990Z /home/runner/work/_temp/git-credentials-6bb91341-8f91-4238-a2bf-0c5f20e7d177.config
+2026-05-07T22:55:02.6774801Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/spring-boot/spring-boot/.git.path /home/runner/work/_temp/git-credentials-6bb91341-8f91-4238-a2bf-0c5f20e7d177.config
+2026-05-07T22:55:02.6810081Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/spring-boot/spring-boot/.git/worktrees/*.path
+2026-05-07T22:55:02.6833662Z /home/runner/work/_temp/git-credentials-6bb91341-8f91-4238-a2bf-0c5f20e7d177.config
+2026-05-07T22:55:02.6843486Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/spring-boot/spring-boot/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-6bb91341-8f91-4238-a2bf-0c5f20e7d177.config
+2026-05-07T22:55:02.6875725Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git.path
+2026-05-07T22:55:02.6899898Z /github/runner_temp/git-credentials-6bb91341-8f91-4238-a2bf-0c5f20e7d177.config
+2026-05-07T22:55:02.6909446Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-6bb91341-8f91-4238-a2bf-0c5f20e7d177.config
+2026-05-07T22:55:02.6941919Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-05-07T22:55:02.6963296Z /github/runner_temp/git-credentials-6bb91341-8f91-4238-a2bf-0c5f20e7d177.config
+2026-05-07T22:55:02.6973330Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-6bb91341-8f91-4238-a2bf-0c5f20e7d177.config
+2026-05-07T22:55:02.7006003Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-05-07T22:55:02.7252171Z Removing credentials config '/home/runner/work/_temp/git-credentials-6bb91341-8f91-4238-a2bf-0c5f20e7d177.config'
+2026-05-07T22:55:02.7400539Z Cleaning up orphan processes

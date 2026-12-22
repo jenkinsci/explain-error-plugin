@@ -1,0 +1,601 @@
+2026-05-07T17:30:12.7907191Z === RUN   TestVectorScoreSliceCmdReadReply/RESP2_empty_array
+2026-05-07T17:30:12.7907626Z === RUN   TestVectorScoreSliceCmdReadReply/RESP2_odd_array_returns_error
+2026-05-07T17:30:12.7908043Z --- PASS: TestVectorScoreSliceCmdReadReply (0.00s)
+2026-05-07T17:30:12.7908528Z     --- PASS: TestVectorScoreSliceCmdReadReply/RESP3_map_response (0.00s)
+2026-05-07T17:30:12.7909105Z     --- PASS: TestVectorScoreSliceCmdReadReply/RESP2_flat_array_response (0.00s)
+2026-05-07T17:30:12.7909660Z     --- PASS: TestVectorScoreSliceCmdReadReply/RESP3_empty_map (0.00s)
+2026-05-07T17:30:12.7910173Z     --- PASS: TestVectorScoreSliceCmdReadReply/RESP2_empty_array (0.00s)
+2026-05-07T17:30:12.7910753Z     --- PASS: TestVectorScoreSliceCmdReadReply/RESP2_odd_array_returns_error (0.00s)
+2026-05-07T17:30:12.7911517Z === RUN   TestDigestBasic
+2026-05-07T17:30:12.7911995Z     digest_test.go:64: Digest for 'testvalue': 15995053946727190899 (0xddf9d8d1b1e25173)
+2026-05-07T17:30:12.7912406Z --- PASS: TestDigestBasic (0.00s)
+2026-05-07T17:30:12.7912668Z === RUN   TestSetIFDEQWithDigest
+2026-05-07T17:30:12.7913296Z     digest_test.go:107: ✓ SetIFDEQ with correct digest succeeded
+2026-05-07T17:30:12.7913864Z     digest_test.go:124: ✓ SetIFDEQ with wrong digest correctly failed
+2026-05-07T17:30:12.7914242Z --- PASS: TestSetIFDEQWithDigest (0.00s)
+2026-05-07T17:30:12.7914519Z === RUN   TestSetIFDNEWithDigest
+2026-05-07T17:30:12.7914962Z     digest_test.go:170: ✓ SetIFDNE with different digest succeeded
+2026-05-07T17:30:12.7915531Z     digest_test.go:188: ✓ SetIFDNE with matching digest correctly failed
+2026-05-07T17:30:12.7915906Z --- PASS: TestSetIFDNEWithDigest (0.01s)
+2026-05-07T17:30:12.7916178Z === RUN   TestDelExArgsWithDigest
+2026-05-07T17:30:12.7916704Z     digest_test.go:239: ✓ DelExArgs with wrong digest correctly refused to delete
+2026-05-07T17:30:12.7917323Z     digest_test.go:257: ✓ DelExArgs with correct digest successfully deleted
+2026-05-07T17:30:12.7917704Z --- PASS: TestDelExArgsWithDigest (0.00s)
+2026-05-07T17:30:12.7917990Z === RUN   TestDigestHelperMatchesRedis
+2026-05-07T17:30:12.7918311Z === RUN   TestDigestHelperMatchesRedis/simple_string
+2026-05-07T17:30:12.7918923Z     digest_test.go:317: ✓ simple_string: Redis and helper digests match (0xd447b1ea40e6988b)
+2026-05-07T17:30:12.7919377Z === RUN   TestDigestHelperMatchesRedis/empty_string
+2026-05-07T17:30:12.7919975Z     digest_test.go:317: ✓ empty_string: Redis and helper digests match (0x2d06800538d394c2)
+2026-05-07T17:30:12.7920420Z === RUN   TestDigestHelperMatchesRedis/single_char
+2026-05-07T17:30:12.7921011Z     digest_test.go:317: ✓ single_char: Redis and helper digests match (0xe6c632b61e964e1f)
+2026-05-07T17:30:12.7921693Z === RUN   TestDigestHelperMatchesRedis/numeric_string
+2026-05-07T17:30:12.7922329Z     digest_test.go:317: ✓ numeric_string: Redis and helper digests match (0xf34099ede96b5581)
+2026-05-07T17:30:12.7922790Z === RUN   TestDigestHelperMatchesRedis/special_chars
+2026-05-07T17:30:12.7923394Z     digest_test.go:317: ✓ special_chars: Redis and helper digests match (0xb492113f83b73532)
+2026-05-07T17:30:12.7923967Z === RUN   TestDigestHelperMatchesRedis/unicode
+2026-05-07T17:30:12.7924530Z     digest_test.go:317: ✓ unicode: Redis and helper digests match (0x0c92e7864f8fd7bb)
+2026-05-07T17:30:12.7924953Z === RUN   TestDigestHelperMatchesRedis/json_like
+2026-05-07T17:30:12.7925517Z     digest_test.go:317: ✓ json_like: Redis and helper digests match (0x8b184ec942d6ad65)
+2026-05-07T17:30:12.7925947Z === RUN   TestDigestHelperMatchesRedis/long_string
+2026-05-07T17:30:12.7926533Z     digest_test.go:317: ✓ long_string: Redis and helper digests match (0xf80007a55886e541)
+2026-05-07T17:30:12.7926968Z --- PASS: TestDigestHelperMatchesRedis (0.01s)
+2026-05-07T17:30:12.7927391Z     --- PASS: TestDigestHelperMatchesRedis/simple_string (0.00s)
+2026-05-07T17:30:12.7927867Z     --- PASS: TestDigestHelperMatchesRedis/empty_string (0.00s)
+2026-05-07T17:30:12.7928326Z     --- PASS: TestDigestHelperMatchesRedis/single_char (0.00s)
+2026-05-07T17:30:12.7928781Z     --- PASS: TestDigestHelperMatchesRedis/numeric_string (0.00s)
+2026-05-07T17:30:12.7929289Z     --- PASS: TestDigestHelperMatchesRedis/special_chars (0.00s)
+2026-05-07T17:30:12.7929733Z     --- PASS: TestDigestHelperMatchesRedis/unicode (0.00s)
+2026-05-07T17:30:12.7930166Z     --- PASS: TestDigestHelperMatchesRedis/json_like (0.00s)
+2026-05-07T17:30:12.7930603Z     --- PASS: TestDigestHelperMatchesRedis/long_string (0.00s)
+2026-05-07T17:30:12.7930955Z === RUN   TestDigestBytesHelperMatchesRedis
+2026-05-07T17:30:12.7931519Z === RUN   TestDigestBytesHelperMatchesRedis/simple_bytes
+2026-05-07T17:30:12.7932161Z     digest_test.go:373: ✓ simple_bytes: Redis and helper digests match (0xd447b1ea40e6988b)
+2026-05-07T17:30:12.7932633Z === RUN   TestDigestBytesHelperMatchesRedis/empty_bytes
+2026-05-07T17:30:12.7933369Z     digest_test.go:373: ✓ empty_bytes: Redis and helper digests match (0x2d06800538d394c2)
+2026-05-07T17:30:12.7933833Z === RUN   TestDigestBytesHelperMatchesRedis/binary_data
+2026-05-07T17:30:12.7934442Z     digest_test.go:373: ✓ binary_data: Redis and helper digests match (0x12aa0fce2e508c4c)
+2026-05-07T17:30:12.7934899Z === RUN   TestDigestBytesHelperMatchesRedis/jpeg_header
+2026-05-07T17:30:12.7935498Z     digest_test.go:373: ✓ jpeg_header: Redis and helper digests match (0x55acb2c31a542941)
+2026-05-07T17:30:12.7935950Z === RUN   TestDigestBytesHelperMatchesRedis/null_bytes
+2026-05-07T17:30:12.7936542Z     digest_test.go:373: ✓ null_bytes: Redis and helper digests match (0x48b2c92616fc193d)
+2026-05-07T17:30:12.7936986Z --- PASS: TestDigestBytesHelperMatchesRedis (0.01s)
+2026-05-07T17:30:12.7937452Z     --- PASS: TestDigestBytesHelperMatchesRedis/simple_bytes (0.00s)
+2026-05-07T17:30:12.7937957Z     --- PASS: TestDigestBytesHelperMatchesRedis/empty_bytes (0.00s)
+2026-05-07T17:30:12.7938456Z     --- PASS: TestDigestBytesHelperMatchesRedis/binary_data (0.00s)
+2026-05-07T17:30:12.7938945Z     --- PASS: TestDigestBytesHelperMatchesRedis/jpeg_header (0.00s)
+2026-05-07T17:30:12.7939431Z     --- PASS: TestDigestBytesHelperMatchesRedis/null_bytes (0.00s)
+2026-05-07T17:30:12.7939798Z === RUN   TestDigestHelperWithSetIFDEQ
+2026-05-07T17:30:12.7940278Z     digest_test.go:407: Client-calculated digest for "version-1": 0x404a800de13e9b71
+2026-05-07T17:30:12.7940908Z     digest_test.go:415: ✓ SetIFDEQ with client-calculated digest succeeded
+2026-05-07T17:30:12.7941774Z     digest_test.go:433: ✓ SetIFDEQ with wrong client-calculated digest correctly failed
+2026-05-07T17:30:12.7942210Z --- PASS: TestDigestHelperWithSetIFDEQ (0.00s)
+2026-05-07T17:30:12.7942521Z === RUN   TestDigestHelperWithDelExArgs
+2026-05-07T17:30:12.7942945Z     digest_test.go:466: Client-calculated digest: 0x6ec5912fd3fea33c
+2026-05-07T17:30:12.7943524Z     digest_test.go:478: ✓ DelExArgs with wrong client digest correctly refused
+2026-05-07T17:30:12.7944120Z     digest_test.go:490: ✓ DelExArgs with client-calculated digest succeeded
+2026-05-07T17:30:12.7944521Z --- PASS: TestDigestHelperWithDelExArgs (0.00s)
+2026-05-07T17:30:12.7944836Z === RUN   TestTypedErrorsWithHookWrapping
+2026-05-07T17:30:12.7945554Z === RUN   TestTypedErrorsWithHookWrapping/LOADING_error_wrapped_in_hook
+2026-05-07T17:30:12.7946400Z === RUN   TestTypedErrorsWithHookWrapping/READONLY_error_wrapped_in_hook
+2026-05-07T17:30:12.7947134Z === RUN   TestTypedErrorsWithHookWrapping/CLUSTERDOWN_error_wrapped_in_hook
+2026-05-07T17:30:12.7947917Z === RUN   TestTypedErrorsWithHookWrapping/TRYAGAIN_error_wrapped_in_hook
+2026-05-07T17:30:12.7948408Z === RUN   TestTypedErrorsWithHookWrapping/MASTERDOWN_error_wrapped_in_hook
+2026-05-07T17:30:12.7948905Z === RUN   TestTypedErrorsWithHookWrapping/Max_clients_error_wrapped_in_hook
+2026-05-07T17:30:12.7949333Z --- PASS: TestTypedErrorsWithHookWrapping (0.00s)
+2026-05-07T17:30:12.7949868Z     --- PASS: TestTypedErrorsWithHookWrapping/LOADING_error_wrapped_in_hook (0.00s)
+2026-05-07T17:30:12.7950508Z     --- PASS: TestTypedErrorsWithHookWrapping/READONLY_error_wrapped_in_hook (0.00s)
+2026-05-07T17:30:12.7951465Z     --- PASS: TestTypedErrorsWithHookWrapping/CLUSTERDOWN_error_wrapped_in_hook (0.00s)
+2026-05-07T17:30:12.7952139Z     --- PASS: TestTypedErrorsWithHookWrapping/TRYAGAIN_error_wrapped_in_hook (0.00s)
+2026-05-07T17:30:12.7952917Z     --- PASS: TestTypedErrorsWithHookWrapping/MASTERDOWN_error_wrapped_in_hook (0.00s)
+2026-05-07T17:30:12.7953630Z     --- PASS: TestTypedErrorsWithHookWrapping/Max_clients_error_wrapped_in_hook (0.00s)
+2026-05-07T17:30:12.7954172Z === RUN   TestMovedAndAskErrorsWithHookWrapping
+2026-05-07T17:30:12.7954548Z === RUN   TestMovedAndAskErrorsWithHookWrapping/MOVED_error
+2026-05-07T17:30:12.7955061Z === RUN   TestMovedAndAskErrorsWithHookWrapping/ASK_error
+2026-05-07T17:30:12.7955453Z --- PASS: TestMovedAndAskErrorsWithHookWrapping (0.00s)
+2026-05-07T17:30:12.7956081Z     --- PASS: TestMovedAndAskErrorsWithHookWrapping/MOVED_error (0.00s)
+2026-05-07T17:30:12.7956790Z     --- PASS: TestMovedAndAskErrorsWithHookWrapping/ASK_error (0.00s)
+2026-05-07T17:30:12.7957352Z === RUN   TestBackwardCompatibilityWithStringChecks
+2026-05-07T17:30:12.7957788Z === RUN   TestBackwardCompatibilityWithStringChecks/LOADING_error
+2026-05-07T17:30:12.7958305Z === RUN   TestBackwardCompatibilityWithStringChecks/READONLY_error
+2026-05-07T17:30:12.7958837Z === RUN   TestBackwardCompatibilityWithStringChecks/CLUSTERDOWN_error
+2026-05-07T17:30:12.7959292Z --- PASS: TestBackwardCompatibilityWithStringChecks (0.00s)
+2026-05-07T17:30:12.7959959Z     --- PASS: TestBackwardCompatibilityWithStringChecks/LOADING_error (0.00s)
+2026-05-07T17:30:12.7960594Z     --- PASS: TestBackwardCompatibilityWithStringChecks/READONLY_error (0.00s)
+2026-05-07T17:30:12.7961417Z     --- PASS: TestBackwardCompatibilityWithStringChecks/CLUSTERDOWN_error (0.00s)
+2026-05-07T17:30:12.7962055Z === RUN   TestErrorWrappingInHookScenario
+2026-05-07T17:30:12.7962401Z --- PASS: TestErrorWrappingInHookScenario (0.00s)
+2026-05-07T17:30:12.7962724Z === RUN   TestShouldRetryWithTypedErrors
+2026-05-07T17:30:12.7963218Z === RUN   TestShouldRetryWithTypedErrors/LOADING_error_should_retry
+2026-05-07T17:30:12.7963671Z === RUN   TestShouldRetryWithTypedErrors/READONLY_error_should_retry
+2026-05-07T17:30:12.7964207Z === RUN   TestShouldRetryWithTypedErrors/Lua_script_READONLY_error_should_retry
+2026-05-07T17:30:12.7964775Z === RUN   TestShouldRetryWithTypedErrors/CLUSTERDOWN_error_should_retry
+2026-05-07T17:30:12.7965233Z === RUN   TestShouldRetryWithTypedErrors/TRYAGAIN_error_should_retry
+2026-05-07T17:30:12.7965810Z === RUN   TestShouldRetryWithTypedErrors/MASTERDOWN_error_should_retry
+2026-05-07T17:30:12.7966266Z === RUN   TestShouldRetryWithTypedErrors/Max_clients_error_should_retry
+2026-05-07T17:30:12.7966873Z === RUN   TestShouldRetryWithTypedErrors/NOREPLICAS_error_should_retry
+2026-05-07T17:30:12.7967273Z --- PASS: TestShouldRetryWithTypedErrors (0.00s)
+2026-05-07T17:30:12.7967893Z     --- PASS: TestShouldRetryWithTypedErrors/LOADING_error_should_retry (0.00s)
+2026-05-07T17:30:12.7968492Z     --- PASS: TestShouldRetryWithTypedErrors/READONLY_error_should_retry (0.00s)
+2026-05-07T17:30:12.7969260Z     --- PASS: TestShouldRetryWithTypedErrors/Lua_script_READONLY_error_should_retry (0.00s)
+2026-05-07T17:30:12.7970207Z     --- PASS: TestShouldRetryWithTypedErrors/CLUSTERDOWN_error_should_retry (0.00s)
+2026-05-07T17:30:12.7970819Z     --- PASS: TestShouldRetryWithTypedErrors/TRYAGAIN_error_should_retry (0.00s)
+2026-05-07T17:30:12.7971659Z     --- PASS: TestShouldRetryWithTypedErrors/MASTERDOWN_error_should_retry (0.00s)
+2026-05-07T17:30:12.7972278Z     --- PASS: TestShouldRetryWithTypedErrors/Max_clients_error_should_retry (0.00s)
+2026-05-07T17:30:12.7972883Z     --- PASS: TestShouldRetryWithTypedErrors/NOREPLICAS_error_should_retry (0.00s)
+2026-05-07T17:30:12.7973298Z === RUN   TestLuaScriptReadOnlyError
+2026-05-07T17:30:12.7973695Z === RUN   TestLuaScriptReadOnlyError/IsReadOnlyError_detects_Lua_script_READONLY
+2026-05-07T17:30:12.7974213Z === RUN   TestLuaScriptReadOnlyError/ShouldRetry_retries_Lua_script_READONLY
+2026-05-07T17:30:12.7974699Z === RUN   TestLuaScriptReadOnlyError/wrapped_Lua_script_READONLY_detected
+2026-05-07T17:30:12.7975276Z === RUN   TestLuaScriptReadOnlyError/false_positive:_non-script_error_with_-READONLY_not_matched
+2026-05-07T17:30:12.7975920Z === RUN   TestLuaScriptReadOnlyError/false_positive:_script_error_without_-READONLY_not_matched
+2026-05-07T17:30:12.7976398Z --- PASS: TestLuaScriptReadOnlyError (0.00s)
+2026-05-07T17:30:12.7976936Z     --- PASS: TestLuaScriptReadOnlyError/IsReadOnlyError_detects_Lua_script_READONLY (0.00s)
+2026-05-07T17:30:12.7977611Z     --- PASS: TestLuaScriptReadOnlyError/ShouldRetry_retries_Lua_script_READONLY (0.00s)
+2026-05-07T17:30:12.7978251Z     --- PASS: TestLuaScriptReadOnlyError/wrapped_Lua_script_READONLY_detected (0.00s)
+2026-05-07T17:30:12.7978982Z     --- PASS: TestLuaScriptReadOnlyError/false_positive:_non-script_error_with_-READONLY_not_matched (0.00s)
+2026-05-07T17:30:12.7979957Z     --- PASS: TestLuaScriptReadOnlyError/false_positive:_script_error_without_-READONLY_not_matched (0.00s)
+2026-05-07T17:30:12.7980468Z === RUN   TestSetErrWithWrappedError
+2026-05-07T17:30:12.7980757Z --- PASS: TestSetErrWithWrappedError (0.00s)
+2026-05-07T17:30:12.7981053Z === RUN   TestCustomErrorTypeWrapping
+2026-05-07T17:30:12.7981586Z --- PASS: TestCustomErrorTypeWrapping (0.00s)
+2026-05-07T17:30:12.7981883Z === RUN   TestTimeoutErrorWrapping
+2026-05-07T17:30:12.7982252Z === RUN   TestTimeoutErrorWrapping/Wrapped_timeoutError_with_Timeout()=true
+2026-05-07T17:30:12.7982742Z === RUN   TestTimeoutErrorWrapping/Wrapped_timeoutError_with_Timeout()=false
+2026-05-07T17:30:12.7983162Z === RUN   TestTimeoutErrorWrapping/Wrapped_net.Error
+2026-05-07T17:30:12.7983534Z === RUN   TestTimeoutErrorWrapping/Multiple_levels_of_wrapping
+2026-05-07T17:30:12.7983881Z --- PASS: TestTimeoutErrorWrapping (0.00s)
+2026-05-07T17:30:12.7984395Z     --- PASS: TestTimeoutErrorWrapping/Wrapped_timeoutError_with_Timeout()=true (0.00s)
+2026-05-07T17:30:12.7985037Z     --- PASS: TestTimeoutErrorWrapping/Wrapped_timeoutError_with_Timeout()=false (0.00s)
+2026-05-07T17:30:12.7985578Z     --- PASS: TestTimeoutErrorWrapping/Wrapped_net.Error (0.00s)
+2026-05-07T17:30:12.7986080Z     --- PASS: TestTimeoutErrorWrapping/Multiple_levels_of_wrapping (0.00s)
+2026-05-07T17:30:12.7986457Z === RUN   TestContextErrorWrapping
+2026-05-07T17:30:12.7986771Z === RUN   TestContextErrorWrapping/Wrapped_context.Canceled
+2026-05-07T17:30:12.7987181Z === RUN   TestContextErrorWrapping/Wrapped_context.DeadlineExceeded
+2026-05-07T17:30:12.7987554Z --- PASS: TestContextErrorWrapping (0.00s)
+2026-05-07T17:30:12.7987989Z     --- PASS: TestContextErrorWrapping/Wrapped_context.Canceled (0.00s)
+2026-05-07T17:30:12.7988539Z     --- PASS: TestContextErrorWrapping/Wrapped_context.DeadlineExceeded (0.00s)
+2026-05-07T17:30:12.7988931Z === RUN   TestIOErrorWrapping
+2026-05-07T17:30:12.7989190Z === RUN   TestIOErrorWrapping/Wrapped_io.EOF
+2026-05-07T17:30:12.7989521Z === RUN   TestIOErrorWrapping/Wrapped_io.ErrUnexpectedEOF
+2026-05-07T17:30:12.7989843Z --- PASS: TestIOErrorWrapping (0.00s)
+2026-05-07T17:30:12.7990201Z     --- PASS: TestIOErrorWrapping/Wrapped_io.EOF (0.00s)
+2026-05-07T17:30:12.7990777Z     --- PASS: TestIOErrorWrapping/Wrapped_io.ErrUnexpectedEOF (0.00s)
+2026-05-07T17:30:12.7991337Z === RUN   TestPoolErrorWrapping
+2026-05-07T17:30:12.7991661Z === RUN   TestPoolErrorWrapping/Wrapped_pool.ErrPoolTimeout
+2026-05-07T17:30:12.7991996Z --- PASS: TestPoolErrorWrapping (0.00s)
+2026-05-07T17:30:12.7992431Z     --- PASS: TestPoolErrorWrapping/Wrapped_pool.ErrPoolTimeout (0.00s)
+2026-05-07T17:30:12.7992808Z === RUN   TestRedisErrorWrapping
+2026-05-07T17:30:12.7993118Z === RUN   TestRedisErrorWrapping/Wrapped_proto.RedisError
+2026-05-07T17:30:12.7993452Z --- PASS: TestRedisErrorWrapping (0.00s)
+2026-05-07T17:30:12.7993880Z     --- PASS: TestRedisErrorWrapping/Wrapped_proto.RedisError (0.00s)
+2026-05-07T17:30:12.7994247Z === RUN   TestAuthErrorWrapping
+2026-05-07T17:30:12.7994544Z === RUN   TestAuthErrorWrapping/Wrapped_NOAUTH_error
+2026-05-07T17:30:12.7994892Z === RUN   TestAuthErrorWrapping/Wrapped_WRONGPASS_error
+2026-05-07T17:30:12.7995265Z === RUN   TestAuthErrorWrapping/Wrapped_unauthenticated_error
+2026-05-07T17:30:12.7995615Z --- PASS: TestAuthErrorWrapping (0.00s)
+2026-05-07T17:30:12.7996007Z     --- PASS: TestAuthErrorWrapping/Wrapped_NOAUTH_error (0.00s)
+2026-05-07T17:30:12.7996480Z     --- PASS: TestAuthErrorWrapping/Wrapped_WRONGPASS_error (0.00s)
+2026-05-07T17:30:12.7996990Z     --- PASS: TestAuthErrorWrapping/Wrapped_unauthenticated_error (0.00s)
+2026-05-07T17:30:12.7997375Z === RUN   TestPermissionErrorWrapping
+2026-05-07T17:30:12.7997696Z === RUN   TestPermissionErrorWrapping/Wrapped_NOPERM_error
+2026-05-07T17:30:12.7998051Z --- PASS: TestPermissionErrorWrapping (0.00s)
+2026-05-07T17:30:12.7998501Z     --- PASS: TestPermissionErrorWrapping/Wrapped_NOPERM_error (0.00s)
+2026-05-07T17:30:12.7998862Z === RUN   TestExecAbortErrorWrapping
+2026-05-07T17:30:12.7999311Z === RUN   TestExecAbortErrorWrapping/Wrapped_EXECABORT_error
+2026-05-07T17:30:12.7999670Z --- PASS: TestExecAbortErrorWrapping (0.00s)
+2026-05-07T17:30:12.8000122Z     --- PASS: TestExecAbortErrorWrapping/Wrapped_EXECABORT_error (0.00s)
+2026-05-07T17:30:12.8000489Z === RUN   TestOOMErrorWrapping
+2026-05-07T17:30:12.8000759Z === RUN   TestOOMErrorWrapping/Wrapped_OOM_error
+2026-05-07T17:30:12.8001056Z --- PASS: TestOOMErrorWrapping (0.00s)
+2026-05-07T17:30:12.8001664Z     --- PASS: TestOOMErrorWrapping/Wrapped_OOM_error (0.00s)
+2026-05-07T17:30:12.8001983Z === RUN   TestGinkgoSuite
+2026-05-07T17:30:12.8002296Z Running Suite: go-redis - /home/runner/work/go-redis/go-redis
+2026-05-07T17:30:12.8002639Z =============================================================
+2026-05-07T17:30:12.8002999Z Random Seed: ^[[1m1778174827^[[0m
+2026-05-07T17:30:12.8003154Z 
+2026-05-07T17:30:12.8003304Z Will run ^[[1m1274^[[0m of ^[[1m1274^[[0m specs
+2026-05-07T17:30:12.8003563Z RECluster: false
+2026-05-07T17:30:12.8003756Z RCEDocker: true
+2026-05-07T17:30:12.8003946Z REDIS_VERSION: 8.4
+2026-05-07T17:30:12.8004218Z CLIENT_LIBS_TEST_IMAGE: redislabs/client-libs-test:8.4.0
+2026-05-07T17:30:12.8033346Z [ginkgo test progress: 567 bullets, original 10383 chars elided to summary]
+2026-05-07T17:30:12.8056032Z ^[[38;5;243m------------------------------^[[0m
+2026-05-07T17:30:12.8056437Z ^[[38;5;9m• [FAILED] [1.014 seconds]^[[0m
+2026-05-07T17:30:12.8056818Z ^[[0mPubSub ^[[38;5;9m^[[1m[It] should ChannelMessage^[[0m
+2026-05-07T17:30:12.8057508Z ^[[38;5;243m/home/runner/work/go-redis/go-redis/pubsub_test.go:645^[[0m
+2026-05-07T17:30:12.8057896Z 
+2026-05-07T17:30:12.8058088Z   ^[[38;5;9m[FAILED] Timed out after 1.001s.
+2026-05-07T17:30:12.8058396Z   Expected
+2026-05-07T17:30:12.8058858Z       <<-chan *redis.Message | len:0, cap:10>: 0xc0012d96c0
+2026-05-07T17:30:12.8059235Z   to receive something.^[[0m
+2026-05-07T17:30:12.8060087Z   ^[[38;5;9mIn ^[[1m[It]^[[0m^[[38;5;9m at: ^[[1m/home/runner/work/go-redis/go-redis/pubsub_test.go:661^[[0m ^[[38;5;243m@ 05/07/26 17:29:02.697^[[0m
+2026-05-07T17:30:12.8060683Z ^[[38;5;243m------------------------------^[[0m
+2026-05-07T17:30:12.8091990Z [ginkgo test progress: 653 bullets, original 11271 chars elided to summary]
+  [continuation] ConnectionClosed metric callback with reason: failover
+2026-05-07T17:30:12.8116615Z call ConnectionClosed metric callback with reason: pool_shutdown
+2026-05-07T17:30:12.8117215Z call ConnectionClosed metric callback with reason: pool_shutdown
+2026-05-07T17:30:12.8117641Z call ConnectionClosed metric callback with reason: pool_shutdown
+2026-05-07T17:30:12.8118218Z call ConnectionClosed metric callback with reason: pool_shutdown
+2026-05-07T17:30:12.8118663Z call ConnectionClosed metric callback with reason: pool_shutdown
+2026-05-07T17:30:12.8119093Z call ConnectionClosed metric callback with reason: pool_shutdown
+2026-05-07T17:30:12.8119672Z call ConnectionClosed metric callback with reason: pool_shutdown
+2026-05-07T17:30:12.8120092Z call ConnectionClosed metric callback with reason: pool_shutdown
+2026-05-07T17:30:12.8120652Z call ConnectionClosed metric callback with reason: pool_shutdown
+2026-05-07T17:30:12.8121072Z call ConnectionClosed metric callback with reason: pool_shutdown
+2026-05-07T17:30:12.8121855Z call ConnectionClosed metric callback with reason: pool_shutdown
+2026-05-07T17:30:12.8122287Z call ConnectionClosed metric callback with reason: pool_shutdown
+2026-05-07T17:30:12.8122703Z call ConnectionClosed metric callback with reason: pool_shutdown
+2026-05-07T17:30:12.8123113Z call ConnectionClosed metric callback with reason: pool_shutdown
+2026-05-07T17:30:12.8123687Z Failover successful, new master: 127.0.0.1:9123
+2026-05-07T17:30:12.8124190Z call ConnectionClosed metric callback with reason: pool_shutdown
+2026-05-07T17:30:12.8124667Z call ConnectionClosed metric callback with reason: pool_shutdown
+2026-05-07T17:30:12.8125090Z call ConnectionClosed metric callback with reason: pool_shutdown
+2026-05-07T17:30:12.8125807Z ^[[38;5;10m•^[[0mcall ConnectionClosed metric callback with reason: failover
+2026-05-07T17:30:12.8126267Z call ConnectionClosed metric callback with reason: pool_shutdown
+2026-05-07T17:30:12.8126863Z call ConnectionClosed metric callback with reason: pool_shutdown
+2026-05-07T17:30:12.8127282Z call ConnectionClosed metric callback with reason: pool_shutdown
+2026-05-07T17:30:12.8127837Z call ConnectionClosed metric callback with reason: pool_shutdown
+2026-05-07T17:30:12.8128271Z call ConnectionClosed metric callback with reason: pool_shutdown
+2026-05-07T17:30:12.8128678Z call ConnectionClosed metric callback with reason: pool_shutdown
+2026-05-07T17:30:12.8129299Z call ConnectionClosed metric callback with reason: pool_shutdown
+2026-05-07T17:30:12.8129715Z call ConnectionClosed metric callback with reason: pool_shutdown
+2026-05-07T17:30:12.8130284Z call ConnectionClosed metric callback with reason: pool_shutdown
+2026-05-07T17:30:12.8130708Z call ConnectionClosed metric callback with reason: pool_shutdown
+2026-05-07T17:30:12.8131267Z Failover successful, new master: 127.0.0.1:9122
+2026-05-07T17:30:12.8131671Z call ConnectionClosed metric callback with reason: pool_shutdown
+2026-05-07T17:30:12.8132090Z call ConnectionClosed metric callback with reason: pool_shutdown
+2026-05-07T17:30:12.8132665Z call ConnectionClosed metric callback with reason: pool_shutdown
+2026-05-07T17:30:12.8133210Z ^[[38;5;10m•^[[0mcall ConnectionClosed metric callback with reason: pool_shutdown
+2026-05-07T17:30:12.8133832Z call ConnectionClosed metric callback with reason: pool_shutdown
+2026-05-07T17:30:12.8134336Z call ConnectionClosed metric callback with reason: pool_shutdown
+2026-05-07T17:30:12.8134816Z call ConnectionClosed metric callback with reason: pool_shutdown
+2026-05-07T17:30:12.8135232Z call ConnectionClosed metric callback with reason: pool_shutdown
+2026-05-07T17:30:12.8135964Z call ConnectionClosed metric callback with reason: failover
+2026-05-07T17:30:12.8136370Z call ConnectionClosed metric callback with reason: pool_shutdown
+2026-05-07T17:30:12.8136939Z call ConnectionClosed metric callback with reason: pool_shutdown
+2026-05-07T17:30:12.8137359Z call ConnectionClosed metric callback with reason: pool_shutdown
+2026-05-07T17:30:12.8137774Z call ConnectionClosed metric callback with reason: pool_shutdown
+2026-05-07T17:30:12.8138404Z call ConnectionClosed metric callback with reason: pool_shutdown
+2026-05-07T17:30:12.8138837Z Failover successful, new master: 127.0.0.1:9121
+2026-05-07T17:30:12.8139194Z call ConnectionClosed metric callback with reason: pool_shutdown
+2026-05-07T17:30:12.8139755Z call ConnectionClosed metric callback with reason: pool_shutdown
+2026-05-07T17:30:12.8140181Z call ConnectionClosed metric callback with reason: pool_shutdown
+2026-05-07T17:30:12.8140613Z Waiting for sentinel cluster to stabilize after all failover tests...
+2026-05-07T17:30:12.8141248Z Sentinel cluster is now stable
+2026-05-07T17:30:12.8141535Z ^[[38;5;10m•^[[0m
+2026-05-07T17:30:12.8141641Z 
+2026-05-07T17:30:12.8141788Z ^[[38;5;9m^[[1mSummarizing 1 Failure:^[[0m
+2026-05-07T17:30:12.8142390Z   ^[[38;5;9m[FAIL]^[[0m ^[[0mPubSub ^[[38;5;9m^[[1m[It] should ChannelMessage^[[0m
+2026-05-07T17:30:12.8142947Z   ^[[38;5;243m/home/runner/work/go-redis/go-redis/pubsub_test.go:661^[[0m
+2026-05-07T17:30:12.8143330Z 
+2026-05-07T17:30:12.8143560Z ^[[38;5;9m^[[1mRan 1224 of 1274 Specs in 179.248 seconds^[[0m
+2026-05-07T17:30:12.8144240Z ^[[38;5;9m^[[1mFAIL!^[[0m -- ^[[38;5;10m^[[1m1223 Passed^[[0m | ^[[38;5;9m^[[1m1 Failed^[[0m | ^[[38;5;11m^[[1m0 Pending^[[0m | ^[[38;5;14m^[[1m50 Skipped^[[0m
+2026-05-07T17:30:12.8144921Z --- FAIL: TestGinkgoSuite (179.28s)
+2026-05-07T17:30:12.8145190Z === RUN   TestMonitorCommand
+2026-05-07T17:30:12.8145990Z     monitor_test.go:60: Skipping Monitor command test. Set RUN_MONITOR_TEST=true to run it.
+2026-05-07T17:30:12.8146450Z --- SKIP: TestMonitorCommand (0.00s)
+2026-05-07T17:30:12.8146838Z === RUN   TestClusterMaintNotifications_SMIGRATING
+2026-05-07T17:30:12.8147775Z     osscluster_maintnotifications_test.go:266: Skipping cluster maintnotifications integration test. Set CLUSTER_MAINT_INTEGRATION_TEST=true to run
+2026-05-07T17:30:12.8148633Z --- SKIP: TestClusterMaintNotifications_SMIGRATING (0.00s)
+2026-05-07T17:30:12.8149007Z === RUN   TestClusterMaintNotifications_SMIGRATED
+2026-05-07T17:30:12.8149974Z     osscluster_maintnotifications_test.go:327: Skipping cluster maintnotifications integration test. Set CLUSTER_MAINT_INTEGRATION_TEST=true to run
+2026-05-07T17:30:12.8150822Z --- SKIP: TestClusterMaintNotifications_SMIGRATED (0.00s)
+2026-05-07T17:30:12.8151313Z === RUN   TestClusterMaintNotifications_Deduplication
+2026-05-07T17:30:12.8152321Z     osscluster_maintnotifications_test.go:409: Skipping cluster maintnotifications integration test. Set CLUSTER_MAINT_INTEGRATION_TEST=true to run
+2026-05-07T17:30:12.8153170Z --- SKIP: TestClusterMaintNotifications_Deduplication (0.00s)
+2026-05-07T17:30:12.8153563Z === RUN   TestClusterMaintNotifications_MultiNode
+2026-05-07T17:30:12.8154524Z     osscluster_maintnotifications_test.go:490: Skipping cluster maintnotifications integration test. Set CLUSTER_MAINT_INTEGRATION_TEST=true to run
+2026-05-07T17:30:12.8155336Z --- SKIP: TestClusterMaintNotifications_MultiNode (0.00s)
+2026-05-07T17:30:12.8155751Z === RUN   TestClusterMaintNotifications_ComplexMigration
+2026-05-07T17:30:12.8156783Z     osscluster_maintnotifications_test.go:610: Skipping cluster maintnotifications integration test. Set CLUSTER_MAINT_INTEGRATION_TEST=true to run
+2026-05-07T17:30:12.8157545Z --- SKIP: TestClusterMaintNotifications_ComplexMigration (0.00s)
+2026-05-07T17:30:12.8158059Z === RUN   TestClusterMaintNotifications_CallbackSetup
+2026-05-07T17:30:12.8158724Z     osscluster_maintnotifications_unit_test.go:49: Cluster maintnotifications callback setup test passed
+2026-05-07T17:30:12.8159404Z --- PASS: TestClusterMaintNotifications_CallbackSetup (0.10s)
+2026-05-07T17:30:12.8159802Z === RUN   TestClusterMaintNotifications_SMigratingHandler
+2026-05-07T17:30:12.8160759Z     osscluster_maintnotifications_unit_test.go:98: SMIGRATING notification format validation passed
+2026-05-07T17:30:12.8161614Z --- PASS: TestClusterMaintNotifications_SMigratingHandler (0.00s)
+2026-05-07T17:30:12.8162032Z === RUN   TestClusterMaintNotifications_SMigratedHandler
+2026-05-07T17:30:12.8162800Z     osscluster_maintnotifications_unit_test.go:177: SMIGRATED notification format validation passed
+2026-05-07T17:30:12.8163356Z --- PASS: TestClusterMaintNotifications_SMigratedHandler (0.00s)
+2026-05-07T17:30:12.8163907Z === RUN   TestClusterMaintNotifications_DeduplicationLogic
+2026-05-07T17:30:12.8164479Z     osscluster_maintnotifications_unit_test.go:209: Deduplication logic test passed
+2026-05-07T17:30:12.8165165Z --- PASS: TestClusterMaintNotifications_DeduplicationLogic (0.00s)
+2026-05-07T17:30:12.8165606Z === RUN   TestClusterMaintNotifications_NotificationTypes
+2026-05-07T17:30:12.8166161Z     osscluster_maintnotifications_unit_test.go:237: Notification types test passed
+2026-05-07T17:30:12.8166673Z --- PASS: TestClusterMaintNotifications_NotificationTypes (0.00s)
+2026-05-07T17:30:12.8167099Z === RUN   TestClusterMaintNotifications_ConfigValidation
+2026-05-07T17:30:12.8167636Z     osscluster_maintnotifications_unit_test.go:267: Config validation test passed
+2026-05-07T17:30:12.8168271Z --- PASS: TestClusterMaintNotifications_ConfigValidation (0.00s)
+2026-05-07T17:30:12.8168696Z === RUN   TestClusterMaintNotifications_StateReloadCallback
+2026-05-07T17:30:12.8169430Z     osscluster_maintnotifications_unit_test.go:309: State reload callback test passed
+2026-05-07T17:30:12.8169961Z --- PASS: TestClusterMaintNotifications_StateReloadCallback (0.00s)
+2026-05-07T17:30:12.8170686Z === RUN   TestClusterMaintNotifications_ConcurrentCallbacks
+2026-05-07T17:30:12.8171612Z     osscluster_maintnotifications_unit_test.go:344: Concurrent callbacks test passed
+2026-05-07T17:30:12.8172175Z --- PASS: TestClusterMaintNotifications_ConcurrentCallbacks (0.01s)
+2026-05-07T17:30:12.8172582Z === RUN   TestHookError
+2026-05-07T17:30:12.8172985Z --- PASS: TestHookError (0.00s)
+2026-05-07T17:30:12.8173242Z === RUN   TestParseSentinelURL
+2026-05-07T17:30:12.8173608Z === RUN   TestParseSentinelURL/redis://[REDACTED-TEST-FIXTURE-URL]
+2026-05-07T17:30:12.8174231Z === PAUSE TestParseSentinelURL/redis://[REDACTED-TEST-FIXTURE-URL]
+2026-05-07T17:30:12.8174711Z === RUN   TestParseSentinelURL/redis://[REDACTED-TEST-FIXTURE-URL]/5?master_name=test
+2026-05-07T17:30:12.8175326Z === PAUSE TestParseSentinelURL/redis://[REDACTED-TEST-FIXTURE-URL]/5?master_name=test
+2026-05-07T17:30:12.8175816Z === RUN   TestParseSentinelURL/rediss://[REDACTED-TEST-FIXTURE-URL]/5?master_name=test
+2026-05-07T17:30:12.8176379Z === PAUSE TestParseSentinelURL/rediss://[REDACTED-TEST-FIXTURE-URL]/5?master_name=test
+2026-05-07T17:30:12.8177005Z === RUN   TestParseSentinelURL/rediss://[REDACTED-TEST-FIXTURE-URL]/5?master_name=test&skip_verify=true
+2026-05-07T17:30:12.8177765Z === PAUSE TestParseSentinelURL/rediss://[REDACTED-TEST-FIXTURE-URL]/5?master_name=test&skip_verify=true
+2026-05-07T17:30:12.8178342Z === RUN   TestParseSentinelURL/redis://[REDACTED-TEST-FIXTURE-URL]/5?master_name=test&db=2
+2026-05-07T17:30:12.8178851Z === PAUSE TestParseSentinelURL/redis://[REDACTED-TEST-FIXTURE-URL]/5?master_name=test&db=2
+2026-05-07T17:30:12.8179425Z === RUN   TestParseSentinelURL/redis://[REDACTED-TEST-FIXTURE-URL]/5?addr=localhost:6380&addr=localhost:6381
+2026-05-07T17:30:12.8180057Z === PAUSE TestParseSentinelURL/redis://[REDACTED-TEST-FIXTURE-URL]/5?addr=localhost:6380&addr=localhost:6381
+2026-05-07T17:30:12.8180927Z === RUN   TestParseSentinelURL/***localhost:6379/5?addr=localhost:6380
+2026-05-07T17:30:12.8181791Z === PAUSE TestParseSentinelURL/***localhost:6379/5?addr=localhost:6380
+2026-05-07T17:30:12.8182381Z === RUN   TestParseSentinelURL/redis://[REDACTED-TEST-FIXTURE-URL]/5?addr=localhost:6380
+2026-05-07T17:30:12.8182960Z === PAUSE TestParseSentinelURL/redis://[REDACTED-TEST-FIXTURE-URL]/5?addr=localhost:6380
+2026-05-07T17:30:12.8183595Z === RUN   TestParseSentinelURL/redis://[REDACTED-TEST-FIXTURE-URL]/5?addr=localhost:6380
+2026-05-07T17:30:12.8184438Z === PAUSE TestParseSentinelURL/redis://[REDACTED-TEST-FIXTURE-URL]/5?addr=localhost:6380
+2026-05-07T17:30:12.8185087Z === RUN   TestParseSentinelURL/***localhost:6379/5?addr=localhost:6380&dial_timeout=3
+2026-05-07T17:30:12.8185891Z === PAUSE TestParseSentinelURL/***localhost:6379/5?addr=localhost:6380&dial_timeout=3
+2026-05-07T17:30:12.8186583Z === RUN   TestParseSentinelURL/***localhost:6379/5?addr=localhost:6380&dial_timeout=3s
+2026-05-07T17:30:12.8187343Z === PAUSE TestParseSentinelURL/***localhost:6379/5?addr=localhost:6380&dial_timeout=3s
+2026-05-07T17:30:12.8188130Z === RUN   TestParseSentinelURL/***localhost:6379/5?addr=localhost:6380&dial_timeout=3ms
+2026-05-07T17:30:12.8188766Z === PAUSE TestParseSentinelURL/***localhost:6379/5?addr=localhost:6380&dial_timeout=3ms
+2026-05-07T17:30:12.8189602Z === RUN   TestParseSentinelURL/***localhost:6379/5?addr=localhost:6380&dial_timeout=3&pool_fifo=true
+2026-05-07T17:30:12.8190487Z === PAUSE TestParseSentinelURL/***localhost:6379/5?addr=localhost:6380&dial_timeout=3&pool_fifo=true
+2026-05-07T17:30:12.8191495Z === RUN   TestParseSentinelURL/redis://[REDACTED-TEST-FIXTURE-URL]/5?addr=localhost:6380&dial_timeout=3&pool_fifo=false
+2026-05-07T17:30:12.8192291Z === PAUSE TestParseSentinelURL/redis://[REDACTED-TEST-FIXTURE-URL]/5?addr=localhost:6380&dial_timeout=3&pool_fifo=false
+2026-05-07T17:30:12.8193100Z === RUN   TestParseSentinelURL/redis://[REDACTED-TEST-FIXTURE-URL]/5?addr=localhost:6380&dial_timeout=3&pool_fifo
+2026-05-07T17:30:12.8193828Z === PAUSE TestParseSentinelURL/redis://[REDACTED-TEST-FIXTURE-URL]/5?addr=localhost:6380&dial_timeout=3&pool_fifo
+2026-05-07T17:30:12.8194499Z === RUN   TestParseSentinelURL/redis://[REDACTED-TEST-FIXTURE-URL]/5?addr=localhost:6380&dial_timeout
+2026-05-07T17:30:12.8195204Z === PAUSE TestParseSentinelURL/redis://[REDACTED-TEST-FIXTURE-URL]/5?addr=localhost:6380&dial_timeout
+2026-05-07T17:30:12.8195941Z === RUN   TestParseSentinelURL/redis://[REDACTED-TEST-FIXTURE-URL]/5?addr=localhost:6380&dial_timeout=0
+2026-05-07T17:30:12.8196687Z === PAUSE TestParseSentinelURL/redis://[REDACTED-TEST-FIXTURE-URL]/5?addr=localhost:6380&dial_timeout=0
+2026-05-07T17:30:12.8197414Z === RUN   TestParseSentinelURL/redis://[REDACTED-TEST-FIXTURE-URL]/5?addr=localhost:6380&dial_timeout=-1
+2026-05-07T17:30:12.8198024Z === PAUSE TestParseSentinelURL/redis://[REDACTED-TEST-FIXTURE-URL]/5?addr=localhost:6380&dial_timeout=-1
+2026-05-07T17:30:12.8198748Z === RUN   TestParseSentinelURL/redis://[REDACTED-TEST-FIXTURE-URL]/5?addr=localhost:6380&dial_timeout=-2
+2026-05-07T17:30:12.8199343Z === PAUSE TestParseSentinelURL/redis://[REDACTED-TEST-FIXTURE-URL]/5?addr=localhost:6380&dial_timeout=-2
+2026-05-07T17:30:12.8200059Z === RUN   TestParseSentinelURL/redis://[REDACTED-TEST-FIXTURE-URL]/5?addr=localhost:6380&dial_timeout=
+2026-05-07T17:30:12.8200667Z === PAUSE TestParseSentinelURL/redis://[REDACTED-TEST-FIXTURE-URL]/5?addr=localhost:6380&dial_timeout=
+2026-05-07T17:30:12.8201487Z === RUN   TestParseSentinelURL/redis://[REDACTED-TEST-FIXTURE-URL]/5?addr=localhost:6380&dial_timeout=0&abc=5
+2026-05-07T17:30:12.8202283Z === PAUSE TestParseSentinelURL/redis://[REDACTED-TEST-FIXTURE-URL]/5?addr=localhost:6380&dial_timeout=0&abc=5
+2026-05-07T17:30:12.8202775Z === RUN   TestParseSentinelURL/http://google.com
+2026-05-07T17:30:12.8203239Z === PAUSE TestParseSentinelURL/http://google.com
+2026-05-07T17:30:12.8203595Z === RUN   TestParseSentinelURL/redis://[REDACTED-TEST-FIXTURE-URL]/1/2/3/4
+2026-05-07T17:30:12.8203970Z === PAUSE TestParseSentinelURL/redis://[REDACTED-TEST-FIXTURE-URL]/1/2/3/4
+2026-05-07T17:30:12.8204416Z === RUN   TestParseSentinelURL/12345
+2026-05-07T17:30:12.8204692Z === PAUSE TestParseSentinelURL/12345
+2026-05-07T17:30:12.8205015Z === RUN   TestParseSentinelURL/redis://[REDACTED-TEST-FIXTURE-URL]/database
+2026-05-07T17:30:12.8205537Z === PAUSE TestParseSentinelURL/redis://[REDACTED-TEST-FIXTURE-URL]/database
+2026-05-07T17:30:12.8206093Z === CONT  TestParseSentinelURL/rediss://[REDACTED-TEST-FIXTURE-URL]/5?master_name=test
+2026-05-07T17:30:12.8206786Z === CONT  TestParseSentinelURL/redis://[REDACTED-TEST-FIXTURE-URL]/5?addr=localhost:6380&dial_timeout=-2
+2026-05-07T17:30:12.8207580Z === CONT  TestParseSentinelURL/***localhost:6379/5?addr=localhost:6380&dial_timeout=3&pool_fifo=true
+2026-05-07T17:30:12.8208356Z === CONT  TestParseSentinelURL/redis://[REDACTED-TEST-FIXTURE-URL]/5?addr=localhost:6380&dial_timeout=-1
+2026-05-07T17:30:12.8209271Z === CONT  TestParseSentinelURL/redis://[REDACTED-TEST-FIXTURE-URL]/5?addr=localhost:6380&dial_timeout=0
+2026-05-07T17:30:12.8209913Z === CONT  TestParseSentinelURL/redis://[REDACTED-TEST-FIXTURE-URL]/5?addr=localhost:6380&dial_timeout=3&pool_fifo
+2026-05-07T17:30:12.8210662Z === CONT  TestParseSentinelURL/redis://[REDACTED-TEST-FIXTURE-URL]/5?addr=localhost:6380&dial_timeout
+2026-05-07T17:30:12.8211606Z === CONT  TestParseSentinelURL/redis://[REDACTED-TEST-FIXTURE-URL]/5?addr=localhost:6380&dial_timeout=3&pool_fifo=false
+2026-05-07T17:30:12.8212343Z === CONT  TestParseSentinelURL/***localhost:6379/5?addr=localhost:6380&dial_timeout=3ms
+2026-05-07T17:30:12.8213111Z === CONT  TestParseSentinelURL/redis://[REDACTED-TEST-FIXTURE-URL]/5?addr=localhost:6380&dial_timeout=0&abc=5
+2026-05-07T17:30:12.8213810Z === CONT  TestParseSentinelURL/redis://[REDACTED-TEST-FIXTURE-URL]/5?addr=localhost:6380
+2026-05-07T17:30:12.8214373Z === CONT  TestParseSentinelURL/redis://[REDACTED-TEST-FIXTURE-URL]/5?addr=localhost:6380
+2026-05-07T17:30:12.8215148Z === CONT  TestParseSentinelURL/***localhost:6379/5?addr=localhost:6380&dial_timeout=3s
+2026-05-07T17:30:12.8215608Z === CONT  TestParseSentinelURL/http://google.com
+2026-05-07T17:30:12.8215980Z === CONT  TestParseSentinelURL/redis://[REDACTED-TEST-FIXTURE-URL]/database
+2026-05-07T17:30:12.8216505Z === CONT  TestParseSentinelURL/redis://[REDACTED-TEST-FIXTURE-URL]/1/2/3/4
+2026-05-07T17:30:12.8216994Z === CONT  TestParseSentinelURL/rediss://[REDACTED-TEST-FIXTURE-URL]/5?master_name=test&skip_verify=true
+2026-05-07T17:30:12.8217808Z === CONT  TestParseSentinelURL/***localhost:6379/5?addr=localhost:6380
+2026-05-07T17:30:12.8218370Z === CONT  TestParseSentinelURL/redis://[REDACTED-TEST-FIXTURE-URL]/5?addr=localhost:6380&addr=localhost:6381
+2026-05-07T17:30:12.8219072Z === CONT  TestParseSentinelURL/redis://[REDACTED-TEST-FIXTURE-URL]/5?master_name=test
+2026-05-07T17:30:12.8219786Z === CONT  TestParseSentinelURL/redis://[REDACTED-TEST-FIXTURE-URL]/5?master_name=test&db=2
+2026-05-07T17:30:12.8220429Z === CONT  TestParseSentinelURL/redis://[REDACTED-TEST-FIXTURE-URL]/5?addr=localhost:6380&dial_timeout=
+2026-05-07T17:30:12.8220988Z === CONT  TestParseSentinelURL/12345
+2026-05-07T17:30:12.8221748Z === CONT  TestParseSentinelURL/***localhost:6379/5?addr=localhost:6380&dial_timeout=3
+2026-05-07T17:30:12.8222442Z === CONT  TestParseSentinelURL/redis://[REDACTED-TEST-FIXTURE-URL]
+2026-05-07T17:30:12.8222832Z --- PASS: TestParseSentinelURL (0.00s)
+2026-05-07T17:30:12.8223440Z     --- PASS: TestParseSentinelURL/rediss://[REDACTED-TEST-FIXTURE-URL]/5?master_name=test (0.00s)
+2026-05-07T17:30:12.8224375Z     --- PASS: TestParseSentinelURL/***localhost:6379/5?addr=localhost:6380&dial_timeout=3&pool_fifo=true (0.00s)
+2026-05-07T17:30:12.8225339Z     --- PASS: TestParseSentinelURL/redis://[REDACTED-TEST-FIXTURE-URL]/5?addr=localhost:6380&dial_timeout=-2 (0.00s)
+2026-05-07T17:30:12.8226277Z     --- PASS: TestParseSentinelURL/redis://[REDACTED-TEST-FIXTURE-URL]/5?addr=localhost:6380&dial_timeout=-1 (0.00s)
+2026-05-07T17:30:12.8227565Z     --- PASS: TestParseSentinelURL/redis://[REDACTED-TEST-FIXTURE-URL]/5?addr=localhost:6380&dial_timeout=0 (0.00s)
+2026-05-07T17:30:12.8228714Z     --- PASS: TestParseSentinelURL/redis://[REDACTED-TEST-FIXTURE-URL]/5?addr=localhost:6380&dial_timeout=3&pool_fifo (0.00s)
+2026-05-07T17:30:12.8229622Z     --- PASS: TestParseSentinelURL/redis://[REDACTED-TEST-FIXTURE-URL]/5?addr=localhost:6380&dial_timeout=3&pool_fifo=false (0.00s)
+2026-05-07T17:30:12.8230425Z     --- PASS: TestParseSentinelURL/redis://[REDACTED-TEST-FIXTURE-URL]/5?addr=localhost:6380&dial_timeout (0.00s)
+2026-05-07T17:30:12.8231526Z     --- PASS: TestParseSentinelURL/***localhost:6379/5?addr=localhost:6380&dial_timeout=3ms (0.00s)
+2026-05-07T17:30:12.8232461Z     --- PASS: TestParseSentinelURL/redis://[REDACTED-TEST-FIXTURE-URL]/5?addr=localhost:6380&dial_timeout=0&abc=5 (0.00s)
+2026-05-07T17:30:12.8233196Z     --- PASS: TestParseSentinelURL/redis://[REDACTED-TEST-FIXTURE-URL]/5?addr=localhost:6380 (0.00s)
+2026-05-07T17:30:12.8233871Z     --- PASS: TestParseSentinelURL/redis://[REDACTED-TEST-FIXTURE-URL]/5?addr=localhost:6380 (0.00s)
+2026-05-07T17:30:12.8234419Z     --- PASS: TestParseSentinelURL/http://google.com (0.00s)
+2026-05-07T17:30:12.8235074Z     --- PASS: TestParseSentinelURL/redis://[REDACTED-TEST-FIXTURE-URL]/database (0.00s)
+2026-05-07T17:30:12.8235746Z     --- PASS: TestParseSentinelURL/redis://[REDACTED-TEST-FIXTURE-URL]/5?addr=localhost:6380&addr=localhost:6381 (0.00s)
+2026-05-07T17:30:12.8236600Z     --- PASS: TestParseSentinelURL/***localhost:6379/5?addr=localhost:6380&dial_timeout=3s (0.00s)
+2026-05-07T17:30:12.8237331Z     --- PASS: TestParseSentinelURL/***localhost:6379/5?addr=localhost:6380 (0.00s)
+2026-05-07T17:30:12.8238024Z     --- PASS: TestParseSentinelURL/rediss://[REDACTED-TEST-FIXTURE-URL]/5?master_name=test&skip_verify=true (0.00s)
+2026-05-07T17:30:12.8238730Z     --- PASS: TestParseSentinelURL/redis://[REDACTED-TEST-FIXTURE-URL]/5?master_name=test&db=2 (0.00s)
+2026-05-07T17:30:12.8239368Z     --- PASS: TestParseSentinelURL/redis://[REDACTED-TEST-FIXTURE-URL]/5?master_name=test (0.00s)
+2026-05-07T17:30:12.8239842Z     --- PASS: TestParseSentinelURL/12345 (0.00s)
+2026-05-07T17:30:12.8240422Z     --- PASS: TestParseSentinelURL/redis://[REDACTED-TEST-FIXTURE-URL]/5?addr=localhost:6380&dial_timeout= (0.00s)
+2026-05-07T17:30:12.8241034Z     --- PASS: TestParseSentinelURL/redis://[REDACTED-TEST-FIXTURE-URL]/1/2/3/4 (0.00s)
+2026-05-07T17:30:12.8241731Z     --- PASS: TestParseSentinelURL/redis://[REDACTED-TEST-FIXTURE-URL] (0.00s)
+2026-05-07T17:30:12.8242481Z     --- PASS: TestParseSentinelURL/***localhost:6379/5?addr=localhost:6380&dial_timeout=3 (0.00s)
+2026-05-07T17:30:12.8242947Z === RUN   TestTLSCertificateAuthentication
+2026-05-07T17:30:12.8243580Z     tls_cert_auth_test.go:47: Skipping test: Redis version 8.4 < 8.6: tls-auth-clients-user CN requires Redis 8.6+
+2026-05-07T17:30:12.8244116Z --- SKIP: TestTLSCertificateAuthentication (0.00s)
+2026-05-07T17:30:12.8244466Z === RUN   TestTLSCertificateAuthenticationNoUser
+2026-05-07T17:30:12.8245227Z     tls_cert_auth_test.go:177: Skipping test: Redis version 8.4 < 8.6: tls-auth-clients-user CN requires Redis 8.6+
+2026-05-07T17:30:12.8245929Z --- SKIP: TestTLSCertificateAuthenticationNoUser (0.00s)
+2026-05-07T17:30:12.8246511Z === RUN   TestTLSStandalone
+2026-05-07T17:30:12.8247279Z     tls_standalone_test.go:49: ✅ TLS standalone test passed
+2026-05-07T17:30:12.8247878Z --- PASS: TestTLSStandalone (0.01s)
+2026-05-07T17:30:12.8248195Z === RUN   TestTLSRedissURL
+2026-05-07T17:30:12.8248993Z     tls_standalone_test.go:75: ✅ TLS rediss:// URL test passed
+2026-05-07T17:30:12.8249588Z --- PASS: TestTLSRedissURL (0.01s)
+2026-05-07T17:30:12.8249934Z FAIL
+2026-05-07T17:30:12.8250125Z coverage: 69.5% of statements
+2026-05-07T17:30:12.8250385Z FAIL	github.com/redis/go-redis/v9	185.245s
+2026-05-07T17:30:12.8250683Z === RUN   TestStreamingCredentialsProvider
+2026-05-07T17:30:12.8251053Z === RUN   TestStreamingCredentialsProvider/successful_subscription
+2026-05-07T17:30:12.8251624Z === RUN   TestStreamingCredentialsProvider/subscription_error
+2026-05-07T17:30:12.8252102Z === RUN   TestStreamingCredentialsProvider/re-auth_error
+2026-05-07T17:30:12.8252496Z --- PASS: TestStreamingCredentialsProvider (0.10s)
+2026-05-07T17:30:12.8253007Z     --- PASS: TestStreamingCredentialsProvider/successful_subscription (0.10s)
+2026-05-07T17:30:12.8253596Z     --- PASS: TestStreamingCredentialsProvider/subscription_error (0.00s)
+2026-05-07T17:30:12.8254128Z     --- PASS: TestStreamingCredentialsProvider/re-auth_error (0.00s)
+2026-05-07T17:30:12.8254481Z === RUN   TestBasicCredentials
+2026-05-07T17:30:12.8254735Z === RUN   TestBasicCredentials/basic_auth
+2026-05-07T17:30:12.8255027Z === RUN   TestBasicCredentials/empty_username
+2026-05-07T17:30:12.8255321Z === RUN   TestBasicCredentials/empty_password
+2026-05-07T17:30:12.8255675Z === RUN   TestBasicCredentials/both_username_and_password_empty
+2026-05-07T17:30:12.8256040Z === RUN   TestBasicCredentials/special_characters
+2026-05-07T17:30:12.8256355Z === RUN   TestBasicCredentials/unicode_characters
+2026-05-07T17:30:12.8256676Z === RUN   TestBasicCredentials/long_credentials
+2026-05-07T17:30:12.8256974Z --- PASS: TestBasicCredentials (0.00s)
+2026-05-07T17:30:12.8257332Z     --- PASS: TestBasicCredentials/basic_auth (0.00s)
+2026-05-07T17:30:12.8257724Z     --- PASS: TestBasicCredentials/empty_username (0.00s)
+2026-05-07T17:30:12.8258319Z     --- PASS: TestBasicCredentials/empty_password (0.00s)
+2026-05-07T17:30:12.8258801Z     --- PASS: TestBasicCredentials/both_username_and_password_empty (0.00s)
+2026-05-07T17:30:12.8259287Z     --- PASS: TestBasicCredentials/special_characters (0.00s)
+2026-05-07T17:30:12.8259724Z     --- PASS: TestBasicCredentials/unicode_characters (0.00s)
+2026-05-07T17:30:12.8260151Z     --- PASS: TestBasicCredentials/long_credentials (0.00s)
+2026-05-07T17:30:12.8260485Z === RUN   TestReAuthCredentialsListener
+2026-05-07T17:30:12.8260814Z === RUN   TestReAuthCredentialsListener/successful_re-auth
+2026-05-07T17:30:12.8261405Z === RUN   TestReAuthCredentialsListener/re-auth_error
+2026-05-07T17:30:12.8261774Z === RUN   TestReAuthCredentialsListener/on_error
+2026-05-07T17:30:12.8262105Z === RUN   TestReAuthCredentialsListener/nil_callbacks
+2026-05-07T17:30:12.8262442Z --- PASS: TestReAuthCredentialsListener (0.00s)
+2026-05-07T17:30:12.8262894Z     --- PASS: TestReAuthCredentialsListener/successful_re-auth (0.00s)
+2026-05-07T17:30:12.8263393Z     --- PASS: TestReAuthCredentialsListener/re-auth_error (0.00s)
+2026-05-07T17:30:12.8263850Z     --- PASS: TestReAuthCredentialsListener/on_error (0.00s)
+2026-05-07T17:30:12.8264303Z     --- PASS: TestReAuthCredentialsListener/nil_callbacks (0.00s)
+2026-05-07T17:30:12.8264614Z PASS
+2026-05-07T17:30:12.8264791Z coverage: 100.0% of statements
+2026-05-07T17:30:12.8265140Z ok  	github.com/redis/go-redis/v9/auth	1.117s	coverage: 100.0% of statements
+2026-05-07T17:30:12.8265507Z REDIS_VERSION: 8.4
+2026-05-07T17:30:12.8265711Z testing: warning: no tests to run
+2026-05-07T17:30:12.8265928Z PASS
+2026-05-07T17:30:12.8266105Z coverage: [no statements]
+2026-05-07T17:30:12.8266632Z ok  	github.com/redis/go-redis/v9/doctests	1.016s	coverage: [no statements] [no tests to run]
+2026-05-07T17:30:12.8267116Z === RUN   TestDigestString_RedisCompatibility
+2026-05-07T17:30:12.8267451Z --- PASS: TestDigestString_RedisCompatibility (0.00s)
+2026-05-07T17:30:12.8267789Z === RUN   TestDigestBytes_RedisCompatibility
+2026-05-07T17:30:12.8268106Z --- PASS: TestDigestBytes_RedisCompatibility (0.00s)
+2026-05-07T17:30:12.8268431Z === RUN   TestDigestString_EqualsDigestBytes
+2026-05-07T17:30:12.8268748Z --- PASS: TestDigestString_EqualsDigestBytes (0.00s)
+2026-05-07T17:30:12.8269019Z PASS
+2026-05-07T17:30:12.8269196Z coverage: 50.0% of statements
+2026-05-07T17:30:12.8269542Z ok  	github.com/redis/go-redis/v9/helper	1.013s	coverage: 50.0% of statements
+2026-05-07T17:30:12.8269914Z === RUN   TestRetryBackoff
+2026-05-07T17:30:12.8270150Z --- PASS: TestRetryBackoff (0.00s)
+2026-05-07T17:30:12.8270393Z === RUN   TestToLower
+2026-05-07T17:30:12.8270598Z --- PASS: TestToLower (0.00s)
+2026-05-07T17:30:12.8270826Z === RUN   TestIsLower
+2026-05-07T17:30:12.8271037Z --- PASS: TestIsLower (0.00s)
+2026-05-07T17:30:12.8271610Z === RUN   TestGetAddr
+2026-05-07T17:30:12.8271879Z --- PASS: TestGetAddr (0.00s)
+2026-05-07T17:30:12.8272101Z PASS
+2026-05-07T17:30:12.8272281Z coverage: 5.8% of statements
+2026-05-07T17:30:12.8272642Z ok  	github.com/redis/go-redis/v9/internal	1.019s	coverage: 5.8% of statements
+2026-05-07T17:30:12.8273059Z === RUN   TestManager_Listener_ReturnsNewListener
+2026-05-07T17:30:12.8273419Z --- PASS: TestManager_Listener_ReturnsNewListener (0.00s)
+2026-05-07T17:30:12.8273750Z === RUN   TestManager_Listener_NilConn
+2026-05-07T17:30:12.8274042Z --- PASS: TestManager_Listener_NilConn (0.00s)
+2026-05-07T17:30:12.8274341Z === RUN   TestReAuthOnlyWhenIdle
+2026-05-07T17:30:12.8274608Z --- PASS: TestReAuthOnlyWhenIdle (0.00s)
+2026-05-07T17:30:12.8274913Z === RUN   TestReAuthWaitsForConnectionToBeIdle
+2026-05-07T17:30:12.8275264Z --- PASS: TestReAuthWaitsForConnectionToBeIdle (0.51s)
+2026-05-07T17:30:12.8275595Z === RUN   TestConcurrentReAuthAndUsage
+2026-05-07T17:30:12.8276072Z     pool_hook_state_test.go:210: Usage operations: 54, Re-auth operations: 21
+2026-05-07T17:30:12.8276490Z --- PASS: TestConcurrentReAuthAndUsage (0.17s)
+2026-05-07T17:30:12.8276785Z === RUN   TestReAuthRespectsClosed
+2026-05-07T17:30:12.8277201Z --- PASS: TestReAuthRespectsClosed (0.00s)
+2026-05-07T17:30:12.8277459Z PASS
+2026-05-07T17:30:12.8277638Z coverage: 22.2% of statements
+2026-05-07T17:30:12.8278052Z ok  	github.com/redis/go-redis/v9/internal/auth/streaming	1.699s	coverage: 22.2% of statements
+2026-05-07T17:30:12.8278496Z === RUN   TestGinkgoSuite
+2026-05-07T17:30:12.8278839Z Running Suite: hashtag - /home/runner/work/go-redis/go-redis/internal/hashtag
+2026-05-07T17:30:12.8279253Z =============================================================================
+2026-05-07T17:30:12.8279618Z Random Seed: ^[[1m1778174829^[[0m
+2026-05-07T17:30:12.8279773Z 
+2026-05-07T17:30:12.8279908Z Will run ^[[1m11^[[0m of ^[[1m11^[[0m specs
+2026-05-07T17:30:12.8280592Z ^[[38;5;10m•^[[0m^[[38;5;10m•^[[0m^[[38;5;10m•^[[0m^[[38;5;10m•^[[0m^[[38;5;10m•^[[0m^[[38;5;10m•^[[0m^[[38;5;10m•^[[0m^[[38;5;10m•^[[0m^[[38;5;10m•^[[0m^[[38;5;10m•^[[0m^[[38;5;10m•^[[0m
+2026-05-07T17:30:12.8281031Z 
+2026-05-07T17:30:12.8281430Z ^[[38;5;10m^[[1mRan 11 of 11 Specs in 0.301 seconds^[[0m
+2026-05-07T17:30:12.8282443Z ^[[38;5;10m^[[1mSUCCESS!^[[0m -- ^[[38;5;10m^[[1m11 Passed^[[0m | ^[[38;5;9m^[[1m0 Failed^[[0m | ^[[38;5;11m^[[1m0 Pending^[[0m | ^[[38;5;14m^[[1m0 Skipped^[[0m
+2026-05-07T17:30:12.8282982Z --- PASS: TestGinkgoSuite (0.30s)
+2026-05-07T17:30:12.8283211Z PASS
+2026-05-07T17:30:12.8283386Z coverage: 100.0% of statements
+2026-05-07T17:30:12.8283780Z ok  	github.com/redis/go-redis/v9/internal/hashtag	1.320s	coverage: 100.0% of statements
+2026-05-07T17:30:12.8284196Z === RUN   TestGinkgoSuite
+2026-05-07T17:30:12.8284586Z Running Suite: hscan - /home/runner/work/go-redis/go-redis/internal/hscan
+2026-05-07T17:30:12.8284979Z =========================================================================
+2026-05-07T17:30:12.8285314Z Random Seed: ^[[1m1778174830^[[0m
+2026-05-07T17:30:12.8285616Z 
+2026-05-07T17:30:12.8285766Z Will run ^[[1m8^[[0m of ^[[1m8^[[0m specs
+2026-05-07T17:30:12.8286285Z ^[[38;5;10m•^[[0m^[[38;5;10m•^[[0m^[[38;5;10m•^[[0m^[[38;5;10m•^[[0m^[[38;5;10m•^[[0m^[[38;5;10m•^[[0m^[[38;5;10m•^[[0m^[[38;5;10m•^[[0m
+2026-05-07T17:30:12.8286633Z 
+2026-05-07T17:30:12.8286797Z ^[[38;5;10m^[[1mRan 8 of 8 Specs in 0.003 seconds^[[0m
+2026-05-07T17:30:12.8287443Z ^[[38;5;10m^[[1mSUCCESS!^[[0m -- ^[[38;5;10m^[[1m8 Passed^[[0m | ^[[38;5;9m^[[1m0 Failed^[[0m | ^[[38;5;11m^[[1m0 Pending^[[0m | ^[[38;5;14m^[[1m0 Skipped^[[0m
+2026-05-07T17:30:12.8287958Z --- PASS: TestGinkgoSuite (0.00s)
+2026-05-07T17:30:12.8288181Z PASS
+2026-05-07T17:30:12.8288361Z coverage: 96.2% of statements
+2026-05-07T17:30:12.8288743Z ok  	github.com/redis/go-redis/v9/internal/hscan	1.026s	coverage: 96.2% of statements
+2026-05-07T17:30:12.8289240Z ?   	github.com/redis/go-redis/v9/internal/interfaces	[no test files]
+2026-05-07T17:30:12.8289794Z 	github.com/redis/go-redis/v9/internal/maintnotifications/logs		coverage: 0.0% of statements
+2026-05-07T17:30:12.8290374Z 	github.com/redis/go-redis/v9/internal/otel		coverage: 0.0% of statements
+2026-05-07T17:30:12.8290774Z === RUN   TestConcurrentRelaxedTimeoutClearing
+2026-05-07T17:30:12.8291267Z --- PASS: TestConcurrentRelaxedTimeoutClearing (0.00s)
+2026-05-07T17:30:12.8291754Z === RUN   TestRelaxedTimeoutCounterRaceCondition
+2026-05-07T17:30:12.8292126Z --- PASS: TestRelaxedTimeoutCounterRaceCondition (0.00s)
+2026-05-07T17:30:12.8292492Z === RUN   TestPredefinedSlicesAvoidAllocations
+2026-05-07T17:30:12.8292837Z --- PASS: TestPredefinedSlicesAvoidAllocations (0.00s)
+2026-05-07T17:30:12.8293164Z === RUN   TestInlineSliceAllocations
+2026-05-07T17:30:12.8293669Z     conn_state_alloc_test.go:39: Inline slice had 0 allocations (compiler optimization)
+2026-05-07T17:30:12.8294101Z --- PASS: TestInlineSliceAllocations (0.00s)
+2026-05-07T17:30:12.8294430Z === RUN   TestPreallocatedErrorsAvoidAllocations
+2026-05-07T17:30:12.8294795Z --- PASS: TestPreallocatedErrorsAvoidAllocations (0.00s)
+2026-05-07T17:30:12.8295168Z === RUN   TestAllTryTransitionUsePredefinedSlices
+2026-05-07T17:30:12.8295543Z --- PASS: TestAllTryTransitionUsePredefinedSlices (0.00s)
+2026-05-07T17:30:12.8295890Z === RUN   TestConnStateMachine_GetState
+2026-05-07T17:30:12.8296363Z --- PASS: TestConnStateMachine_GetState (0.00s)
+2026-05-07T17:30:12.8296662Z === RUN   TestConnStateMachine_Transition
+2026-05-07T17:30:12.8296974Z --- PASS: TestConnStateMachine_Transition (0.00s)
+2026-05-07T17:30:12.8297290Z === RUN   TestConnStateMachine_TryTransition
+2026-05-07T17:30:12.8297729Z === RUN   TestConnStateMachine_TryTransition/valid_transition_from_CREATED_to_INITIALIZING
+2026-05-07T17:30:12.8298407Z === RUN   TestConnStateMachine_TryTransition/invalid_transition_from_CREATED_to_IDLE
+2026-05-07T17:30:12.8299010Z === RUN   TestConnStateMachine_TryTransition/transition_to_same_state
+2026-05-07T17:30:12.8299469Z === RUN   TestConnStateMachine_TryTransition/multiple_valid_from_states
+2026-05-07T17:30:12.8299880Z --- PASS: TestConnStateMachine_TryTransition (0.00s)
+2026-05-07T17:30:12.8300985Z     --- PASS: TestConnStateMachine_TryTransition/valid_transition_from_CREATED_to_INITIALIZING (0.00s)
+2026-05-07T17:30:12.8302140Z     --- PASS: TestConnStateMachine_TryTransition/invalid_transition_from_CREATED_to_IDLE (0.00s)
+2026-05-07T17:30:12.8302808Z     --- PASS: TestConnStateMachine_TryTransition/transition_to_same_state (0.00s)
+2026-05-07T17:30:12.8303419Z     --- PASS: TestConnStateMachine_TryTransition/multiple_valid_from_states (0.00s)
+2026-05-07T17:30:12.8303890Z === RUN   TestConnStateMachine_AwaitAndTransition_FastPath
+2026-05-07T17:30:12.8304307Z --- PASS: TestConnStateMachine_AwaitAndTransition_FastPath (0.00s)
+2026-05-07T17:30:12.8304719Z === RUN   TestConnStateMachine_AwaitAndTransition_Timeout
+2026-05-07T17:30:12.8305131Z --- PASS: TestConnStateMachine_AwaitAndTransition_Timeout (0.05s)
+2026-05-07T17:30:12.8305524Z === RUN   TestConnStateMachine_AwaitAndTransition_FIFO
+2026-05-07T17:30:12.8306061Z --- PASS: TestConnStateMachine_AwaitAndTransition_FIFO (0.10s)
+2026-05-07T17:30:12.8306443Z === RUN   TestConnStateMachine_ConcurrentAccess
+2026-05-07T17:30:12.8306952Z     conn_state_test.go:229: Successful transitions: 7482 out of 10000 attempts
+2026-05-07T17:30:12.8307407Z --- PASS: TestConnStateMachine_ConcurrentAccess (0.03s)
+2026-05-07T17:30:12.8307743Z === RUN   TestConnStateMachine_StateString
+2026-05-07T17:30:12.8308053Z === RUN   TestConnStateMachine_StateString/CREATED
+2026-05-07T17:30:12.8308392Z === RUN   TestConnStateMachine_StateString/INITIALIZING
+2026-05-07T17:30:12.8308718Z === RUN   TestConnStateMachine_StateString/IDLE
+2026-05-07T17:30:12.8309081Z === RUN   TestConnStateMachine_StateString/IN_USE
+2026-05-07T17:30:12.8309635Z === RUN   TestConnStateMachine_StateString/UNUSABLE
+2026-05-07T17:30:12.8309976Z === RUN   TestConnStateMachine_StateString/CLOSED
+2026-05-07T17:30:12.8310306Z === RUN   TestConnStateMachine_StateString/UNKNOWN(999)
+2026-05-07T17:30:12.8310652Z --- PASS: TestConnStateMachine_StateString (0.00s)
+2026-05-07T17:30:12.8311083Z     --- PASS: TestConnStateMachine_StateString/CREATED (0.00s)
+2026-05-07T17:30:12.8311849Z     --- PASS: TestConnStateMachine_StateString/INITIALIZING (0.00s)
+2026-05-07T17:30:12.8312314Z     --- PASS: TestConnStateMachine_StateString/IDLE (0.00s)
+2026-05-07T17:30:12.8312759Z     --- PASS: TestConnStateMachine_StateString/IN_USE (0.00s)
+2026-05-07T17:30:12.8313202Z     --- PASS: TestConnStateMachine_StateString/UNUSABLE (0.00s)
+2026-05-07T17:30:12.8313650Z     --- PASS: TestConnStateMachine_StateString/CLOSED (0.00s)
+2026-05-07T17:30:12.8314112Z     --- PASS: TestConnStateMachine_StateString/UNKNOWN(999) (0.00s)
+2026-05-07T17:30:12.8314535Z === RUN   TestConnStateMachine_PreventsConcurrentInitialization
+2026-05-07T17:30:12.8315076Z     conn_state_test.go:303: Goroutine 9: entered INITIALIZING (concurrent=1)
+2026-05-07T17:30:12.8316062Z     conn_state_test.go:314: Goroutine 3: failed to enter INITIALIZING - invalid state transition: cannot transition from INITIALIZING to INITIALIZING (valid from: [IDLE])
+2026-05-07T17:30:12.8317422Z     conn_state_test.go:314: Goroutine 8: failed to enter INITIALIZING - invalid state transition: cannot transition from INITIALIZING to INITIALIZING (valid from: [IDLE])
+2026-05-07T17:30:12.8319302Z     conn_state_test.go:314: Goroutine 0: failed to enter INITIALIZING - invalid state transition: cannot transition from INITIALIZING to INITIALIZING (valid from: [IDLE])
+2026-05-07T17:30:12.8320816Z     conn_state_test.go:314: Goroutine 2: failed to enter INITIALIZING - invalid state transition: cannot transition from INITIALIZING to INITIALIZING (valid from: [IDLE])
