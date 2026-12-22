@@ -1,26 +1,12 @@
-cpp/pandas-xsimd	could not match 'Moments (xsimd::neon64
-cpp/cmake-compile	error: request for member 'value' in 'sum'
-cpp/cmake-link	undefined reference to `couponLabel
-cpp/ctest	Failure: expected 5, got 6
-go/gh-cli	form.Run() did not complete in time
-go/go-redis	[FAILED] Timed out after 1.001s.
-go/moby-buildx	wget: server returned error: HTTP/1.1 502 Bad Gateway
-go/go-test	Total() = -1, want 0
-go/go-test-compile	undefined: Totals
-java/dubbo-maven	TEST FAILURE: Run tests timeout
-java/spring-boot-gradle	* src/main/java/org/springframework/boot/actuate/sbom/SbomProperties.java
-javascript/next-git-push	remote: Permission to vercel/next.js.git denied to nextjs-bot.
-javascript/pnpm-jest	Expected: "https://my-org.registry.example.com"
-javascript/prettier-jest	`import()` requires exactly one or two arguments. (1:1)
-javascript/react-prettier	This project uses prettier to format all JavaScript code.
-javascript/typescript-mocha	AssertionError: expected 'Add return type
-javascript/workspaces-eslint	'discountRate' is not defined
-javascript/workspaces-jest	Expected: 85
-javascript/workspaces-mocha	-50 !== 85
-javascript/workspaces-node-test	-50 !== 85
-javascript/workspaces-vitest	expected -50 to be 85
-python/numpy-pytest-crash	Fatal Python error: Segmentation fault
-python/pandas-pytest	DeprecationWarning: The 'generic' unit for NumPy timedelta is deprecated
-python/transformers-docs	<<<<<<< sonic-moe
-rust/cargo-dependabot	security_update_not_needed
-rust/tokio-trybuild	error[E0308]: mismatched types
+# log	part of the line that says why the build failed	whether the last 100 lines contain it
+cpp/cmake-compile	error: request for member 'value' in 'sum'	false
+cpp/ctest	Failure: expected 5, got 6	false
+go/gh-cli	form.Run() did not complete in time	false
+go/go-redis	[FAILED] Timed out after 1.001s.	false
+go/go-test-compile	undefined: Totals	false
+java/spring-boot-gradle	* src/main/java/org/springframework/boot/actuate/sbom/SbomProperties.java	true
+javascript/typescript-mocha	AssertionError: expected 'Add return type	true
+javascript/workspaces-eslint	'discountRate' is not defined	false
+javascript/workspaces-vitest	expected -50 to be 85	false
+python/pandas-pytest	DeprecationWarning: The 'generic' unit for NumPy timedelta is deprecated	false
+rust/cargo-dependabot	security_update_not_needed	true

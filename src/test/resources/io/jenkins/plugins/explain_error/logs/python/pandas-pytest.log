@@ -1,0 +1,500 @@
+2026-04-23T08:47:06.2845418Z 
+2026-04-23T08:47:06.2845529Z     @pytest.mark.parametrize(
+2026-04-23T08:47:06.2845633Z         "contents,dtype",
+2026-04-23T08:47:06.2845719Z         [
+2026-04-23T08:47:06.2845840Z             (
+2026-04-23T08:47:06.2845940Z                 [
+2026-04-23T08:47:06.2846039Z                     -np.inf,
+2026-04-23T08:47:06.2846186Z                     -50,
+2026-04-23T08:47:06.2846283Z                     -1,
+2026-04-23T08:47:06.2846378Z                     -1e-20,
+2026-04-23T08:47:06.2846458Z                     -1e-25,
+2026-04-23T08:47:06.2846611Z                     -1e-50,
+2026-04-23T08:47:06.2846701Z                     0,
+2026-04-23T08:47:06.2846792Z                     1e-40,
+2026-04-23T08:47:06.2846919Z                     1e-20,
+2026-04-23T08:47:06.2847009Z                     1e-10,
+2026-04-23T08:47:06.2847089Z                     2,
+2026-04-23T08:47:06.2847196Z                     40,
+2026-04-23T08:47:06.2847351Z                     np.inf,
+2026-04-23T08:47:06.2847440Z                 ],
+2026-04-23T08:47:06.2847533Z                 "float64",
+2026-04-23T08:47:06.2847654Z             ),
+2026-04-23T08:47:06.2847734Z             (
+2026-04-23T08:47:06.2847839Z                 [
+2026-04-23T08:47:06.2847946Z                     -np.inf,
+2026-04-23T08:47:06.2848069Z                     -50,
+2026-04-23T08:47:06.2848161Z                     -1,
+2026-04-23T08:47:06.2848254Z                     -1e-20,
+2026-04-23T08:47:06.2848367Z                     -1e-25,
+2026-04-23T08:47:06.2848641Z                     -1e-45,
+2026-04-23T08:47:06.2848745Z                     0,
+2026-04-23T08:47:06.2848896Z                     1e-40,
+2026-04-23T08:47:06.2848990Z                     1e-20,
+2026-04-23T08:47:06.2849085Z                     1e-10,
+2026-04-23T08:47:06.2849178Z                     2,
+2026-04-23T08:47:06.2849314Z                     40,
+2026-04-23T08:47:06.2849421Z                     np.inf,
+2026-04-23T08:47:06.2849511Z                 ],
+2026-04-23T08:47:06.2849640Z                 "float32",
+2026-04-23T08:47:06.2849727Z             ),
+2026-04-23T08:47:06.2849980Z             ([np.iinfo(np.uint8).min, 1, 2, 100, np.iinfo(np.uint8).max], "uint8"),
+2026-04-23T08:47:06.2863415Z             (
+2026-04-23T08:47:06.2863542Z                 [
+2026-04-23T08:47:06.2863697Z                     np.iinfo(np.int64).min,
+2026-04-23T08:47:06.2863848Z                     -100,
+2026-04-23T08:47:06.2863920Z                     0,
+2026-04-23T08:47:06.2863986Z                     1,
+2026-04-23T08:47:06.2864052Z                     9999,
+2026-04-23T08:47:06.2864132Z                     100000,
+2026-04-23T08:47:06.2864199Z                     1e10,
+2026-04-23T08:47:06.2864289Z                     np.iinfo(np.int64).max,
+2026-04-23T08:47:06.2864363Z                 ],
+2026-04-23T08:47:06.2864435Z                 "int64",
+2026-04-23T08:47:06.2864499Z             ),
+2026-04-23T08:47:06.2864674Z             ([NegInfinity(), "1", "A", "BA", "Ba", "C", Infinity()], "object"),
+2026-04-23T08:47:06.2864749Z             (
+2026-04-23T08:47:06.2864911Z                 [datetime(2001, 1, 1), datetime(2001, 1, 2), datetime(2001, 1, 5)],
+2026-04-23T08:47:06.2865009Z                 "datetime64",
+2026-04-23T08:47:06.2865085Z             ),
+2026-04-23T08:47:06.2865147Z         ],
+2026-04-23T08:47:06.2865210Z     )
+2026-04-23T08:47:06.2865372Z     def test_rank_inf_and_nan(self, contents, dtype, frame_or_series):
+2026-04-23T08:47:06.2865458Z         dtype_na_map = {
+2026-04-23T08:47:06.2865536Z             "float64": np.nan,
+2026-04-23T08:47:06.2865609Z             "float32": np.nan,
+2026-04-23T08:47:06.2865688Z             "object": None,
+2026-04-23T08:47:06.2865794Z >           "datetime64": np.datetime64("nat"),
+2026-04-23T08:47:06.2865874Z                           ^^^^^^^^^^^^^^^^^^^^
+2026-04-23T08:47:06.2865940Z         }
+2026-04-23T08:47:06.2866556Z E       DeprecationWarning: The 'generic' unit for NumPy timedelta is deprecated, and will raise an error in the future. This includes implicit conversion of bare integers (e.g. `+ 1`).Please use a specific unit instead.
+2026-04-23T08:47:06.2866564Z 
+2026-04-23T08:47:06.2866730Z pandas/tests/frame/methods/test_rank.py:391: DeprecationWarning
+2026-04-23T08:47:06.2866920Z _________ TestRank.test_rank_inf_and_nan[Series-contents5-datetime64] __________
+2026-04-23T08:47:06.2867172Z [gw2] linux -- Python 3.13.13 /home/runner/work/pandas/pandas/.pixi/envs/numpy-nightly/bin/python
+2026-04-23T08:47:06.2867178Z 
+2026-04-23T08:47:06.2867374Z self = <pandas.tests.frame.methods.test_rank.TestRank object at 0x7ff65b7ad2c0>
+2026-04-23T08:47:06.2867659Z contents = [datetime.datetime(2001, 1, 1, 0, 0), datetime.datetime(2001, 1, 2, 0, 0), datetime.datetime(2001, 1, 5, 0, 0)]
+2026-04-23T08:47:06.2867811Z dtype = 'datetime64', frame_or_series = <class 'pandas.Series'>
+2026-04-23T08:47:06.2867816Z 
+2026-04-23T08:47:06.2867903Z     @pytest.mark.parametrize(
+2026-04-23T08:47:06.2867982Z         "contents,dtype",
+2026-04-23T08:47:06.2868056Z         [
+2026-04-23T08:47:06.2868119Z             (
+2026-04-23T08:47:06.2868186Z                 [
+2026-04-23T08:47:06.2868272Z                     -np.inf,
+2026-04-23T08:47:06.2868349Z                     -50,
+2026-04-23T08:47:06.2868538Z                     -1,
+2026-04-23T08:47:06.2868610Z                     -1e-20,
+2026-04-23T08:47:06.2868690Z                     -1e-25,
+2026-04-23T08:47:06.2868759Z                     -1e-50,
+2026-04-23T08:47:06.2868824Z                     0,
+2026-04-23T08:47:06.2868903Z                     1e-40,
+2026-04-23T08:47:06.2868973Z                     1e-20,
+2026-04-23T08:47:06.2869039Z                     1e-10,
+2026-04-23T08:47:06.2869103Z                     2,
+2026-04-23T08:47:06.2869178Z                     40,
+2026-04-23T08:47:06.2869246Z                     np.inf,
+2026-04-23T08:47:06.2869311Z                 ],
+2026-04-23T08:47:06.2869385Z                 "float64",
+2026-04-23T08:47:06.2869459Z             ),
+2026-04-23T08:47:06.2869524Z             (
+2026-04-23T08:47:06.2869587Z                 [
+2026-04-23T08:47:06.2869675Z                     -np.inf,
+2026-04-23T08:47:06.2869747Z                     -50,
+2026-04-23T08:47:06.2870110Z                     -1,
+2026-04-23T08:47:06.2870183Z                     -1e-20,
+2026-04-23T08:47:06.2870261Z                     -1e-25,
+2026-04-23T08:47:06.2870333Z                     -1e-45,
+2026-04-23T08:47:06.2870399Z                     0,
+2026-04-23T08:47:06.2870478Z                     1e-40,
+2026-04-23T08:47:06.2870546Z                     1e-20,
+2026-04-23T08:47:06.2870615Z                     1e-10,
+2026-04-23T08:47:06.2870680Z                     2,
+2026-04-23T08:47:06.2870758Z                     40,
+2026-04-23T08:47:06.2870827Z                     np.inf,
+2026-04-23T08:47:06.2870897Z                 ],
+2026-04-23T08:47:06.2870983Z                 "float32",
+2026-04-23T08:47:06.2871047Z             ),
+2026-04-23T08:47:06.2871215Z             ([np.iinfo(np.uint8).min, 1, 2, 100, np.iinfo(np.uint8).max], "uint8"),
+2026-04-23T08:47:06.2871284Z             (
+2026-04-23T08:47:06.2871362Z                 [
+2026-04-23T08:47:06.2871451Z                     np.iinfo(np.int64).min,
+2026-04-23T08:47:06.2871530Z                     -100,
+2026-04-23T08:47:06.2871614Z                     0,
+2026-04-23T08:47:06.2871679Z                     1,
+2026-04-23T08:47:06.2871748Z                     9999,
+2026-04-23T08:47:06.2871816Z                     100000,
+2026-04-23T08:47:06.2871901Z                     1e10,
+2026-04-23T08:47:06.2871987Z                     np.iinfo(np.int64).max,
+2026-04-23T08:47:06.2872053Z                 ],
+2026-04-23T08:47:06.2872133Z                 "int64",
+2026-04-23T08:47:06.2872202Z             ),
+2026-04-23T08:47:06.2872354Z             ([NegInfinity(), "1", "A", "BA", "Ba", "C", Infinity()], "object"),
+2026-04-23T08:47:06.2872420Z             (
+2026-04-23T08:47:06.2872580Z                 [datetime(2001, 1, 1), datetime(2001, 1, 2), datetime(2001, 1, 5)],
+2026-04-23T08:47:06.2872660Z                 "datetime64",
+2026-04-23T08:47:06.2872727Z             ),
+2026-04-23T08:47:06.2872802Z         ],
+2026-04-23T08:47:06.2872869Z     )
+2026-04-23T08:47:06.2873028Z     def test_rank_inf_and_nan(self, contents, dtype, frame_or_series):
+2026-04-23T08:47:06.2873107Z         dtype_na_map = {
+2026-04-23T08:47:06.2873193Z             "float64": np.nan,
+2026-04-23T08:47:06.2873270Z             "float32": np.nan,
+2026-04-23T08:47:06.2873343Z             "object": None,
+2026-04-23T08:47:06.2873452Z >           "datetime64": np.datetime64("nat"),
+2026-04-23T08:47:06.2873536Z                           ^^^^^^^^^^^^^^^^^^^^
+2026-04-23T08:47:06.2873600Z         }
+2026-04-23T08:47:06.2874199Z E       DeprecationWarning: The 'generic' unit for NumPy timedelta is deprecated, and will raise an error in the future. This includes implicit conversion of bare integers (e.g. `+ 1`).Please use a specific unit instead.
+2026-04-23T08:47:06.2874205Z 
+2026-04-23T08:47:06.2874361Z pandas/tests/frame/methods/test_rank.py:391: DeprecationWarning
+2026-04-23T08:47:06.2874532Z _________________ test_first_categorical_and_datetime_data_nat _________________
+2026-04-23T08:47:06.2874776Z [gw0] linux -- Python 3.13.13 /home/runner/work/pandas/pandas/.pixi/envs/numpy-nightly/bin/python
+2026-04-23T08:47:06.2874783Z 
+2026-04-23T08:47:06.2874904Z     def test_first_categorical_and_datetime_data_nat():
+2026-04-23T08:47:06.2874972Z         # GH 20520
+2026-04-23T08:47:06.2875049Z         df = DataFrame(
+2026-04-23T08:47:06.2875122Z             {
+2026-04-23T08:47:06.2875252Z                 "group": ["first", "first", "second", "third", "third"],
+2026-04-23T08:47:06.2875346Z >               "time": 5 * [np.datetime64("NaT")],
+2026-04-23T08:47:06.2875439Z                              ^^^^^^^^^^^^^^^^^^^^
+2026-04-23T08:47:06.2875592Z                 "categories": Series(["a", "b", "c", "a", "b"], dtype="category"),
+2026-04-23T08:47:06.2875657Z             }
+2026-04-23T08:47:06.2875730Z         )
+2026-04-23T08:47:06.2876300Z E       DeprecationWarning: The 'generic' unit for NumPy timedelta is deprecated, and will raise an error in the future. This includes implicit conversion of bare integers (e.g. `+ 1`).Please use a specific unit instead.
+2026-04-23T08:47:06.2876403Z 
+2026-04-23T08:47:06.2876569Z pandas/tests/groupby/methods/test_nth.py:637: DeprecationWarning
+2026-04-23T08:47:06.2876722Z ________________________________ test_null_date ________________________________
+2026-04-23T08:47:06.2876951Z [gw3] linux -- Python 3.13.13 /home/runner/work/pandas/pandas/.pixi/envs/numpy-nightly/bin/python
+2026-04-23T08:47:06.2876956Z 
+2026-04-23T08:47:06.2877110Z datapath = <function datapath.<locals>.deco at 0x7f7c60bcc710>
+2026-04-23T08:47:06.2877114Z 
+2026-04-23T08:47:06.2877211Z     def test_null_date(datapath):
+2026-04-23T08:47:06.2877352Z         fname = datapath("io", "sas", "data", "dates_null.sas7bdat")
+2026-04-23T08:47:06.2877459Z         df = pd.read_sas(fname, encoding="utf-8")
+2026-04-23T08:47:06.2877521Z     
+2026-04-23T08:47:06.2877616Z         expected = pd.DataFrame(
+2026-04-23T08:47:06.2877683Z             {
+2026-04-23T08:47:06.2877767Z                 "datecol": np.array(
+2026-04-23T08:47:06.2877841Z                     [
+2026-04-23T08:47:06.2877936Z                         datetime(9999, 12, 31),
+2026-04-23T08:47:06.2878023Z >                       np.datetime64("NaT"),
+2026-04-23T08:47:06.2878105Z                         ^^^^^^^^^^^^^^^^^^^^
+2026-04-23T08:47:06.2878184Z                     ],
+2026-04-23T08:47:06.2878265Z                     dtype="M8[s]",
+2026-04-23T08:47:06.2878332Z                 ),
+2026-04-23T08:47:06.2878516Z                 "datetimecol": np.array(
+2026-04-23T08:47:06.2878584Z                     [
+2026-04-23T08:47:06.2878697Z                         datetime(9999, 12, 31, 23, 59, 59, 999000),
+2026-04-23T08:47:06.2878783Z                         np.datetime64("NaT"),
+2026-04-23T08:47:06.2878864Z                     ],
+2026-04-23T08:47:06.2878949Z                     dtype="M8[ms]",
+2026-04-23T08:47:06.2879013Z                 ),
+2026-04-23T08:47:06.2879090Z             },
+2026-04-23T08:47:06.2879156Z         )
+2026-04-23T08:47:06.2879728Z E       DeprecationWarning: The 'generic' unit for NumPy timedelta is deprecated, and will raise an error in the future. This includes implicit conversion of bare integers (e.g. `+ 1`).Please use a specific unit instead.
+2026-04-23T08:47:06.2879736Z 
+2026-04-23T08:47:06.2879896Z pandas/tests/io/sas/test_sas7bdat.py:336: DeprecationWarning
+2026-04-23T08:47:06.2880016Z ================================ tests coverage ================================
+2026-04-23T08:47:06.2880182Z _______________ coverage: platform linux, python 3.13.13-final-0 _______________
+2026-04-23T08:47:06.2880186Z 
+2026-04-23T08:47:06.2880296Z Coverage XML written to file coverage.xml
+2026-04-23T08:47:06.2880416Z ============================= slowest 30 durations =============================
+2026-04-23T08:47:06.2880782Z 2.03s setup    pandas/tests/indexes/test_setops.py::TestSetOps::test_intersection_difference_match_empty[categorical-False]
+2026-04-23T08:47:06.2880992Z 1.66s teardown pandas/tests/frame/test_ufunc.py::test_alignment_deprecation_enforced
+2026-04-23T08:47:06.2881624Z 1.64s call     pandas/tests/frame/methods/test_info.py::test_info_verbose_with_counts_spacing[10001- #      Column  Non-Null Count  Dtype  ----     ------  --------------  -----  - 0      0       3 non-null      float64- 10000  10000   3 non-null      float64]
+2026-04-23T08:47:06.2882012Z 1.58s call     pandas/tests/series/test_arithmetic.py::TestNamePreservation::test_series_ops_name_retention[numexpr-names6-mod-False-array0]
+2026-04-23T08:47:06.2882374Z 1.46s teardown pandas/tests/frame/test_stack_unstack.py::TestStackUnstackMultiLevel::test_stack_nan_in_multiindex_columns[True]
+2026-04-23T08:47:06.2882569Z 1.43s teardown pandas/tests/frame/test_ufunc.py::test_binary_frame_series_raises
+2026-04-23T08:47:06.2882823Z 1.21s call     pandas/tests/frame/test_stack_unstack.py::TestStackUnstackMultiLevel::test_stack[False]
+2026-04-23T08:47:06.2883112Z 1.06s teardown pandas/tests/frame/test_ufunc.py::test_unary_accumulate_axis
+2026-04-23T08:47:06.2883362Z 1.04s call     pandas/tests/frame/test_stack_unstack.py::TestStackUnstackMultiLevel::test_stack[True]
+2026-04-23T08:47:06.2883663Z 0.98s call     pandas/tests/window/test_apply.py::test_time_rule_frame[False]
+2026-04-23T08:47:06.2883885Z 0.86s call     pandas/tests/io/test_pickle.py::test_pickle_big_dataframe_compression[gzip-4]
+2026-04-23T08:47:06.2884107Z 0.86s call     pandas/tests/io/test_pickle.py::test_pickle_big_dataframe_compression[gzip-5]
+2026-04-23T08:47:06.2884396Z 0.82s call     pandas/tests/io/test_pickle.py::test_round_trip_current[cat-expected39-to_pickle-pandas_proto_highest]
+2026-04-23T08:47:06.2884642Z 0.78s call     pandas/tests/io/test_pickle.py::test_round_trip_current[cat-expected39-to_pickle-python]
+2026-04-23T08:47:06.2884938Z 0.77s call     pandas/tests/io/test_pickle.py::test_round_trip_current[cat-expected39-to_pickle-pandas_proto_default]
+2026-04-23T08:47:06.2885241Z 0.77s call     pandas/tests/io/test_pickle.py::test_round_trip_current[cat-expected39-python_pickler-pandas_proto_highest]
+2026-04-23T08:47:06.2885528Z 0.76s call     pandas/tests/io/test_pickle.py::test_round_trip_current[cat-expected39-python_pickler-pandas_proto_5]
+2026-04-23T08:47:06.2885820Z 0.76s call     pandas/tests/io/test_pickle.py::test_round_trip_current[cat-expected39-python_pickler-pandas_proto_4]
+2026-04-23T08:47:06.2886117Z 0.76s call     pandas/tests/io/test_pickle.py::test_round_trip_current[cat-expected39-python_pickler-pandas_proto_default]
+2026-04-23T08:47:06.2886380Z 0.76s call     pandas/tests/io/test_pickle.py::test_round_trip_current[cat-expected39-to_pickle-pandas_proto_4]
+2026-04-23T08:47:06.2886645Z 0.76s call     pandas/tests/io/test_pickle.py::test_round_trip_current[cat-expected39-python_pickler-python]
+2026-04-23T08:47:06.2886902Z 0.75s call     pandas/tests/io/test_pickle.py::test_round_trip_current[cat-expected39-to_pickle-pandas_proto_5]
+2026-04-23T08:47:06.2887260Z 0.58s call     pandas/tests/frame/test_stack_unstack.py::TestStackUnstackMultiLevel::test_stack_order_with_unsorted_levels_multi_row[False]
+2026-04-23T08:47:06.2887422Z 0.57s call     pandas/tests/io/test_stata.py::test_many_strl[117]
+2026-04-23T08:47:06.2887566Z 0.57s call     pandas/tests/io/test_stata.py::test_many_strl[114]
+2026-04-23T08:47:06.2887831Z 0.57s call     pandas/tests/io/formats/test_format.py::TestDataFrameFormatting::test_repr_non_interactive
+2026-04-23T08:47:06.2887976Z 0.54s call     pandas/tests/io/test_stata.py::test_many_strl[118]
+2026-04-23T08:47:06.2888108Z 0.54s call     pandas/tests/io/test_stata.py::test_many_strl[119]
+2026-04-23T08:47:06.2888254Z 0.54s call     pandas/tests/io/test_stata.py::test_many_strl[None]
+2026-04-23T08:47:06.2888576Z 0.53s call     pandas/tests/io/formats/test_format.py::TestDataFrameFormatting::test_auto_detect
+2026-04-23T08:47:06.2888753Z =========================== short test summary info ============================
+2026-04-23T08:47:06.2889801Z FAILED pandas/tests/arithmetic/test_datetime64.py::TestDatetimeIndexComparisons::test_dti_cmp_nat_behaves_like_float_cmp_nan - DeprecationWarning: The 'generic' unit for NumPy timedelta is deprecated, and will raise an error in the future. This includes implicit conversion of bare integers (e.g. `+ 1`).Please use a specific unit instead.
+2026-04-23T08:47:06.2890673Z FAILED pandas/tests/reshape/concat/test_append.py::TestAppend::test_append_dtype_coerce[True] - DeprecationWarning: The 'generic' unit for NumPy timedelta is deprecated, and will raise an error in the future. This includes implicit conversion of bare integers (e.g. `+ 1`).Please use a specific unit instead.
+2026-04-23T08:47:06.2891515Z FAILED pandas/tests/reshape/concat/test_append.py::TestAppend::test_append_dtype_coerce[False] - DeprecationWarning: The 'generic' unit for NumPy timedelta is deprecated, and will raise an error in the future. This includes implicit conversion of bare integers (e.g. `+ 1`).Please use a specific unit instead.
+2026-04-23T08:47:06.2892499Z FAILED pandas/tests/reshape/concat/test_categorical.py::TestCategoricalConcat::test_concat_categorical_datetime - DeprecationWarning: The 'generic' unit for NumPy timedelta is deprecated, and will raise an error in the future. This includes implicit conversion of bare integers (e.g. `+ 1`).Please use a specific unit instead.
+2026-04-23T08:47:06.2893438Z FAILED pandas/tests/reshape/concat/test_datetimes.py::TestDatetimeConcat::test_concat_NaT_dataframes[None] - DeprecationWarning: The 'generic' unit for NumPy timedelta is deprecated, and will raise an error in the future. This includes implicit conversion of bare integers (e.g. `+ 1`).Please use a specific unit instead.
+2026-04-23T08:47:06.2894398Z FAILED pandas/tests/reshape/concat/test_datetimes.py::TestDatetimeConcat::test_concat_NaT_dataframes_all_NaT_axis_0[item1-None-None] - DeprecationWarning: The 'generic' unit for NumPy timedelta is deprecated, and will raise an error in the future. This includes implicit conversion of bare integers (e.g. `+ 1`).Please use a specific unit instead.
+2026-04-23T08:47:06.2895343Z FAILED pandas/tests/reshape/concat/test_datetimes.py::TestDatetimeConcat::test_concat_NaT_series_dataframe_all_NaT[None-None] - DeprecationWarning: The 'generic' unit for NumPy timedelta is deprecated, and will raise an error in the future. This includes implicit conversion of bare integers (e.g. `+ 1`).Please use a specific unit instead.
+2026-04-23T08:47:06.2896205Z FAILED pandas/tests/reshape/concat/test_datetimes.py::test_concat_datetime64_different_resolutions - DeprecationWarning: The 'generic' unit for NumPy timedelta is deprecated, and will raise an error in the future. This includes implicit conversion of bare integers (e.g. `+ 1`).Please use a specific unit instead.
+2026-04-23T08:47:06.2897110Z FAILED pandas/tests/scalar/timedelta/test_arithmetic.py::TestTimedeltaAdditionSubtraction::test_td_rsub_nat - DeprecationWarning: The 'generic' unit for NumPy timedelta is deprecated, and will raise an error in the future. This includes implicit conversion of bare integers (e.g. `+ 1`).Please use a specific unit instead.
+2026-04-23T08:47:06.2898044Z FAILED pandas/tests/scalar/timedelta/test_arithmetic.py::TestTimedeltaMultiplicationDivision::test_td_rdiv_na_scalar - DeprecationWarning: The 'generic' unit for NumPy timedelta is deprecated, and will raise an error in the future. This includes implicit conversion of bare integers (e.g. `+ 1`).Please use a specific unit instead.
+2026-04-23T08:47:06.2898948Z FAILED pandas/tests/series/methods/test_equals.py::test_equals_matching_nas - DeprecationWarning: The 'generic' unit for NumPy timedelta is deprecated, and will raise an error in the future. This includes implicit conversion of bare integers (e.g. `+ 1`).Please use a specific unit instead.
+2026-04-23T08:47:06.2899813Z FAILED pandas/tests/indexes/categorical/test_indexing.py::TestContains::test_contains_na_dtype[True] - DeprecationWarning: The 'generic' unit for NumPy timedelta is deprecated, and will raise an error in the future. This includes implicit conversion of bare integers (e.g. `+ 1`).Please use a specific unit instead.
+2026-04-23T08:47:06.2900680Z FAILED pandas/tests/indexes/categorical/test_indexing.py::TestContains::test_contains_na_dtype[False] - DeprecationWarning: The 'generic' unit for NumPy timedelta is deprecated, and will raise an error in the future. This includes implicit conversion of bare integers (e.g. `+ 1`).Please use a specific unit instead.
+2026-04-23T08:47:06.2901502Z FAILED pandas/tests/indexes/datetimes/test_indexing.py::TestGetLoc::test_get_loc_nat - DeprecationWarning: The 'generic' unit for NumPy timedelta is deprecated, and will raise an error in the future. This includes implicit conversion of bare integers (e.g. `+ 1`).Please use a specific unit instead.
+2026-04-23T08:47:06.2902447Z FAILED pandas/tests/arithmetic/test_timedelta64.py::TestTimedeltaArraylikeAddSubOps::test_td64arr_add_datetime64_nat[Index] - DeprecationWarning: The 'generic' unit for NumPy timedelta is deprecated, and will raise an error in the future. This includes implicit conversion of bare integers (e.g. `+ 1`).Please use a specific unit instead.
+2026-04-23T08:47:06.2903460Z FAILED pandas/tests/arithmetic/test_timedelta64.py::TestTimedeltaArraylikeAddSubOps::test_td64arr_add_datetime64_nat[Series] - DeprecationWarning: The 'generic' unit for NumPy timedelta is deprecated, and will raise an error in the future. This includes implicit conversion of bare integers (e.g. `+ 1`).Please use a specific unit instead.
+2026-04-23T08:47:06.2904473Z FAILED pandas/tests/arithmetic/test_timedelta64.py::TestTimedeltaArraylikeAddSubOps::test_td64arr_add_datetime64_nat[DataFrame] - DeprecationWarning: The 'generic' unit for NumPy timedelta is deprecated, and will raise an error in the future. This includes implicit conversion of bare integers (e.g. `+ 1`).Please use a specific unit instead.
+2026-04-23T08:47:06.2905423Z FAILED pandas/tests/arithmetic/test_timedelta64.py::TestTimedeltaArraylikeAddSubOps::test_td64arr_add_datetime64_nat[array] - DeprecationWarning: The 'generic' unit for NumPy timedelta is deprecated, and will raise an error in the future. This includes implicit conversion of bare integers (e.g. `+ 1`).Please use a specific unit instead.
+2026-04-23T08:47:06.2906201Z FAILED pandas/tests/test_algos.py::TestDuplicated::test_datetime_likes - DeprecationWarning: The 'generic' unit for NumPy timedelta is deprecated, and will raise an error in the future. This includes implicit conversion of bare integers (e.g. `+ 1`).Please use a specific unit instead.
+2026-04-23T08:47:06.2907002Z FAILED pandas/tests/tools/test_to_datetime.py::test_nullable_integer_to_datetime - DeprecationWarning: The 'generic' unit for NumPy timedelta is deprecated, and will raise an error in the future. This includes implicit conversion of bare integers (e.g. `+ 1`).Please use a specific unit instead.
+2026-04-23T08:47:06.2907911Z FAILED pandas/tests/indexes/timedeltas/methods/test_insert.py::TestTimedeltaIndexInsert::test_insert_invalid_na - DeprecationWarning: The 'generic' unit for NumPy timedelta is deprecated, and will raise an error in the future. This includes implicit conversion of bare integers (e.g. `+ 1`).Please use a specific unit instead.
+2026-04-23T08:47:06.2908946Z FAILED pandas/tests/tslibs/test_array_to_datetime.py::TestArrayToDatetimeResolutionInference::test_infer_homogeoneous_date_objects - DeprecationWarning: The 'generic' unit for NumPy timedelta is deprecated, and will raise an error in the future. This includes implicit conversion of bare integers (e.g. `+ 1`).Please use a specific unit instead.
+2026-04-23T08:47:06.2909907Z FAILED pandas/tests/tslibs/test_array_to_datetime.py::TestArrayToDatetimeResolutionInference::test_infer_homogeoneous_dt64 - DeprecationWarning: The 'generic' unit for NumPy timedelta is deprecated, and will raise an error in the future. This includes implicit conversion of bare integers (e.g. `+ 1`).Please use a specific unit instead.
+2026-04-23T08:47:06.2910874Z FAILED pandas/tests/tslibs/test_array_to_datetime.py::TestArrayToDatetimeResolutionInference::test_infer_homogeoneous_timestamps - DeprecationWarning: The 'generic' unit for NumPy timedelta is deprecated, and will raise an error in the future. This includes implicit conversion of bare integers (e.g. `+ 1`).Please use a specific unit instead.
+2026-04-23T08:47:06.2911865Z FAILED pandas/tests/tslibs/test_array_to_datetime.py::TestArrayToDatetimeResolutionInference::test_infer_homogeoneous_datetimes_strings - DeprecationWarning: The 'generic' unit for NumPy timedelta is deprecated, and will raise an error in the future. This includes implicit conversion of bare integers (e.g. `+ 1`).Please use a specific unit instead.
+2026-04-23T08:47:06.2912829Z FAILED pandas/tests/tslibs/test_array_to_datetime.py::TestArrayToDatetimeResolutionInference::test_infer_with_nat_int_float_str[nan] - DeprecationWarning: The 'generic' unit for NumPy timedelta is deprecated, and will raise an error in the future. This includes implicit conversion of bare integers (e.g. `+ 1`).Please use a specific unit instead.
+2026-04-23T08:47:06.2913896Z FAILED pandas/tests/tslibs/test_array_to_datetime.py::TestArrayToDatetimeResolutionInference::test_infer_with_nat_int_float_str[-9223372036854775808] - DeprecationWarning: The 'generic' unit for NumPy timedelta is deprecated, and will raise an error in the future. This includes implicit conversion of bare integers (e.g. `+ 1`).Please use a specific unit instead.
+2026-04-23T08:47:06.2914985Z FAILED pandas/tests/tslibs/test_array_to_datetime.py::TestArrayToDatetimeResolutionInference::test_infer_with_nat_int_float_str[-9.223372036854776e+18] - DeprecationWarning: The 'generic' unit for NumPy timedelta is deprecated, and will raise an error in the future. This includes implicit conversion of bare integers (e.g. `+ 1`).Please use a specific unit instead.
+2026-04-23T08:47:06.2915949Z FAILED pandas/tests/tslibs/test_array_to_datetime.py::TestArrayToDatetimeResolutionInference::test_infer_with_nat_int_float_str[NaT] - DeprecationWarning: The 'generic' unit for NumPy timedelta is deprecated, and will raise an error in the future. This includes implicit conversion of bare integers (e.g. `+ 1`).Please use a specific unit instead.
+2026-04-23T08:47:06.2916907Z FAILED pandas/tests/tslibs/test_array_to_datetime.py::TestArrayToDatetimeResolutionInference::test_infer_with_nat_int_float_str[] - DeprecationWarning: The 'generic' unit for NumPy timedelta is deprecated, and will raise an error in the future. This includes implicit conversion of bare integers (e.g. `+ 1`).Please use a specific unit instead.
+2026-04-23T08:47:06.2917832Z FAILED pandas/tests/util/test_assert_index_equal.py::test_assert_index_equal_different_inferred_types - DeprecationWarning: The 'generic' unit for NumPy timedelta is deprecated, and will raise an error in the future. This includes implicit conversion of bare integers (e.g. `+ 1`).Please use a specific unit instead.
+2026-04-23T08:47:06.2918899Z FAILED pandas/tests/frame/methods/test_rank.py::TestRank::test_rank_inf_and_nan[DataFrame-contents0-float64] - DeprecationWarning: The 'generic' unit for NumPy timedelta is deprecated, and will raise an error in the future. This includes implicit conversion of bare integers (e.g. `+ 1`).Please use a specific unit instead.
+2026-04-23T08:47:06.2919785Z FAILED pandas/tests/frame/methods/test_rank.py::TestRank::test_rank_inf_and_nan[DataFrame-contents1-float32] - DeprecationWarning: The 'generic' unit for NumPy timedelta is deprecated, and will raise an error in the future. This includes implicit conversion of bare integers (e.g. `+ 1`).Please use a specific unit instead.
+2026-04-23T08:47:06.2920667Z FAILED pandas/tests/frame/methods/test_rank.py::TestRank::test_rank_inf_and_nan[DataFrame-contents2-uint8] - DeprecationWarning: The 'generic' unit for NumPy timedelta is deprecated, and will raise an error in the future. This includes implicit conversion of bare integers (e.g. `+ 1`).Please use a specific unit instead.
+2026-04-23T08:47:06.2921550Z FAILED pandas/tests/frame/methods/test_rank.py::TestRank::test_rank_inf_and_nan[DataFrame-contents3-int64] - DeprecationWarning: The 'generic' unit for NumPy timedelta is deprecated, and will raise an error in the future. This includes implicit conversion of bare integers (e.g. `+ 1`).Please use a specific unit instead.
+2026-04-23T08:47:06.2922430Z FAILED pandas/tests/frame/methods/test_rank.py::TestRank::test_rank_inf_and_nan[DataFrame-contents4-object] - DeprecationWarning: The 'generic' unit for NumPy timedelta is deprecated, and will raise an error in the future. This includes implicit conversion of bare integers (e.g. `+ 1`).Please use a specific unit instead.
+2026-04-23T08:47:06.2923335Z FAILED pandas/tests/frame/methods/test_rank.py::TestRank::test_rank_inf_and_nan[DataFrame-contents5-datetime64] - DeprecationWarning: The 'generic' unit for NumPy timedelta is deprecated, and will raise an error in the future. This includes implicit conversion of bare integers (e.g. `+ 1`).Please use a specific unit instead.
+2026-04-23T08:47:06.2924201Z FAILED pandas/tests/frame/methods/test_rank.py::TestRank::test_rank_inf_and_nan[Series-contents0-float64] - DeprecationWarning: The 'generic' unit for NumPy timedelta is deprecated, and will raise an error in the future. This includes implicit conversion of bare integers (e.g. `+ 1`).Please use a specific unit instead.
+2026-04-23T08:47:06.2925190Z FAILED pandas/tests/frame/methods/test_rank.py::TestRank::test_rank_inf_and_nan[Series-contents1-float32] - DeprecationWarning: The 'generic' unit for NumPy timedelta is deprecated, and will raise an error in the future. This includes implicit conversion of bare integers (e.g. `+ 1`).Please use a specific unit instead.
+2026-04-23T08:47:06.2926059Z FAILED pandas/tests/frame/methods/test_rank.py::TestRank::test_rank_inf_and_nan[Series-contents2-uint8] - DeprecationWarning: The 'generic' unit for NumPy timedelta is deprecated, and will raise an error in the future. This includes implicit conversion of bare integers (e.g. `+ 1`).Please use a specific unit instead.
+2026-04-23T08:47:06.2926918Z FAILED pandas/tests/frame/methods/test_rank.py::TestRank::test_rank_inf_and_nan[Series-contents3-int64] - DeprecationWarning: The 'generic' unit for NumPy timedelta is deprecated, and will raise an error in the future. This includes implicit conversion of bare integers (e.g. `+ 1`).Please use a specific unit instead.
+2026-04-23T08:47:06.2927790Z FAILED pandas/tests/frame/methods/test_rank.py::TestRank::test_rank_inf_and_nan[Series-contents4-object] - DeprecationWarning: The 'generic' unit for NumPy timedelta is deprecated, and will raise an error in the future. This includes implicit conversion of bare integers (e.g. `+ 1`).Please use a specific unit instead.
+2026-04-23T08:47:06.2928867Z FAILED pandas/tests/frame/methods/test_rank.py::TestRank::test_rank_inf_and_nan[Series-contents5-datetime64] - DeprecationWarning: The 'generic' unit for NumPy timedelta is deprecated, and will raise an error in the future. This includes implicit conversion of bare integers (e.g. `+ 1`).Please use a specific unit instead.
+2026-04-23T08:47:06.2929720Z FAILED pandas/tests/groupby/methods/test_nth.py::test_first_categorical_and_datetime_data_nat - DeprecationWarning: The 'generic' unit for NumPy timedelta is deprecated, and will raise an error in the future. This includes implicit conversion of bare integers (e.g. `+ 1`).Please use a specific unit instead.
+2026-04-23T08:47:06.2930464Z FAILED pandas/tests/io/sas/test_sas7bdat.py::test_null_date - DeprecationWarning: The 'generic' unit for NumPy timedelta is deprecated, and will raise an error in the future. This includes implicit conversion of bare integers (e.g. `+ 1`).Please use a specific unit instead.
+2026-04-23T08:47:06.2931184Z ERROR pandas/tests/arrays/masked/test_indexing.py - DeprecationWarning: The 'generic' unit for NumPy timedelta is deprecated, and will raise an error in the future. This includes implicit conversion of bare integers (e.g. `+ 1`).Please use a specific unit instead.
+2026-04-23T08:47:06.2931889Z ERROR pandas/tests/arrays/masked/test_indexing.py - DeprecationWarning: The 'generic' unit for NumPy timedelta is deprecated, and will raise an error in the future. This includes implicit conversion of bare integers (e.g. `+ 1`).Please use a specific unit instead.
+2026-04-23T08:47:06.2932597Z ERROR pandas/tests/arrays/masked/test_indexing.py - DeprecationWarning: The 'generic' unit for NumPy timedelta is deprecated, and will raise an error in the future. This includes implicit conversion of bare integers (e.g. `+ 1`).Please use a specific unit instead.
+2026-04-23T08:47:06.2933295Z ERROR pandas/tests/arrays/masked/test_indexing.py - DeprecationWarning: The 'generic' unit for NumPy timedelta is deprecated, and will raise an error in the future. This includes implicit conversion of bare integers (e.g. `+ 1`).Please use a specific unit instead.
+2026-04-23T08:47:06.2933988Z ERROR pandas/tests/arrays/test_timedeltas.py - DeprecationWarning: The 'generic' unit for NumPy timedelta is deprecated, and will raise an error in the future. This includes implicit conversion of bare integers (e.g. `+ 1`).Please use a specific unit instead.
+2026-04-23T08:47:06.2934745Z ERROR pandas/tests/arrays/test_timedeltas.py - DeprecationWarning: The 'generic' unit for NumPy timedelta is deprecated, and will raise an error in the future. This includes implicit conversion of bare integers (e.g. `+ 1`).Please use a specific unit instead.
+2026-04-23T08:47:06.2935481Z ERROR pandas/tests/arrays/test_timedeltas.py - DeprecationWarning: The 'generic' unit for NumPy timedelta is deprecated, and will raise an error in the future. This includes implicit conversion of bare integers (e.g. `+ 1`).Please use a specific unit instead.
+2026-04-23T08:47:06.2936179Z ERROR pandas/tests/arrays/test_timedeltas.py - DeprecationWarning: The 'generic' unit for NumPy timedelta is deprecated, and will raise an error in the future. This includes implicit conversion of bare integers (e.g. `+ 1`).Please use a specific unit instead.
+2026-04-23T08:47:06.2936864Z ERROR pandas/tests/dtypes/test_inference.py - DeprecationWarning: The 'generic' unit for NumPy timedelta is deprecated, and will raise an error in the future. This includes implicit conversion of bare integers (e.g. `+ 1`).Please use a specific unit instead.
+2026-04-23T08:47:06.2937554Z ERROR pandas/tests/dtypes/test_inference.py - DeprecationWarning: The 'generic' unit for NumPy timedelta is deprecated, and will raise an error in the future. This includes implicit conversion of bare integers (e.g. `+ 1`).Please use a specific unit instead.
+2026-04-23T08:47:06.2938229Z ERROR pandas/tests/dtypes/test_missing.py - DeprecationWarning: The 'generic' unit for NumPy timedelta is deprecated, and will raise an error in the future. This includes implicit conversion of bare integers (e.g. `+ 1`).Please use a specific unit instead.
+2026-04-23T08:47:06.2939048Z ERROR pandas/tests/dtypes/test_missing.py - DeprecationWarning: The 'generic' unit for NumPy timedelta is deprecated, and will raise an error in the future. This includes implicit conversion of bare integers (e.g. `+ 1`).Please use a specific unit instead.
+2026-04-23T08:47:06.2939738Z ERROR pandas/tests/dtypes/test_inference.py - DeprecationWarning: The 'generic' unit for NumPy timedelta is deprecated, and will raise an error in the future. This includes implicit conversion of bare integers (e.g. `+ 1`).Please use a specific unit instead.
+2026-04-23T08:47:06.2940419Z ERROR pandas/tests/dtypes/test_inference.py - DeprecationWarning: The 'generic' unit for NumPy timedelta is deprecated, and will raise an error in the future. This includes implicit conversion of bare integers (e.g. `+ 1`).Please use a specific unit instead.
+2026-04-23T08:47:06.2941098Z ERROR pandas/tests/dtypes/test_missing.py - DeprecationWarning: The 'generic' unit for NumPy timedelta is deprecated, and will raise an error in the future. This includes implicit conversion of bare integers (e.g. `+ 1`).Please use a specific unit instead.
+2026-04-23T08:47:06.2941781Z ERROR pandas/tests/dtypes/test_missing.py - DeprecationWarning: The 'generic' unit for NumPy timedelta is deprecated, and will raise an error in the future. This includes implicit conversion of bare integers (e.g. `+ 1`).Please use a specific unit instead.
+2026-04-23T08:47:06.2942496Z ERROR pandas/tests/frame/indexing/test_indexing.py - DeprecationWarning: The 'generic' unit for NumPy timedelta is deprecated, and will raise an error in the future. This includes implicit conversion of bare integers (e.g. `+ 1`).Please use a specific unit instead.
+2026-04-23T08:47:06.2943215Z ERROR pandas/tests/frame/indexing/test_indexing.py - DeprecationWarning: The 'generic' unit for NumPy timedelta is deprecated, and will raise an error in the future. This includes implicit conversion of bare integers (e.g. `+ 1`).Please use a specific unit instead.
+2026-04-23T08:47:06.2943917Z ERROR pandas/tests/frame/indexing/test_indexing.py - DeprecationWarning: The 'generic' unit for NumPy timedelta is deprecated, and will raise an error in the future. This includes implicit conversion of bare integers (e.g. `+ 1`).Please use a specific unit instead.
+2026-04-23T08:47:06.2944737Z ERROR pandas/tests/frame/indexing/test_indexing.py - DeprecationWarning: The 'generic' unit for NumPy timedelta is deprecated, and will raise an error in the future. This includes implicit conversion of bare integers (e.g. `+ 1`).Please use a specific unit instead.
+2026-04-23T08:47:06.2945483Z ERROR pandas/tests/frame/test_constructors.py - DeprecationWarning: The 'generic' unit for NumPy timedelta is deprecated, and will raise an error in the future. This includes implicit conversion of bare integers (e.g. `+ 1`).Please use a specific unit instead.
+2026-04-23T08:47:06.2946172Z ERROR pandas/tests/frame/test_constructors.py - DeprecationWarning: The 'generic' unit for NumPy timedelta is deprecated, and will raise an error in the future. This includes implicit conversion of bare integers (e.g. `+ 1`).Please use a specific unit instead.
+2026-04-23T08:47:06.2946871Z ERROR pandas/tests/frame/test_constructors.py - DeprecationWarning: The 'generic' unit for NumPy timedelta is deprecated, and will raise an error in the future. This includes implicit conversion of bare integers (e.g. `+ 1`).Please use a specific unit instead.
+2026-04-23T08:47:06.2947566Z ERROR pandas/tests/frame/test_constructors.py - DeprecationWarning: The 'generic' unit for NumPy timedelta is deprecated, and will raise an error in the future. This includes implicit conversion of bare integers (e.g. `+ 1`).Please use a specific unit instead.
+2026-04-23T08:47:06.2948311Z ERROR pandas/tests/indexes/datetimes/methods/test_insert.py - DeprecationWarning: The 'generic' unit for NumPy timedelta is deprecated, and will raise an error in the future. This includes implicit conversion of bare integers (e.g. `+ 1`).Please use a specific unit instead.
+2026-04-23T08:47:06.2949099Z ERROR pandas/tests/indexes/datetimes/methods/test_insert.py - DeprecationWarning: The 'generic' unit for NumPy timedelta is deprecated, and will raise an error in the future. This includes implicit conversion of bare integers (e.g. `+ 1`).Please use a specific unit instead.
+2026-04-23T08:47:06.2949833Z ERROR pandas/tests/indexes/datetimes/methods/test_insert.py - DeprecationWarning: The 'generic' unit for NumPy timedelta is deprecated, and will raise an error in the future. This includes implicit conversion of bare integers (e.g. `+ 1`).Please use a specific unit instead.
+2026-04-23T08:47:06.2950579Z ERROR pandas/tests/indexes/datetimes/methods/test_insert.py - DeprecationWarning: The 'generic' unit for NumPy timedelta is deprecated, and will raise an error in the future. This includes implicit conversion of bare integers (e.g. `+ 1`).Please use a specific unit instead.
+2026-04-23T08:47:06.2951266Z ERROR pandas/tests/indexes/test_index_new.py - DeprecationWarning: The 'generic' unit for NumPy timedelta is deprecated, and will raise an error in the future. This includes implicit conversion of bare integers (e.g. `+ 1`).Please use a specific unit instead.
+2026-04-23T08:47:06.2951960Z ERROR pandas/tests/indexes/test_index_new.py - DeprecationWarning: The 'generic' unit for NumPy timedelta is deprecated, and will raise an error in the future. This includes implicit conversion of bare integers (e.g. `+ 1`).Please use a specific unit instead.
+2026-04-23T08:47:06.2952649Z ERROR pandas/tests/indexes/test_index_new.py - DeprecationWarning: The 'generic' unit for NumPy timedelta is deprecated, and will raise an error in the future. This includes implicit conversion of bare integers (e.g. `+ 1`).Please use a specific unit instead.
+2026-04-23T08:47:06.2953330Z ERROR pandas/tests/indexes/test_index_new.py - DeprecationWarning: The 'generic' unit for NumPy timedelta is deprecated, and will raise an error in the future. This includes implicit conversion of bare integers (e.g. `+ 1`).Please use a specific unit instead.
+2026-04-23T08:47:06.2954055Z ERROR pandas/tests/indexes/timedeltas/test_indexing.py - DeprecationWarning: The 'generic' unit for NumPy timedelta is deprecated, and will raise an error in the future. This includes implicit conversion of bare integers (e.g. `+ 1`).Please use a specific unit instead.
+2026-04-23T08:47:06.2954827Z ERROR pandas/tests/indexes/timedeltas/test_indexing.py - DeprecationWarning: The 'generic' unit for NumPy timedelta is deprecated, and will raise an error in the future. This includes implicit conversion of bare integers (e.g. `+ 1`).Please use a specific unit instead.
+2026-04-23T08:47:06.2955622Z ERROR pandas/tests/indexes/timedeltas/test_indexing.py - DeprecationWarning: The 'generic' unit for NumPy timedelta is deprecated, and will raise an error in the future. This includes implicit conversion of bare integers (e.g. `+ 1`).Please use a specific unit instead.
+2026-04-23T08:47:06.2956333Z ERROR pandas/tests/indexes/timedeltas/test_indexing.py - DeprecationWarning: The 'generic' unit for NumPy timedelta is deprecated, and will raise an error in the future. This includes implicit conversion of bare integers (e.g. `+ 1`).Please use a specific unit instead.
+2026-04-23T08:47:06.2957001Z ERROR pandas/tests/io/json/test_ujson.py - DeprecationWarning: The 'generic' unit for NumPy timedelta is deprecated, and will raise an error in the future. This includes implicit conversion of bare integers (e.g. `+ 1`).Please use a specific unit instead.
+2026-04-23T08:47:06.2957685Z ERROR pandas/tests/io/json/test_ujson.py - DeprecationWarning: The 'generic' unit for NumPy timedelta is deprecated, and will raise an error in the future. This includes implicit conversion of bare integers (e.g. `+ 1`).Please use a specific unit instead.
+2026-04-23T08:47:06.2958399Z ERROR pandas/tests/io/json/test_ujson.py - DeprecationWarning: The 'generic' unit for NumPy timedelta is deprecated, and will raise an error in the future. This includes implicit conversion of bare integers (e.g. `+ 1`).Please use a specific unit instead.
+2026-04-23T08:47:06.2959260Z ERROR pandas/tests/io/json/test_ujson.py - DeprecationWarning: The 'generic' unit for NumPy timedelta is deprecated, and will raise an error in the future. This includes implicit conversion of bare integers (e.g. `+ 1`).Please use a specific unit instead.
+2026-04-23T08:47:06.2959997Z ERROR pandas/tests/scalar/timestamp/test_constructors.py - DeprecationWarning: The 'generic' unit for NumPy timedelta is deprecated, and will raise an error in the future. This includes implicit conversion of bare integers (e.g. `+ 1`).Please use a specific unit instead.
+2026-04-23T08:47:11.6237112Z ERROR pandas/tests/scalar/timestamp/test_constructors.py - DeprecationWarning: The 'generic' unit for NumPy timedelta is deprecated, and will raise an error in the future. This includes implicit conversion of bare integers (e.g. `+ 1`).Please use a specific unit instead.
+2026-04-23T08:47:11.6240320Z ERROR pandas/tests/scalar/timestamp/test_constructors.py - DeprecationWarning: The 'generic' unit for NumPy timedelta is deprecated, and will raise an error in the future. This includes implicit conversion of bare integers (e.g. `+ 1`).Please use a specific unit instead.
+2026-04-23T08:47:11.6243852Z ERROR pandas/tests/scalar/timestamp/test_constructors.py - DeprecationWarning: The 'generic' unit for NumPy timedelta is deprecated, and will raise an error in the future. This includes implicit conversion of bare integers (e.g. `+ 1`).Please use a specific unit instead.
+2026-04-23T08:47:11.6249607Z ERROR pandas/tests/series/indexing/test_indexing.py - DeprecationWarning: The 'generic' unit for NumPy timedelta is deprecated, and will raise an error in the future. This includes implicit conversion of bare integers (e.g. `+ 1`).Please use a specific unit instead.
+2026-04-23T08:47:11.6255199Z ERROR pandas/tests/series/indexing/test_indexing.py - DeprecationWarning: The 'generic' unit for NumPy timedelta is deprecated, and will raise an error in the future. This includes implicit conversion of bare integers (e.g. `+ 1`).Please use a specific unit instead.
+2026-04-23T08:47:11.6260941Z ERROR pandas/tests/series/indexing/test_indexing.py - DeprecationWarning: The 'generic' unit for NumPy timedelta is deprecated, and will raise an error in the future. This includes implicit conversion of bare integers (e.g. `+ 1`).Please use a specific unit instead.
+2026-04-23T08:47:11.6266926Z ERROR pandas/tests/series/indexing/test_indexing.py - DeprecationWarning: The 'generic' unit for NumPy timedelta is deprecated, and will raise an error in the future. This includes implicit conversion of bare integers (e.g. `+ 1`).Please use a specific unit instead.
+2026-04-23T08:47:11.6272766Z ERROR pandas/tests/util/test_assert_almost_equal.py - DeprecationWarning: The 'generic' unit for NumPy timedelta is deprecated, and will raise an error in the future. This includes implicit conversion of bare integers (e.g. `+ 1`).Please use a specific unit instead.
+2026-04-23T08:47:11.6278283Z ERROR pandas/tests/util/test_assert_almost_equal.py - DeprecationWarning: The 'generic' unit for NumPy timedelta is deprecated, and will raise an error in the future. This includes implicit conversion of bare integers (e.g. `+ 1`).Please use a specific unit instead.
+2026-04-23T08:47:11.6283963Z ERROR pandas/tests/util/test_assert_almost_equal.py - DeprecationWarning: The 'generic' unit for NumPy timedelta is deprecated, and will raise an error in the future. This includes implicit conversion of bare integers (e.g. `+ 1`).Please use a specific unit instead.
+2026-04-23T08:47:11.6289175Z ERROR pandas/tests/util/test_assert_almost_equal.py - DeprecationWarning: The 'generic' unit for NumPy timedelta is deprecated, and will raise an error in the future. This includes implicit conversion of bare integers (e.g. `+ 1`).Please use a specific unit instead.
+2026-04-23T08:47:11.6290180Z = 45 failed, 162298 passed, 25570 skipped, 701 xfailed, 52 errors in 759.43s (0:12:39) =
+2026-04-23T08:47:19.1861909Z ##[error]Process completed with exit code 1.
+2026-04-23T08:47:19.1939873Z Post job cleanup.
+2026-04-23T08:47:19.1992392Z Post job cleanup.
+2026-04-23T08:47:19.8125270Z Post job cleanup.
+2026-04-23T08:47:19.8916769Z [command]/usr/bin/git version
+2026-04-23T08:47:19.8953403Z git version 2.53.0
+2026-04-23T08:47:19.8990047Z Temporarily overriding HOME='/home/runner/work/_temp/acb62a74-d103-4976-9d17-7829cbcc1711' before making global git config changes
+2026-04-23T08:47:19.8991576Z Adding repository directory to the temporary git global config as a safe directory
+2026-04-23T08:47:19.8996188Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/pandas/pandas
+2026-04-23T08:47:19.9023330Z Removing SSH command configuration
+2026-04-23T08:47:19.9029783Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-04-23T08:47:19.9059113Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-04-23T08:47:19.9295788Z Removing HTTP extra header
+2026-04-23T08:47:19.9301620Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-04-23T08:47:19.9330660Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-04-23T08:47:19.9503921Z Removing includeIf entries pointing to credentials config files
+2026-04-23T08:47:19.9510685Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-04-23T08:47:19.9530604Z includeif.gitdir:/home/runner/work/pandas/pandas/.git.path
+2026-04-23T08:47:19.9531306Z includeif.gitdir:/home/runner/work/pandas/pandas/.git/worktrees/*.path
+2026-04-23T08:47:19.9531913Z includeif.gitdir:/github/workspace/.git.path
+2026-04-23T08:47:19.9532424Z includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-04-23T08:47:19.9539419Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/pandas/pandas/.git.path
+2026-04-23T08:47:19.9557195Z /home/runner/work/_temp/git-credentials-a34a2f3c-9a12-4b54-8780-17956dedefd4.config
+2026-04-23T08:47:19.9565810Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/pandas/pandas/.git.path /home/runner/work/_temp/git-credentials-a34a2f3c-9a12-4b54-8780-17956dedefd4.config
+2026-04-23T08:47:19.9594017Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/pandas/pandas/.git/worktrees/*.path
+2026-04-23T08:47:19.9611241Z /home/runner/work/_temp/git-credentials-a34a2f3c-9a12-4b54-8780-17956dedefd4.config
+2026-04-23T08:47:19.9618773Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/pandas/pandas/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-a34a2f3c-9a12-4b54-8780-17956dedefd4.config
+2026-04-23T08:47:19.9643041Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git.path
+2026-04-23T08:47:19.9660631Z /github/runner_temp/git-credentials-a34a2f3c-9a12-4b54-8780-17956dedefd4.config
+2026-04-23T08:47:19.9665701Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-a34a2f3c-9a12-4b54-8780-17956dedefd4.config
+2026-04-23T08:47:19.9690286Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-04-23T08:47:19.9707015Z /github/runner_temp/git-credentials-a34a2f3c-9a12-4b54-8780-17956dedefd4.config
+2026-04-23T08:47:19.9715028Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-a34a2f3c-9a12-4b54-8780-17956dedefd4.config
+2026-04-23T08:47:19.9740739Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-04-23T08:47:19.9935326Z Removing credentials config '/home/runner/work/_temp/git-credentials-a34a2f3c-9a12-4b54-8780-17956dedefd4.config'
+2026-04-23T08:47:20.0065280Z Print service container logs: 38f5800b3b6f4ac183ec05b974ae9b87_mysql9_19ef8b
+2026-04-23T08:47:20.0071197Z ##[command]/usr/bin/docker logs --details 0ff44461d727d4ee7adfd67e4ae4058a6ec77f73dd7cdcb08ba0b2451c710163
+2026-04-23T08:47:20.0224910Z  2026-04-23T08:29:09.762776Z 0 [System] [MY-015017] [Server] MySQL Server Initialization - start.
+2026-04-23T08:47:20.0225486Z  2026-04-23 08:29:09+00:00 [Note] [Entrypoint]: Entrypoint script for MySQL Server 9.7.0-1.el9 started.
+2026-04-23T08:47:20.0225998Z  2026-04-23 08:29:09+00:00 [Note] [Entrypoint]: Switching to dedicated user 'mysql'
+2026-04-23T08:47:20.0226453Z  2026-04-23 08:29:09+00:00 [Note] [Entrypoint]: Entrypoint script for MySQL Server 9.7.0-1.el9 started.
+2026-04-23T08:47:20.0226904Z  2026-04-23 08:29:09+00:00 [Note] [Entrypoint]: Initializing database files
+2026-04-23T08:47:20.0227282Z  2026-04-23 08:29:11+00:00 [Note] [Entrypoint]: Database files initialized
+2026-04-23T08:47:20.0227713Z  2026-04-23 08:29:11+00:00 [Note] [Entrypoint]: Starting temporary server
+2026-04-23T08:47:20.0228069Z  2026-04-23 08:29:12+00:00 [Note] [Entrypoint]: Temporary server started.
+2026-04-23T08:47:20.0228811Z  '/var/lib/mysql/mysql.sock' -> '/var/run/mysqld/mysqld.sock'
+2026-04-23T08:47:20.0229190Z  2026-04-23 08:29:13+00:00 [Note] [Entrypoint]: Creating database pandas
+2026-04-23T08:47:20.0229477Z  
+2026-04-23T08:47:20.0229719Z  2026-04-23 08:29:13+00:00 [Note] [Entrypoint]: Stopping temporary server
+2026-04-23T08:47:20.0230085Z  2026-04-23 08:29:15+00:00 [Note] [Entrypoint]: Temporary server stopped
+2026-04-23T08:47:20.0230373Z  
+2026-04-23T08:47:20.0230655Z  2026-04-23 08:29:15+00:00 [Note] [Entrypoint]: MySQL init process done. Ready for start up.
+2026-04-23T08:47:20.0231019Z  
+2026-04-23T08:47:20.0231747Z  2026-04-23T08:29:09.764018Z 0 [System] [MY-013169] [Server] /usr/sbin/mysqld (mysqld 9.7.0) initializing of server in progress as process 80
+2026-04-23T08:47:20.0232749Z  2026-04-23T08:29:09.768191Z 1 [System] [MY-013576] [InnoDB] InnoDB initialization has started.
+2026-04-23T08:47:20.0233396Z  2026-04-23T08:29:09.879330Z 1 [System] [MY-013577] [InnoDB] InnoDB initialization has ended.
+2026-04-23T08:47:20.0234110Z  2026-04-23T08:29:10.409991Z 6 [Warning] [MY-010453] [Server] root@localhost is created with an empty password ! Please consider switching off the --initialize-insecure option.
+2026-04-23T08:47:20.0234832Z  2026-04-23T08:29:11.715929Z 0 [System] [MY-015018] [Server] MySQL Server Initialization - end.
+2026-04-23T08:47:20.0235281Z  2026-04-23T08:29:11.765506Z 0 [System] [MY-015015] [Server] MySQL Server - start.
+2026-04-23T08:47:20.0236057Z  2026-04-23T08:29:11.972702Z 0 [System] [MY-010116] [Server] /usr/sbin/mysqld (mysqld 9.7.0) starting as process 117
+2026-04-23T08:47:20.0236610Z  2026-04-23T08:29:11.972717Z 0 [System] [MY-015603] [Server] MySQL Server has access to 4 logical CPUs.
+2026-04-23T08:47:20.0237197Z  2026-04-23T08:29:11.972726Z 0 [System] [MY-015603] [Server] MySQL Server has access to 16765394944 bytes of physical memory.
+2026-04-23T08:47:20.0237748Z  2026-04-23T08:29:11.985501Z 1 [System] [MY-013576] [InnoDB] InnoDB initialization has started.
+2026-04-23T08:47:20.0238222Z  2026-04-23T08:29:12.138293Z 1 [System] [MY-013577] [InnoDB] InnoDB initialization has ended.
+2026-04-23T08:47:20.0238878Z  2026-04-23T08:29:12.362566Z 0 [Warning] [MY-010068] [Server] CA certificate ca.pem is self signed.
+2026-04-23T08:47:20.0239594Z  2026-04-23T08:29:12.362600Z 0 [System] [MY-013602] [Server] Channel mysql_main configured to support TLS. Encrypted connections are now supported for this channel.
+2026-04-23T08:47:20.0240624Z  2026-04-23T08:29:12.363997Z 0 [Warning] [MY-011810] [Server] Insecure configuration for --pid-file: Location '/var/run/mysqld' in the path is accessible to all OS users. Consider choosing a different directory.
+2026-04-23T08:47:20.0241529Z  2026-04-23T08:29:12.380700Z 0 [System] [MY-011323] [Server] X Plugin ready for connections. Socket: /var/run/mysqld/mysqlx.sock
+2026-04-23T08:47:20.0242523Z  2026-04-23T08:29:12.380791Z 0 [System] [MY-010931] [Server] /usr/sbin/mysqld: ready for connections. Version: '9.7.0'  socket: '/var/run/mysqld/mysqld.sock'  port: 0  MySQL Community Server - GPL.
+2026-04-23T08:47:20.0243286Z  Warning: Unable to load '/usr/share/zoneinfo/iso3166.tab' as time zone. Skipping it.
+2026-04-23T08:47:20.0243787Z  Warning: Unable to load '/usr/share/zoneinfo/leap-seconds.list' as time zone. Skipping it.
+2026-04-23T08:47:20.0244269Z  Warning: Unable to load '/usr/share/zoneinfo/leapseconds' as time zone. Skipping it.
+2026-04-23T08:47:20.0244732Z  Warning: Unable to load '/usr/share/zoneinfo/tzdata.zi' as time zone. Skipping it.
+2026-04-23T08:47:20.0245179Z  Warning: Unable to load '/usr/share/zoneinfo/zone.tab' as time zone. Skipping it.
+2026-04-23T08:47:20.0245620Z  Warning: Unable to load '/usr/share/zoneinfo/zone1970.tab' as time zone. Skipping it.
+2026-04-23T08:47:20.0246405Z  2026-04-23T08:29:13.491129Z 12 [System] [MY-013172] [Server] Received SHUTDOWN from user root. Shutting down mysqld (Version: 9.7.0).
+2026-04-23T08:47:20.0247138Z  2026-04-23T08:29:14.774557Z 0 [System] [MY-010910] [Server] /usr/sbin/mysqld: Shutdown complete (mysqld 9.7.0)  MySQL Community Server - GPL.
+2026-04-23T08:47:20.0247716Z  2026-04-23T08:29:14.774572Z 0 [System] [MY-015016] [Server] MySQL Server - end.
+2026-04-23T08:47:20.0248131Z  2026-04-23T08:29:15.513237Z 0 [System] [MY-015015] [Server] MySQL Server - start.
+2026-04-23T08:47:20.0248740Z  2026-04-23T08:29:15.718257Z 0 [System] [MY-010116] [Server] /usr/sbin/mysqld (mysqld 9.7.0) starting as process 1
+2026-04-23T08:47:20.0249287Z  2026-04-23T08:29:15.718274Z 0 [System] [MY-015603] [Server] MySQL Server has access to 4 logical CPUs.
+2026-04-23T08:47:20.0249861Z  2026-04-23T08:29:15.718286Z 0 [System] [MY-015603] [Server] MySQL Server has access to 16765394944 bytes of physical memory.
+2026-04-23T08:47:20.0250416Z  2026-04-23T08:29:15.723840Z 1 [System] [MY-013576] [InnoDB] InnoDB initialization has started.
+2026-04-23T08:47:20.0250889Z  2026-04-23T08:29:15.880295Z 1 [System] [MY-013577] [InnoDB] InnoDB initialization has ended.
+2026-04-23T08:47:20.0251375Z  2026-04-23T08:29:16.054531Z 0 [Warning] [MY-010068] [Server] CA certificate ca.pem is self signed.
+2026-04-23T08:47:20.0252080Z  2026-04-23T08:29:16.054567Z 0 [System] [MY-013602] [Server] Channel mysql_main configured to support TLS. Encrypted connections are now supported for this channel.
+2026-04-23T08:47:20.0253084Z  2026-04-23T08:29:16.056705Z 0 [Warning] [MY-011810] [Server] Insecure configuration for --pid-file: Location '/var/run/mysqld' in the path is accessible to all OS users. Consider choosing a different directory.
+2026-04-23T08:47:20.0254169Z  2026-04-23T08:29:16.079936Z 0 [System] [MY-011323] [Server] X Plugin ready for connections. Bind-address: '::' port: 33060, socket: /var/run/mysqld/mysqlx.sock
+2026-04-23T08:47:20.0255113Z  2026-04-23T08:29:16.080005Z 0 [System] [MY-010931] [Server] /usr/sbin/mysqld: ready for connections. Version: '9.7.0'  socket: '/var/run/mysqld/mysqld.sock'  port: 3306  MySQL Community Server - GPL.
+2026-04-23T08:47:20.0261002Z Stop and remove container: 38f5800b3b6f4ac183ec05b974ae9b87_mysql9_19ef8b
+2026-04-23T08:47:20.0266160Z ##[command]/usr/bin/docker rm --force 0ff44461d727d4ee7adfd67e4ae4058a6ec77f73dd7cdcb08ba0b2451c710163
+2026-04-23T08:47:20.1600168Z 0ff44461d727d4ee7adfd67e4ae4058a6ec77f73dd7cdcb08ba0b2451c710163
+2026-04-23T08:47:20.1619805Z Print service container logs: e054989e82d0469e98035f0138c0501f_postgres18_0d3f41
+2026-04-23T08:47:20.1620837Z ##[command]/usr/bin/docker logs --details 5688bd0c71f4c9e9812e907866dcfbf3bdcc9d06a42d94f025cf50a81352dfb9
+2026-04-23T08:47:20.1735123Z  The files belonging to this database system will be owned by user "postgres".
+2026-04-23T08:47:20.1736511Z  initdb: warning: enabling "trust" authentication for local connections
+2026-04-23T08:47:20.1737589Z  initdb: hint: You can change this by editing pg_hba.conf or using the option -A, or --auth-local and --auth-host, the next time you run initdb.
+2026-04-23T08:47:20.1738810Z  2026-04-23 08:29:19.001 UTC [1] LOG:  starting PostgreSQL 18.3 (Debian 18.3-1.pgdg13+1) on x86_64-pc-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit
+2026-04-23T08:47:20.1739923Z  2026-04-23 08:29:19.002 UTC [1] LOG:  listening on IPv4 address "0.0.0.0", port 5432
+2026-04-23T08:47:20.1740433Z  2026-04-23 08:29:19.002 UTC [1] LOG:  listening on IPv6 address "::", port 5432
+2026-04-23T08:47:20.1740881Z  2026-04-23 08:29:19.002 UTC [1] LOG:  listening on Unix socket "/var/run/postgresql/.s.PGSQL.5432"
+2026-04-23T08:47:20.1741368Z  2026-04-23 08:29:19.005 UTC [75] LOG:  database system was shut down at 2026-04-23 08:29:18 UTC
+2026-04-23T08:47:20.1741817Z  2026-04-23 08:29:19.008 UTC [1] LOG:  database system is ready to accept connections
+2026-04-23T08:47:20.1742200Z  2026-04-23 08:34:19.100 UTC [73] LOG:  checkpoint starting: time
+2026-04-23T08:47:20.1743199Z  2026-04-23 08:34:23.413 UTC [73] LOG:  checkpoint complete: wrote 43 buffers (0.3%), wrote 3 SLRU buffers; 0 WAL file(s) added, 0 removed, 0 recycled; write=4.309 s, sync=0.002 s, total=4.313 s; sync files=12, longest=0.002 s, average=0.001 s; distance=318 kB, estimate=318 kB; lsn=0/1BEF668, redo lsn=0/1BEF610
+2026-04-23T08:47:20.1744122Z  This user must also own the server process.
+2026-04-23T08:47:20.1744360Z  
+2026-04-23T08:47:20.1744605Z  The database cluster will be initialized with locale "en_US.utf8".
+2026-04-23T08:47:20.1744984Z  The default database encoding has accordingly been set to "UTF8".
+2026-04-23T08:47:20.1745354Z  The default text search configuration will be set to "english".
+2026-04-23T08:47:20.1745641Z  
+2026-04-23T08:47:20.1745808Z  Data page checksums are enabled.
+2026-04-23T08:47:20.1746014Z  
+2026-04-23T08:47:20.1746270Z  fixing permissions on existing directory /var/lib/postgresql/18/docker ... ok
+2026-04-23T08:47:20.1746628Z  creating subdirectories ... ok
+2026-04-23T08:47:20.1746902Z  selecting dynamic shared memory implementation ... posix
+2026-04-23T08:47:20.1747202Z  selecting default "max_connections" ... 100
+2026-04-23T08:47:20.1747480Z  selecting default "shared_buffers" ... 128MB
+2026-04-23T08:47:20.1747728Z  selecting default time zone ... Etc/UTC
+2026-04-23T08:47:20.1747969Z  creating configuration files ... ok
+2026-04-23T08:47:20.1748208Z  running bootstrap script ... ok
+2026-04-23T08:47:20.1748664Z  performing post-bootstrap initialization ... ok
+2026-04-23T08:47:20.1749013Z  syncing data to disk ... ok
+2026-04-23T08:47:20.1749204Z  
+2026-04-23T08:47:20.1749354Z  
+2026-04-23T08:47:20.1749559Z  Success. You can now start the database server using:
+2026-04-23T08:47:20.1749983Z  
+2026-04-23T08:47:20.1750238Z      pg_ctl -D /var/lib/postgresql/18/docker -l logfile start
+2026-04-23T08:47:20.1750504Z  
+2026-04-23T08:47:20.1751060Z  waiting for server to start....2026-04-23 08:29:18.700 UTC [53] LOG:  starting PostgreSQL 18.3 (Debian 18.3-1.pgdg13+1) on x86_64-pc-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit
+2026-04-23T08:47:20.1751825Z  2026-04-23 08:29:18.701 UTC [53] LOG:  listening on Unix socket "/var/run/postgresql/.s.PGSQL.5432"
+2026-04-23T08:47:20.1752350Z  2026-04-23 08:29:18.703 UTC [59] LOG:  database system was shut down at 2026-04-23 08:29:18 UTC
+2026-04-23T08:47:20.1752792Z  2026-04-23 08:29:18.706 UTC [53] LOG:  database system is ready to accept connections
+2026-04-23T08:47:20.1753117Z   done
+2026-04-23T08:47:20.1753273Z  server started
+2026-04-23T08:47:20.1753452Z  CREATE DATABASE
+2026-04-23T08:47:20.1753612Z  
+2026-04-23T08:47:20.1753758Z  
+2026-04-23T08:47:20.1754035Z  /usr/local/bin/docker-entrypoint.sh: ignoring /docker-entrypoint-initdb.d/*
+2026-04-23T08:47:20.1754370Z  
+2026-04-23T08:47:20.1754673Z  waiting for server to shut down...2026-04-23 08:29:18.884 UTC [53] LOG:  received fast shutdown request
+2026-04-23T08:47:20.1755126Z  .2026-04-23 08:29:18.885 UTC [53] LOG:  aborting any active transactions
+2026-04-23T08:47:20.1755727Z  2026-04-23 08:29:18.886 UTC [53] LOG:  background worker "logical replication launcher" (PID 62) exited with exit code 1
+2026-04-23T08:47:20.1756748Z  2026-04-23 08:29:18.887 UTC [57] LOG:  shutting down
+2026-04-23T08:47:20.1757273Z  2026-04-23 08:29:18.888 UTC [57] LOG:  checkpoint starting: shutdown immediate
+2026-04-23T08:47:20.1758265Z  2026-04-23 08:29:18.900 UTC [57] LOG:  checkpoint complete: wrote 943 buffers (5.8%), wrote 3 SLRU buffers; 0 WAL file(s) added, 0 removed, 0 recycled; write=0.008 s, sync=0.003 s, total=0.013 s; sync files=303, longest=0.002 s, average=0.001 s; distance=4352 kB, estimate=4352 kB; lsn=0/1B9FBA8, redo lsn=0/1B9FBA8
+2026-04-23T08:47:20.1759522Z  2026-04-23 08:29:18.908 UTC [53] LOG:  database system is shut down
+2026-04-23T08:47:20.1759815Z   done
+2026-04-23T08:47:20.1759971Z  server stopped
+2026-04-23T08:47:20.1760158Z  
+2026-04-23T08:47:20.1760364Z  PostgreSQL init process complete; ready for start up.
+2026-04-23T08:47:20.1760635Z  
+2026-04-23T08:47:20.1761423Z Stop and remove container: e054989e82d0469e98035f0138c0501f_postgres18_0d3f41
+2026-04-23T08:47:20.1762121Z ##[command]/usr/bin/docker rm --force 5688bd0c71f4c9e9812e907866dcfbf3bdcc9d06a42d94f025cf50a81352dfb9
+2026-04-23T08:47:20.2667738Z 5688bd0c71f4c9e9812e907866dcfbf3bdcc9d06a42d94f025cf50a81352dfb9
+2026-04-23T08:47:20.2679256Z Print service container logs: fba5270957084b45b0370ba181b471d7_motoservermoto5118_564b58
+2026-04-23T08:47:20.2679905Z ##[command]/usr/bin/docker logs --details c939177e6e2ae6d5e0acc79d1003498d44c53309a13c355603c1c3f7b3997a35
+2026-04-23T08:47:20.2794124Z  [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+2026-04-23T08:47:20.2794736Z   * Running on all addresses (0.0.0.0)
+2026-04-23T08:47:20.2795022Z   * Running on http://127.0.0.1:5000
+2026-04-23T08:47:20.2795265Z   * Running on http://172.18.0.4:5000
+2026-04-23T08:47:20.2795508Z  [33mPress CTRL+C to quit[0m
+2026-04-23T08:47:20.2803692Z Stop and remove container: fba5270957084b45b0370ba181b471d7_motoservermoto5118_564b58
+2026-04-23T08:47:20.2804476Z ##[command]/usr/bin/docker rm --force c939177e6e2ae6d5e0acc79d1003498d44c53309a13c355603c1c3f7b3997a35
+2026-04-23T08:47:20.3769676Z c939177e6e2ae6d5e0acc79d1003498d44c53309a13c355603c1c3f7b3997a35
+2026-04-23T08:47:20.3786086Z Remove container network: github_network_8645116012c54c8ab7356c84796971fd
+2026-04-23T08:47:20.3790662Z ##[command]/usr/bin/docker network rm github_network_8645116012c54c8ab7356c84796971fd
+2026-04-23T08:47:20.4717419Z github_network_8645116012c54c8ab7356c84796971fd
+2026-04-23T08:47:20.4778381Z Cleaning up orphan processes
