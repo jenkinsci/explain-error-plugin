@@ -572,7 +572,7 @@ public class ErrorExplainer {
             logToConsole(listener, "The log pattern matched no line; using the lines without it.");
         }
         if (result.fallbackToBuildLog()) {
-            logToConsole(listener, "No failing step log found; using the last " + maxLines + " console lines.");
+            logToConsole(listener, "No failing step log found; using up to " + maxLines + " lines of the console.");
         } else if (result.failedStepCount() > 1) {
             logToConsole(listener, "Extracted " + result.getExtractedLineCount() + " log lines from "
                     + result.failedStepCount() + " failing steps.");

@@ -28,7 +28,7 @@ class LogLinesTest {
     }
 
     @Test
-    void readsFurtherBackWhenTheLinesAreLong() throws Exception {
+    void readsTheLastLinesWhenTheyAreLong() throws Exception {
         StringBuilder log = new StringBuilder();
         for (int i = 1; i <= 300; i++) {
             log.append(i).append(' ').append("x".repeat(1000)).append('\n');
@@ -44,6 +44,19 @@ class LogLinesTest {
     void aShortLogIsReadWhole() throws Exception {
         assertEquals(List.of("one", "two", "three"), LogLines.read(text("one\ntwo\nthree"), 100, null));
         assertEquals(List.of(), LogLines.read(text(""), 100, null));
+    }
+
+    @Test
+    void theWholeLogIsSearchedForErrors() throws Exception {
+        StringBuilder log = new StringBuilder("\u001B[31mERROR: missing dependency\u001B[0m\n");
+        for (int i = 1; i <= 50_000; i++) {
+            log.append("info ").append(i).append('\n');
+        }
+
+        List<String> lines = LogLines.read(text(log.toString()), 100, null);
+
+        assertEquals("ERROR: missing dependency", lines.get(0));
+        assertEquals("info 50000", lines.get(lines.size() - 1));
     }
 
     @Test

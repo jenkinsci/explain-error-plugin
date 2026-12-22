@@ -48,6 +48,21 @@ class FailedStepLogsTest {
     }
 
     @Test
+    void anErrorLongBeforeTheEndOfAStepsLogIsSent(JenkinsRule jenkins) throws Exception {
+        WorkflowRun run = build(jenkins, "early-error", "node { parallel(\n"
+                + " lint: { sh '" + NOISE.formatted("lint") + "exit 1' },\n"
+                + " unit: { sh 'echo \"--- FAIL: TestLogin (0.01s)\"; echo \"wrong user\"; "
+                + NOISE.formatted("unit") + "exit 1' }) }");
+
+        List<String> lines = new PipelineLogExtractor(run, 100).getFailedStepLog();
+
+        String sent = String.join("\n", lines);
+        assertTrue(lines.contains("wrong user") && lines.contains(LogExcerpt.GAP), sent);
+        assertTrue(lines.contains("unit noise 150") && lines.contains("lint noise 150"), sent);
+        assertTrue(contentLines(lines) <= 100, sent);
+    }
+
+    @Test
     void aBranchStoppedByFailFastComesLastAndSaysSo(JenkinsRule jenkins) throws Exception {
         WorkflowRun run = build(jenkins, "fail-fast", "node { parallel(failFast: true,\n"
                 + " slow: { sh 'for i in $(seq 1 300); do echo \"slow test $i\"; done; sleep 60' },\n"

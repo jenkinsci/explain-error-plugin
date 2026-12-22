@@ -33,6 +33,7 @@ import jenkins.model.InterruptedBuildAction;
 import jenkins.model.Jenkins;
 import org.springframework.security.core.Authentication;
 import java.io.IOException;
+import java.nio.charset.StandardCharsets;
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -89,18 +90,6 @@ public class PipelineLogExtractor {
     /** The Graph View action behind the page that shows a build's stages and can select one of its nodes. */
     private static final String GRAPH_VIEW_ACTION =
             "io.jenkins.plugins.pipelinegraphview.consoleview.PipelineConsoleViewAction";
-    /**
-     * Pattern to detect error-related content in build logs.
-     * Matches common error indicators: error(s), exception(s), failed, fatal (case-insensitive).
-     */
-    private static final Pattern ERROR_PATTERN = Pattern.compile(
-            "(?i)\\b(errors?|exceptions?|failed|fatal)\\b",
-            Pattern.MULTILINE
-    );
-
-    /** Lines of context to include before and after each error-pattern match. */
-    private static final int ERROR_CONTEXT_LINES = 5;
-
     /** The fewest log lines a failing step gets; with more failing steps than that allows, the first ones count. */
     static final int MIN_LINES_PER_STEP = 10;
 
@@ -169,19 +158,19 @@ public class PipelineLogExtractor {
     }
 
     /**
-     * The last {@code maxLines} lines of a step's log, or of the lines the log pattern matches. See
-     * {@link LogLines}: annotations and colour codes are taken out, and memory stays bounded.
+     * The lines of a step's log to choose from, or only those the log pattern matches. See {@link LogLines}:
+     * annotations and colour codes are taken out, and memory stays bounded.
      *
-     * @return the lines, or an empty list if there are none or the log cannot be read
+     * @return the lines, none if there are none or the log cannot be read
      */
-    private List<String> readLimitedLog(AnnotatedLargeText<? extends FlowNode> logText, int maxLines,
-                                        @CheckForNull Pattern pattern) {
+    private LogExcerpt readLimitedLog(AnnotatedLargeText<? extends FlowNode> logText, int maxLines,
+                                      @CheckForNull Pattern pattern) {
         try {
-            return LogLines.read(logText, maxLines, pattern);
+            return LogLines.excerpt(logText, StandardCharsets.UTF_8, maxLines, pattern);
         } catch (IOException e) {
             LOGGER.severe("Unable to serialize the flow node log: " + e.getMessage());
         }
-        return Collections.emptyList();
+        return new LogExcerpt(maxLines, false);
     }
 
     /**
@@ -691,7 +680,7 @@ public class PipelineLogExtractor {
 
     /**
      * Appends the logs of failed steps, each with a header naming its node, and shares {@link #maxLines} out
-     * among them: the last lines of one long log must not crowd out another step that failed too, as with
+     * among them: the lines of one long log must not crowd out another step that failed too, as with
      * parallel branches. A step that has fewer lines than its share leaves the rest to the others. Steps
      * stopped by fail-fast come last, and at most as many steps as can get {@link #MIN_LINES_PER_STEP} lines.
      *
@@ -703,26 +692,26 @@ public class PipelineLogExtractor {
         ordered.sort(Comparator.comparing(FailedStep::stoppedByFailFast));
         int room = Math.max(1, maxLines / MIN_LINES_PER_STEP);
         List<FailedStep> read = new ArrayList<>();
-        List<List<String>> logs = new ArrayList<>();
+        List<LogExcerpt> logs = new ArrayList<>();
         for (FailedStep step : ordered) {
             if (read.size() >= room) {
                 break;
             }
             LogAction logAction = step.logAction();
-            List<String> log = logAction == null ? new ArrayList<>()
+            LogExcerpt log = logAction == null ? new LogExcerpt(maxLines, false)
                     : readLimitedLog(logAction.getLogText(), maxLines, pattern);
-            if (!log.isEmpty() || hasOnlyError(step)) {
+            if (log.size() > 0 || hasOnlyError(step)) {
                 read.add(step);
                 logs.add(log);
             }
         }
-        int[] shares = share(logs.stream().mapToInt(List::size).toArray(), maxLines);
+        int[] shares = share(logs.stream().mapToInt(LogExcerpt::size).toArray(), maxLines);
         for (int i = 0; i < read.size(); i++) {
-            List<String> log = logs.get(i);
-            if (shares[i] == 0 && !log.isEmpty()) {
+            LogExcerpt log = logs.get(i);
+            if (shares[i] == 0 && log.size() > 0) {
                 continue;
             }
-            List<String> stepLog = new ArrayList<>(log.subList(log.size() - shares[i], log.size()));
+            List<String> stepLog = new ArrayList<>(log.take(shares[i]));
             FailedStep step = read.get(i);
             addHeaderLog(step.node(), stepLog, step.stoppedByFailFast(), step.error());
             lines.addAll(stepLog);
@@ -752,9 +741,9 @@ public class PipelineLogExtractor {
         return shares;
     }
 
-    /** The last lines of the build's whole console, or of the lines {@code pattern} matches. */
+    /** The lines of the build's whole console to send, or the last of those {@code pattern} matches. */
     private List<String> readBuildLog(@CheckForNull Pattern pattern) throws IOException {
-        return LogLines.read(run.getLogText(), run.getCharset(), maxLines, pattern);
+        return LogLines.excerpt(run.getLogText(), run.getCharset(), maxLines, pattern).take(maxLines);
     }
 
     /**

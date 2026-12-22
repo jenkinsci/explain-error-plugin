@@ -176,7 +176,7 @@ public class GlobalConfigurationImpl extends GlobalConfiguration {
     /**
      * The regular expression that narrows the log lines sent down to those it matches, for every explanation
      * whose {@code explainError()} step sets no pattern of its own: automatic ones, and those asked for on the
-     * console or Stages page. {@code null} sends the last lines as they are.
+     * console or Stages page. {@code null} for no filtering.
      */
     @CheckForNull
     public String getLogPattern() {

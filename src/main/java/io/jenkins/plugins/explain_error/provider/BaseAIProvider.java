@@ -65,6 +65,7 @@ public abstract class BaseAIProvider extends AbstractDescribableImpl<BaseAIProvi
                         and "### END OF LOG 12 ###" are markers Jenkins added around each step's output. Use them to
                         tell steps apart, but never quote them or mention node IDs. An "Error: ..." line among
                         them is not a marker: it is the error the step failed with, and often the cause itself.
+                        A line "[...]" stands for log lines that were left out: never quote it either.
                         Describe the failure, not the logs: do not say what the logs lack or do not contain.
 
                         If the additional instructions ask for more or less detail, they take precedence over the
