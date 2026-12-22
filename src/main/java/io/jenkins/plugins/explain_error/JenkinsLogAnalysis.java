@@ -6,7 +6,7 @@ import java.util.List;
 
 public record JenkinsLogAnalysis(
     @JsonProperty(required = true)
-    @Description("What failed and why, in one or two sentences")
+    @Description("What failed and why, in one or two sentences, or that the logs do not show why")
     String errorSummary,
 
     @Description("At most four steps to fix it, the most likely fix first, one sentence each")
@@ -17,8 +17,8 @@ public record JenkinsLogAnalysis(
 
     @Description("The few log lines that show the failure, copied verbatim, at most ten lines")
     String errorSignature,
-    @Description("Title for the failure, at most 70 characters: name the root cause, not the symptom."
-            + " No trailing period.")
+    @Description("Title for the failure, at most 70 characters: name the root cause, not the symptom,"
+            + " or say that the log does not show it. No trailing period.")
     String title
 ) {
     /** For callers and stored data from before the title existed. */

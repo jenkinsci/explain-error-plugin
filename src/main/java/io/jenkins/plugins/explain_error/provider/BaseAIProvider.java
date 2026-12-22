@@ -61,12 +61,24 @@ public abstract class BaseAIProvider extends AbstractDescribableImpl<BaseAIProvi
 
                         Say only what the logs support. Do not guess at causes, commits or people the logs do not show.
 
+                        First decide whether the logs show why the build failed. Anything that says what went wrong
+                        counts: an error message, a failed test, or a check that found a problem, such as code to
+                        format, a vulnerable dependency or a missing changelog entry. Commands, empty variables,
+                        downloads and passed tests do not. Some logs stop in the middle of such output, as when the
+                        build was aborted or its agent was lost, or only name a report or an exit code.
+                        If the logs do not show the cause, do not make one up:
+                        - title: The log does not show why the build failed
+                        - errorSummary: what the logs show last, and that the cause is not in them.
+                        - resolutionSteps: the place to look next first, such as that report, the end of the full
+                            console output, the agent, or who aborted the build.
+
                         Lines such as "### Node ID: 12 ###", "Node Name: ...", "Start Time: ...", "--- LOG CONTENT ---"
                         and "### END OF LOG 12 ###" are markers Jenkins added around each step's output. Use them to
                         tell steps apart, but never quote them or mention node IDs. An "Error: ..." line among
                         them is not a marker: it is the error the step failed with, and often the cause itself.
                         A line "[...]" stands for log lines that were left out: never quote it either.
-                        Describe the failure, not the logs: do not say what the logs lack or do not contain.
+                        When the logs do show the cause, describe the failure, not the logs: do not say what else the
+                        logs lack or do not contain.
 
                         If the additional instructions ask for more or less detail, they take precedence over the
                         limits above.

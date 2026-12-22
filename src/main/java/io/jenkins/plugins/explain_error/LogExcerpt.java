@@ -42,9 +42,10 @@ final class LogExcerpt {
     private static final List<String> CANDIDATES = List.of("error", "exception", "fail", "fatal", "not found",
             "undefined reference", "data race", "no space left", "core dumped", "segmentation fault", "caused by");
 
-    /** Any line that speaks of an error, less often the cause. */
+    /** Any line that speaks of an error, less often the cause. A file or an option can be named after one. */
     private static final Pattern MENTION = Pattern.compile(
-            "(?i)\\b(?:errors?|exceptions?|failed|failures?|fatal)\\b|^Caused by: ");
+            "(?i)(?<![\\w./-])(?:errors?|exceptions?|failed|failures?|fatal)(?![\\w-]|[./]\\w)|^Caused by: "
+                    + "|(?-i:[a-z.](?:Error|Exception)\\b(?![./]))");
 
     /** What build tools, compilers and test runners write where they name what failed. */
     private static final Pattern FAILURE = Pattern.compile(String.join("|",
@@ -54,22 +55,28 @@ final class LogExcerpt {
             "Assertion(?:Failed)?Error", "OutOfMemoryError",
             // Compilers and linters
             ":\\d+: (?:fatal )?error\\b", ": error(?: [A-Z]+\\d+)?: ", "^error(?:\\[\\w+])?: ", "^\\[Error] ",
-            "\\berror TS\\d+", "undefined reference to",
-            // Python and Go
-            "^(?:FAILED|ERROR) \\S+::", "^(?:FAIL|ERROR): \\w", "--- FAIL: ", "DATA RACE",
+            "\\berror TS\\d+", "^\\s*\\d+:\\d+\\s+error\\s", "undefined reference to",
+            // Python, Go, GoogleTest and Mocha
+            "^(?:FAILED|ERROR) \\S+::", "^(?:=== )?(?:FAIL|ERROR): \\w", "^\\s*FAIL\\s+\\S", "--- FAIL: ", "DATA RACE",
+            "\\[ *FAIL(?:ED)? *]", "^\\s*\\d+ failing\\b",
             // npm, shells, Git and Docker
             "^npm (?:ERR!|error) ", "^ERROR: ", "^fatal: ", "command not found", "failed to (?:solve|build)",
             "No space left on device", "Segmentation fault", "core dumped"));
 
     /** The same, for lines that need not speak of an error: Gradle, pytest, Python, Go and Jest. */
     private static final Pattern FAILURE_START = Pattern.compile(
-            "\\* What went wrong:|E {2,}\\S|Traceback |panic: |\\s*[\u25CF\u2715\u2716\u2717\u00D7] ");
+            "\\* What went wrong:|E {2,}\\S|Traceback |panic: |\\S+\\.go:\\d+:\\d+: "
+                    + "|\\s*[\u25CF\u2715\u2716\u2717\u00D7] ");
 
     /** Counts of nothing, as in {@code Failures: 0, Errors: 0}. */
     private static final Pattern NO_ERRORS = Pattern.compile(
             "(?i)\\b(?:(?:failures?|errors?|failed)[:=] ?0|(?:0|no) (?:failures?|errors?|failed))\\b");
 
     private static final Pattern DIGITS = Pattern.compile("\\d+");
+
+    /** What differs between errors of the same kind: names in quotes, files, numbers. */
+    private static final Pattern DETAILS = Pattern.compile(
+            "'[^']*'|\"[^\"]*\"|(?<!\\S)[^\\s\\d/.]*+[\\d/.]\\S*|\\s+");
 
     private final int maxLines;
     private final boolean aroundErrors;
@@ -80,7 +87,7 @@ final class LogExcerpt {
     private int count;
 
     /** Consecutive lines of the log. */
-    private record Part(int first, List<String> lines) {
+    private record Part(int first, List<String> lines, String kind) {
     }
 
     /**
@@ -127,7 +134,7 @@ final class LogExcerpt {
     private void remember(Map<String, Part> errors, String text, String line) {
         List<String> lines = new ArrayList<>(LINES_BEFORE + 1 + LINES_AFTER);
         tail.stream().skip(Math.max(0, tail.size() - LINES_BEFORE)).forEach(lines::add);
-        Part part = new Part(count - lines.size(), lines);
+        Part part = new Part(count - lines.size(), lines, DETAILS.matcher(text).replaceAll(""));
         lines.add(line);
         open.add(part);
         String key = DIGITS.matcher(text).replaceAll("0");
@@ -186,12 +193,29 @@ final class LogExcerpt {
         return lines;
     }
 
-    /** Takes errors as long as they fit: the last, the first, the one before the last, and so on. */
-    private static int takeErrors(Map<String, Part> errors, TreeMap<Integer, String> taken, int budget) {
+    /**
+     * The order to take errors in: the last, the first, the one before the last, and so on. One of each kind comes
+     * before a second one, so that a hundred lint errors do not hide the one test that failed.
+     */
+    private static List<Part> inOrder(Map<String, Part> errors) {
         Deque<Part> parts = new ArrayDeque<>(errors.values());
-        int left = budget;
+        Map<String, Part> ofEachKind = new LinkedHashMap<>();
+        List<Part> others = new ArrayList<>();
         for (boolean last = true; !parts.isEmpty(); last = !last) {
             Part part = last ? parts.removeLast() : parts.removeFirst();
+            if (ofEachKind.putIfAbsent(part.kind(), part) != null) {
+                others.add(part);
+            }
+        }
+        List<Part> ordered = new ArrayList<>(ofEachKind.values());
+        ordered.addAll(others);
+        return ordered;
+    }
+
+    /** Takes errors as long as they fit. */
+    private static int takeErrors(Map<String, Part> errors, TreeMap<Integer, String> taken, int budget) {
+        int left = budget;
+        for (Part part : inOrder(errors)) {
             int missing = 0;
             for (int i = 0; i < part.lines().size(); i++) {
                 if (!taken.containsKey(part.first() + i)) {
