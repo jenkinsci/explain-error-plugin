@@ -1,5 +1,6 @@
 package io.jenkins.plugins.explain_error.provider;
 
+import dev.langchain4j.exception.ModelNotFoundException;
 import dev.langchain4j.http.client.HttpClientBuilder;
 import dev.langchain4j.http.client.jdk.JdkHttpClientBuilder;
 import java.io.IOException;
@@ -17,6 +18,7 @@ import java.util.List;
 import java.util.logging.Logger;
 
 import org.apache.commons.lang3.StringUtils;
+import org.apache.commons.lang3.exception.ExceptionUtils;
 import org.kohsuke.stapler.QueryParameter;
 import org.kohsuke.stapler.verb.POST;
 
@@ -37,6 +39,7 @@ import hudson.util.FormValidation;
 import hudson.util.Secret;
 import io.jenkins.plugins.explain_error.ExplanationException;
 import io.jenkins.plugins.explain_error.JenkinsLogAnalysis;
+import io.jenkins.plugins.explain_error.ProviderFailure;
 import jenkins.model.Jenkins;
 import org.springframework.security.core.Authentication;
 
@@ -461,6 +464,16 @@ public abstract class BaseAIProvider extends AbstractDescribableImpl<BaseAIProvi
         return Util.fixEmptyAndTrim(url);
     }
 
+    /**
+     * What else to check when the endpoint answers a "Test Configuration" with HTTP 404.
+     *
+     * @return the hint, or {@code null} when there is nothing to add
+     */
+    @CheckForNull
+    protected String getNotFoundHint() {
+        return null;
+    }
+
     protected final HttpClientBuilder newLangChainHttpClientBuilder() {
         return new ProxyAwareHttpClientBuilder(
                 new JdkHttpClientBuilder().httpClientBuilder(newJenkinsHttpClientBuilder()),
@@ -524,7 +537,7 @@ public abstract class BaseAIProvider extends AbstractDescribableImpl<BaseAIProvi
 
         /**
          * Builds the failure response for a "Test Configuration" call:
-         * the provider error plus a layer-by-layer connection diagnostics
+         * what to check first, the provider error and a layer-by-layer connection diagnostics
          * report (proxy decision, DNS, TCP, HTTP probe, error cause chain)
          * so admins can see where the connection breaks.
          *
@@ -535,7 +548,11 @@ public abstract class BaseAIProvider extends AbstractDescribableImpl<BaseAIProvi
         protected final FormValidation testConfigurationFailed(BaseAIProvider provider, Exception failure) {
             String report = ConnectionDiagnostics.run(provider.getEffectiveEndpointForDiagnostics(), failure);
             String message = Util.fixEmptyAndTrim(failure.getMessage());
+            String reason = ProviderFailure.describe(failure);
+            String hint = ExceptionUtils.indexOfType(failure, ModelNotFoundException.class) >= 0
+                    ? provider.getNotFoundHint() : null;
             return FormValidation.errorWithMarkup("<b>Configuration test failed:</b> "
+                    + (reason != null ? Util.escape(reason + (hint != null ? " " + hint : "")) + "<br>" : "")
                     + Util.escape(message != null ? message : failure.getClass().getSimpleName())
                     + "<pre style=\"white-space:pre-wrap;margin-top:6px;user-select:all\">"
                     + Util.escape(report) + "</pre>");

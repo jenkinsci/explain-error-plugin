@@ -244,11 +244,11 @@ final class ConnectionDiagnostics {
             HttpRequest builtRequest = request.build();
             HttpResponse<String> response = callWithHardTimeout("http",
                     () -> client.send(builtRequest, HttpResponse.BodyHandlers.ofString()));
-            out.append("HTTP probe: GET ").append(uri).append(" -> HTTP ").append(response.statusCode())
+            int status = response.statusCode();
+            out.append("HTTP probe (sends no API key): GET ").append(uri).append(" -> HTTP ").append(status)
                     .append(" (").append(elapsedMs(start)).append(" ms)");
-            if (response.statusCode() == HttpURLConnection.HTTP_UNAUTHORIZED
-                    || response.statusCode() == HttpURLConnection.HTTP_FORBIDDEN) {
-                out.append(" — endpoint reachable; check the API key / authentication settings");
+            if (status >= 400 && status < 500 && status != HttpURLConnection.HTTP_PROXY_AUTH) {
+                out.append(" — endpoint reachable; an error is expected here, as no API key was sent");
             }
             out.append('\n');
             String excerpt = summarize(response.body());
