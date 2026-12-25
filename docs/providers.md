@@ -91,7 +91,7 @@ unclassified:
 - **Models**: any Azure OpenAI deployment that supports Chat Completions (`/chat/completions`) or the Responses API
   (`/openai/v1/responses`)
 - **Key**: the ID of a Secret text credential holding the Azure OpenAI API key, or of an Azure credential to connect
-  [without an API key](#azure-openai-without-an-api-key)
+  [without an API key](#azure-openai-without-an-api-key) *(experimental)*
 - **Endpoint**: the resource endpoint, such as `https://my-resource.openai.azure.com`
 - **API Type**: `Chat Completions API` (default) or `Responses API`, for newer models such as gpt-5.x that do not
   support Chat Completions
@@ -117,6 +117,10 @@ unclassified:
 ```
 
 ### Azure OpenAI without an API key
+
+> ⚠️ **Experimental.** This has not been tested on a real Azure setup yet. If you try it, please
+> [open an issue](https://github.com/jenkinsci/explain-error-plugin/issues) and tell us how it went, also when it
+> worked.
 
 When Jenkins runs in Azure, it can use the managed identity of its host, so there is no key to store or rotate:
 
