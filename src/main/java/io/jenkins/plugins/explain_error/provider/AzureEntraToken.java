@@ -9,8 +9,10 @@ import edu.umd.cs.findbugs.annotations.CheckForNull;
 import edu.umd.cs.findbugs.annotations.NonNull;
 import hudson.model.Item;
 import io.jenkins.plugins.explain_error.ExplanationException;
+import java.net.URI;
 import java.time.Duration;
 import java.util.List;
+import java.util.Locale;
 import org.springframework.security.core.Authentication;
 
 /**
@@ -24,6 +26,10 @@ final class AzureEntraToken {
     private static final String US_GOVERNMENT_SCOPE = "https://cognitiveservices.azure.us/.default";
     private static final String US_GOVERNMENT = "Azure US Government";
     private static final Duration TIMEOUT = Duration.ofSeconds(30);
+    // Only domains where Microsoft runs the server. On *.azure-api.net, for example, anyone can.
+    private static final List<String> AZURE_DOMAINS = List.of(
+            ".openai.azure.com", ".cognitiveservices.azure.com", ".services.ai.azure.com",
+            ".openai.azure.us", ".cognitiveservices.azure.us", ".services.ai.azure.us");
 
     private AzureEntraToken() {
     }
@@ -35,8 +41,20 @@ final class AzureEntraToken {
                 id, AzureBaseCredentials.class, item, authentication, List.of());
     }
 
+    /** Whether a token may be sent there: whoever configures a folder chooses its endpoint. */
+    static boolean isAzureEndpoint(@NonNull URI endpoint) {
+        String host = endpoint.getHost();
+        return "https".equalsIgnoreCase(endpoint.getScheme()) && host != null
+                && AZURE_DOMAINS.stream().anyMatch(host.toLowerCase(Locale.ROOT)::endsWith);
+    }
+
     @NonNull
-    static String request(@NonNull StandardCredentials credentials) throws ExplanationException {
+    static String request(@NonNull StandardCredentials credentials, @NonNull URI endpoint)
+            throws ExplanationException {
+        if (!isAzureEndpoint(endpoint)) {
+            throw new ExplanationException("error", "The credentials " + credentials.getId() + " can only be used with "
+                    + "the https endpoint of an Azure resource, such as https://my-resource.openai.azure.com");
+        }
         AzureBaseCredentials identity = (AzureBaseCredentials) credentials;
         boolean usGovernment = US_GOVERNMENT.equalsIgnoreCase(identity.getAzureEnvironmentName());
         TokenRequestContext request = new TokenRequestContext().addScopes(usGovernment ? US_GOVERNMENT_SCOPE : SCOPE);

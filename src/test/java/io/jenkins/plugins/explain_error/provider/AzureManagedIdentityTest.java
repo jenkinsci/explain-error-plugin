@@ -24,6 +24,7 @@ import io.jenkins.plugins.explain_error.ExplanationException;
 import io.jenkins.plugins.explain_error.provider.AzureOpenAIProvider.ApiType;
 import java.net.InetAddress;
 import java.net.InetSocketAddress;
+import java.net.URI;
 import java.nio.charset.StandardCharsets;
 import java.time.OffsetDateTime;
 import java.util.ArrayList;
@@ -50,6 +51,7 @@ class AzureManagedIdentityTest {
     private final List<String> requestedScopes = new ArrayList<>();
     private final List<Headers> requests = new ArrayList<>();
     private HttpServer server;
+    private MockedStatic<AzureEntraToken> localServerIsAzure;
 
     @BeforeEach
     void startServer() throws Exception {
@@ -63,10 +65,15 @@ class AzureManagedIdentityTest {
             exchange.close();
         });
         server.start();
+        localServerIsAzure = mockStatic(AzureEntraToken.class, call ->
+                call.getMethod().getName().equals("isAzureEndpoint")
+                        && call.<URI>getArgument(0).toString().startsWith(endpoint() + "/")
+                        ? true : call.callRealMethod());
     }
 
     @AfterEach
     void stopServer() {
+        localServerIsAzure.close();
         server.stop(0);
     }
 
@@ -113,6 +120,38 @@ class AzureManagedIdentityTest {
             assertEquals(FormValidation.Kind.OK, result.kind, result.renderHtml());
         }
         assertEquals("Bearer principal-token", requests.get(0).getFirst("Authorization"));
+    }
+
+    @Test
+    void sendsNoTokenToAServerOutsideAzure(JenkinsRule jenkins) throws Exception {
+        addManagedIdentity("jenkins-identity", "Azure");
+        Item job = jenkins.createFreeStyleProject();
+        AzureOpenAIProvider provider = new AzureOpenAIProvider(
+                "https://attacker.example", "dep", "2025-01-01-preview", "jenkins-identity", null);
+
+        try (var azure = azureIssues("entra-token")) {
+            ExplanationException e = assertThrows(ExplanationException.class, () ->
+                    provider.analyzeError("ERROR: boom", null, null, null, job, null, null));
+            assertTrue(e.getMessage().contains("can only be used with the https endpoint of an Azure resource"),
+                    e.getMessage());
+        }
+        assertEquals(List.of(), requestedScopes);
+    }
+
+    @Test
+    void knowsTheEndpointsOfAzure(JenkinsRule jenkins) {
+        for (String endpoint : List.of("https://my-resource.openai.azure.com", "https://My-Resource.OpenAI.Azure.com/",
+                "https://my-resource.cognitiveservices.azure.com", "https://my-resource.services.ai.azure.com",
+                "https://my-resource.openai.azure.us")) {
+            assertTrue(AzureEntraToken.isAzureEndpoint(URI.create(endpoint)), endpoint);
+        }
+        for (String endpoint : List.of("http://my-resource.openai.azure.com", "https://attacker.example",
+                "https://my-resource.openai.azure.com.attacker.example", "https://attacker-openai.azure.com",
+                "https://my-resource.openai.azure.com@attacker.example", "https://attacker.example/.openai.azure.com",
+                "https://attacker.example#.openai.azure.com", "https://attacker.azure-api.net",
+                "my-resource.openai.azure.com")) {
+            assertFalse(AzureEntraToken.isAzureEndpoint(URI.create(endpoint)), endpoint);
+        }
     }
 
     @Test

@@ -131,6 +131,9 @@ The resource needs a [custom subdomain](https://learn.microsoft.com/en-us/azure/
 such as `https://my-resource.openai.azure.com`; regional endpoints do not accept these tokens. If Jenkins uses a proxy,
 add `169.254.169.254`, where Azure hands out the tokens, to **No Proxy Host**.
 
+Tokens are only sent over `https` to `*.openai.azure.com`, `*.cognitiveservices.azure.com` and
+`*.services.ai.azure.com`, or the same domains under `azure.us`. A gateway or a domain of your own needs an API key.
+
 An **Azure Service Principal** credential works the same way, also when Jenkins runs outside Azure.
 
 ```yaml

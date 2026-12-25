@@ -243,7 +243,8 @@ public class AzureOpenAIProvider extends BaseAIProvider {
             throw new ExplanationException("error", "Azure OpenAI credentials not found for ID: " + getCredentialsId());
         }
 
-        HttpRequest.Builder builder = HttpRequest.newBuilder(buildUri())
+        URI uri = buildUri();
+        HttpRequest.Builder builder = HttpRequest.newBuilder(uri)
                 .timeout(Duration.ofSeconds(DEFAULT_TIMEOUT_SECONDS))
                 .header("Accept", "application/json")
                 .header("Content-Type", "application/json")
@@ -251,7 +252,7 @@ public class AzureOpenAIProvider extends BaseAIProvider {
         if (credentials instanceof StringCredentials apiKey) {
             builder.header("api-key", apiKey.getSecret().getPlainText());
         } else {
-            builder.header("Authorization", "Bearer " + AzureEntraToken.request(credentials));
+            builder.header("Authorization", "Bearer " + AzureEntraToken.request(credentials, uri));
         }
         HttpRequest request = builder.build();
 
