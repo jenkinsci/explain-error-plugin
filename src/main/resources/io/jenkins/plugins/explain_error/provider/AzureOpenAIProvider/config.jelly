@@ -16,7 +16,7 @@
   </f:entry>
 
   <f:entry title="Credentials ID" field="credentialsId"
-           description="Jenkins StringCredentials ID containing the Azure OpenAI API key.">
+           description="ID of a Secret text credential with the Azure OpenAI API key, or of an Azure Managed Identity credential (Azure Credentials plugin).">
     <f:textbox clazz="required"/>
   </f:entry>
 
