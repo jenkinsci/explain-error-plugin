@@ -18,27 +18,33 @@
   <circle cx="1160" cy="548" r="160" fill="#0EA5E9" fill-opacity="0.10"/>
   <circle cx="1200" cy="96" r="72" fill="#EF4444" fill-opacity="0.06"/>
 
-  <g filter="url(#shadow)">
-    <rect x="716" y="96" width="438" height="448" rx="30" fill="white" stroke="#CBD5E1"/>
+  <!-- Shadow on its own shape, so the card text is never rasterized by the filter -->
+  <rect x="716" y="96" width="438" height="448" rx="24" fill="white" filter="url(#shadow)"/>
+  <rect x="716.5" y="96.5" width="437" height="447" rx="23.5" fill="white" stroke="#E2E8F0"/>
 
-    <rect x="748" y="136" width="374" height="56" rx="16" fill="#F8FAFC" stroke="#E2E8F0"/>
-    <text x="782" y="171" fill="#0F172A" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700">AI Error Explanation</text>
-
-    <rect x="748" y="220" width="374" height="120" rx="16" fill="#0F172A"/>
-    <text x="776" y="254" fill="#94A3B8" font-family="Menlo, Consolas, monospace" font-size="17">$ mvn -B deploy</text>
-    <text x="776" y="284" fill="#F87171" font-family="Menlo, Consolas, monospace" font-size="17" font-weight="700">ERROR: NullPointerException</text>
-    <text x="776" y="314" fill="#FCA5A5" font-family="Menlo, Consolas, monospace" font-size="17">Finished: FAILURE</text>
-
-    <text x="780" y="384" fill="#0F172A" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700">Root cause</text>
-    <text x="780" y="412" fill="#475569" font-family="Arial, Helvetica, sans-serif" font-size="16">The deploy step lacks a credential binding.</text>
-
-    <circle cx="791" cy="437" r="11" fill="#10B981"/>
-    <path d="M786 437L790 441L797 433" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-    <text x="812" y="443" fill="#0F172A" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="600">Fix: wrap Deploy in withCredentials</text>
-
-    <path d="M780 472H1090" stroke="#CBD5E1" stroke-width="2"/>
-    <text x="780" y="500" fill="#64748B" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="600">OpenAI &#183; Claude &#183; Gemini &#183; Ollama + more</text>
+  <g transform="translate(748 129)" stroke="#4F46E5" stroke-width="1.8" stroke-linejoin="round" fill="none">
+    <path d="M10 1.5L11.9 7.6L18 9.5L11.9 11.4L10 17.5L8.1 11.4L2 9.5L8.1 7.6Z" fill="#4F46E5" fill-opacity="0.12"/>
+    <path d="M19 15L19.9 17.6L22.5 18.5L19.9 19.4L19 22L18.1 19.4L15.5 18.5L18.1 17.6Z"/>
   </g>
+  <text x="782" y="150" fill="#0F172A" font-family="-apple-system, BlinkMacSystemFont, &apos;Segoe UI&apos;, Helvetica, Arial, sans-serif" font-size="20" font-weight="600">AI Error Explanation</text>
+  <path d="M716 180H1154" stroke="#EEF2F6"/>
+
+  <rect x="748" y="204" width="374" height="124" rx="12" fill="#0F172A"/>
+  <circle cx="768" cy="224" r="4.5" fill="#334155"/><circle cx="784" cy="224" r="4.5" fill="#334155"/><circle cx="800" cy="224" r="4.5" fill="#334155"/>
+  <text x="768" y="258" fill="#94A3B8" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="16">$ mvn -B deploy</text>
+  <text x="768" y="284" fill="#F87171" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="16" font-weight="600">[ERROR] 401 Unauthorized</text>
+  <text x="768" y="310" fill="#FCA5A5" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="16">Finished: FAILURE</text>
+
+  <text x="748" y="370" fill="#64748B" font-family="-apple-system, BlinkMacSystemFont, &apos;Segoe UI&apos;, Helvetica, Arial, sans-serif" font-size="13" font-weight="600" letter-spacing="0.8">ROOT CAUSE</text>
+  <text x="748" y="396" fill="#0F172A" font-family="-apple-system, BlinkMacSystemFont, &apos;Segoe UI&apos;, Helvetica, Arial, sans-serif" font-size="17">The deploy step has no credential binding.</text>
+
+  <rect x="748" y="414" width="374" height="44" rx="10" fill="#ECFDF5"/>
+  <circle cx="770" cy="436" r="9" fill="#10B981"/>
+  <path d="M766 436L769 439L774.5 433" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="788" y="441.5" fill="#065F46" font-family="-apple-system, BlinkMacSystemFont, &apos;Segoe UI&apos;, Helvetica, Arial, sans-serif" font-size="15.5" font-weight="600">Fix: wrap the deploy in <tspan font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="14.5">withCredentials</tspan></text>
+
+  <path d="M748 486H1122" stroke="#EEF2F6"/>
+  <text x="748" y="514" fill="#64748B" font-family="-apple-system, BlinkMacSystemFont, &apos;Segoe UI&apos;, Helvetica, Arial, sans-serif" font-size="15" font-weight="500">OpenAI &#183; Claude &#183; Gemini &#183; Ollama + more</text>
 
   <text x="92" y="188" fill="#0F172A" font-family="Arial, Helvetica, sans-serif" font-size="76" font-weight="700">Explain Error</text>
   <text x="92" y="248" fill="#4F46E5" font-family="Arial, Helvetica, sans-serif" font-size="28" font-weight="700">Explain failed Jenkins builds with AI</text>
