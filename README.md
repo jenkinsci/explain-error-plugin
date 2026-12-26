@@ -31,6 +31,8 @@ through a long console to find the one line that matters.
   patterns of your own and a preview of what is sent. See [Security and Privacy](docs/security-and-privacy.md)
 - **Folder settings**, so each team can use its own provider, language and instructions
 - **Request quotas and usage metrics** to keep provider costs in check
+- **Azure OpenAI without an API key** *(experimental)*: Jenkins can sign in with an Azure managed identity. See
+  [AI Providers](docs/providers.md#azure-openai-without-an-api-key-experimental)
 - **AI auto-fix** *(experimental)*: opens a pull request on GitHub, GitLab or Bitbucket with a proposed fix
 
 ## Getting started

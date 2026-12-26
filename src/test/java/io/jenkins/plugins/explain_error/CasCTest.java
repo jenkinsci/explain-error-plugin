@@ -82,6 +82,16 @@ public class CasCTest {
     }
 
     @Test
+    @ConfiguredWithCode("casc_azure_openai_managed_identity.yaml")
+    void loadAzureOpenAiProviderConfigWithManagedIdentity(JenkinsConfiguredWithCodeRule jcwcRule) {
+        AzureOpenAIProvider azure =
+                assertInstanceOf(AzureOpenAIProvider.class, GlobalConfigurationImpl.get().getAiProvider());
+
+        assertEquals("jenkins-identity", azure.getCredentialsId());
+        assertFalse(azure.isNotValid(null));
+    }
+
+    @Test
     @ConfiguredWithCode("casc_bedrock.yaml")
     void loadBedrockProviderConfig(JenkinsConfiguredWithCodeRule jcwcRule) {
         GlobalConfigurationImpl config = GlobalConfigurationImpl.get();

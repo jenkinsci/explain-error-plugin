@@ -12,7 +12,7 @@ inside the provider block; see [Configuration](configuration.md#configuration-as
 |---|---|---|---|
 | [Anthropic (Claude)](#anthropic-claude) | `anthropic` | API key or Credentials ID | Optional |
 | [AWS Bedrock](#aws-bedrock) | `bedrock` | AWS credential chain | Optional (VPC endpoint) |
-| [Azure OpenAI](#azure-openai) | `azureOpenai` | Credentials ID | Required |
+| [Azure OpenAI](#azure-openai) | `azureOpenai` | Credentials ID (API key or managed identity) | Required |
 | [Custom Okta AI](#custom-okta-ai) | `customOkta` | Okta client credentials | Required |
 | [DeepSeek](#deepseek) | `deepseek` | API key | Optional |
 | [Google Gemini](#google-gemini) | `gemini` | API key | Optional |
@@ -90,7 +90,8 @@ unclassified:
 
 - **Models**: any Azure OpenAI deployment that supports Chat Completions (`/chat/completions`) or the Responses API
   (`/openai/v1/responses`)
-- **Key**: the ID of a Secret text credential holding the Azure OpenAI API key
+- **Key**: the ID of a Secret text credential holding the Azure OpenAI API key, or of an Azure credential to connect
+  [without an API key](#azure-openai-without-an-api-key-experimental)
 - **Endpoint**: the resource endpoint, such as `https://my-resource.openai.azure.com`
 - **API Type**: `Chat Completions API` (default) or `Responses API`, for newer models such as gpt-5.x that do not
   support Chat Completions
@@ -112,6 +113,47 @@ unclassified:
         # apiType: "RESPONSES"         # Responses API for newer models; defaults to Chat Completions
         # reasoningEffort: "low"       # Optional, Responses API only; empty sends no reasoning.effort
         # verbosity: "low"             # Optional, Responses API only; empty sends no text.verbosity
+    enableExplanation: true
+```
+
+### Azure OpenAI without an API key *(experimental)*
+
+When Jenkins runs in Azure, it can use the managed identity of its host, so there is no key to store or rotate:
+
+1. Install the [Azure Credentials](https://plugins.jenkins.io/azure-credentials/) plugin.
+2. Give the managed identity the `Cognitive Services OpenAI User` role on the Azure OpenAI resource. A new role can take
+   a few minutes to work.
+3. Add an **Azure Managed Identity** credential in Jenkins. A user-assigned identity needs its client ID. For Azure
+   Government, select that environment.
+4. Enter the ID of that credential as the **Credentials ID** of the Azure OpenAI provider.
+
+The resource needs a [custom subdomain](https://learn.microsoft.com/en-us/azure/ai-services/cognitive-services-custom-subdomains),
+such as `https://my-resource.openai.azure.com`; regional endpoints do not accept these tokens. If Jenkins uses a proxy,
+add `169.254.169.254`, where Azure hands out the tokens, to **No Proxy Host**.
+
+Tokens are only sent over `https` to `*.openai.azure.com`, `*.cognitiveservices.azure.com` and
+`*.services.ai.azure.com`, or the same domains under `azure.us`. A gateway or a domain of your own needs an API key.
+
+An **Azure Service Principal** credential works the same way, also when Jenkins runs outside Azure.
+
+```yaml
+credentials:
+  system:
+    domainCredentials:
+      - credentials:
+          - azureImds:
+              id: "jenkins-identity"
+              scope: GLOBAL
+              azureEnvName: "Azure"
+              # clientId: "00000000-0000-0000-0000-000000000000" # For a user-assigned identity
+unclassified:
+  explainError:
+    aiProvider:
+      azureOpenai:
+        endpoint: "https://my-resource.openai.azure.com"
+        deployment: "gpt-5.1"
+        apiVersion: "2025-01-01-preview"
+        credentialsId: "jenkins-identity"
     enableExplanation: true
 ```
 

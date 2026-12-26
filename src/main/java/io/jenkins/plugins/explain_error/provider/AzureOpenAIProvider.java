@@ -1,6 +1,7 @@
 package io.jenkins.plugins.explain_error.provider;
 
 import com.cloudbees.plugins.credentials.CredentialsProvider;
+import com.cloudbees.plugins.credentials.common.StandardCredentials;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.node.ArrayNode;
@@ -40,7 +41,8 @@ import org.kohsuke.stapler.verb.POST;
 import org.springframework.security.core.Authentication;
 
 /**
- * Azure OpenAI provider backed by Jenkins StringCredentials.
+ * Azure OpenAI provider backed by an API key in Jenkins StringCredentials, or by an identity of the Azure Credentials
+ * plugin.
  */
 public class AzureOpenAIProvider extends BaseAIProvider {
 
@@ -162,7 +164,7 @@ public class AzureOpenAIProvider extends BaseAIProvider {
         String deployment = Util.fixEmptyAndTrim(getDeployment());
         String configuredApiVersion = Util.fixEmptyAndTrim(getApiVersion());
         String configuredCredentialsId = Util.fixEmptyAndTrim(getCredentialsId());
-        StringCredentials credentials = null;
+        StandardCredentials credentials = null;
         if (endpoint != null && deployment != null && configuredApiVersion != null && configuredCredentialsId != null) {
             credentials = resolveCredentials(item, authentication);
         }
@@ -236,18 +238,23 @@ public class AzureOpenAIProvider extends BaseAIProvider {
     private String requestRawContent(HttpClient client, String requestBody,
                                      @CheckForNull Item item, @CheckForNull Authentication authentication)
             throws IOException, InterruptedException, ExplanationException {
-        StringCredentials credentials = resolveCredentials(item, authentication);
+        StandardCredentials credentials = resolveCredentials(item, authentication);
         if (credentials == null) {
             throw new ExplanationException("error", "Azure OpenAI credentials not found for ID: " + getCredentialsId());
         }
 
-        HttpRequest request = HttpRequest.newBuilder(buildUri())
+        URI uri = buildUri();
+        HttpRequest.Builder builder = HttpRequest.newBuilder(uri)
                 .timeout(Duration.ofSeconds(DEFAULT_TIMEOUT_SECONDS))
                 .header("Accept", "application/json")
                 .header("Content-Type", "application/json")
-                .header("api-key", credentials.getSecret().getPlainText())
-                .POST(HttpRequest.BodyPublishers.ofString(requestBody))
-                .build();
+                .POST(HttpRequest.BodyPublishers.ofString(requestBody));
+        if (credentials instanceof StringCredentials apiKey) {
+            builder.header("api-key", apiKey.getSecret().getPlainText());
+        } else {
+            builder.header("Authorization", "Bearer " + AzureEntraToken.request(credentials, uri));
+        }
+        HttpRequest request = builder.build();
 
         if (LOGGER.isLoggable(Level.FINE)) {
             LOGGER.fine("Sending Azure OpenAI request to " + request.uri());
@@ -580,20 +587,28 @@ public class AzureOpenAIProvider extends BaseAIProvider {
         return values.isEmpty() ? null : values;
     }
 
-    private StringCredentials resolveCredentials(@CheckForNull Item item, @CheckForNull Authentication authentication) {
+    @CheckForNull
+    private StandardCredentials resolveCredentials(@CheckForNull Item item,
+                                                   @CheckForNull Authentication authentication) {
         String id = Util.fixEmptyAndTrim(getCredentialsId());
         if (id == null) {
             return null;
         }
-        if (Jenkins.getInstanceOrNull() == null) {
+        Jenkins jenkins = Jenkins.getInstanceOrNull();
+        if (jenkins == null) {
             return null;
         }
-        return CredentialsProvider.findCredentialByIdInItem(
+        Authentication user = authentication != null ? authentication : ACL.SYSTEM2;
+        StringCredentials apiKey = CredentialsProvider.findCredentialByIdInItem(
                 id,
                 StringCredentials.class,
                 item,
-                authentication != null ? authentication : ACL.SYSTEM2,
+                user,
                 Collections.emptyList());
+        if (apiKey != null || jenkins.getPlugin("azure-credentials") == null) {
+            return apiKey;
+        }
+        return AzureEntraToken.findCredentials(id, item, user);
     }
 
     private String abbreviate(String value) {

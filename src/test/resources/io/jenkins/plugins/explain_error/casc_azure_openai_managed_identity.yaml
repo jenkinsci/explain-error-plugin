@@ -1,0 +1,18 @@
+credentials:
+  system:
+    domainCredentials:
+      - credentials:
+          - azureImds:
+              id: "jenkins-identity"
+              scope: GLOBAL
+              azureEnvName: "Azure"
+              clientId: "00000000-0000-0000-0000-000000000000"
+unclassified:
+  explainError:
+    aiProvider:
+      azureOpenai:
+        endpoint: "https://my-resource.openai.azure.com"
+        deployment: "gpt-5.1"
+        apiVersion: "2025-01-01-preview"
+        credentialsId: "jenkins-identity"
+    enableExplanation: true
