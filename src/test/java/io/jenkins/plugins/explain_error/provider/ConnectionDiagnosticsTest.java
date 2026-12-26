@@ -58,7 +58,8 @@ class ConnectionDiagnosticsTest {
             assertTrue(report.contains("DNS: 127.0.0.1 ->"), report);
             assertTrue(report.contains("TCP connect: OK"), report);
             assertTrue(report.contains("-> HTTP 401"), report);
-            assertTrue(report.contains("check the API key / authentication settings"), report);
+            assertTrue(report.contains("HTTP probe (sends no API key)"), report);
+            assertTrue(report.contains("an error is expected here, as no API key was sent"), report);
             assertTrue(report.contains("unauthorized"), report);
         } finally {
             server.stop(0);
@@ -169,6 +170,25 @@ class ConnectionDiagnosticsTest {
         }
     }
 
+    @Test
+    void serverErrorOfTheProbeIsNotCalledExpected(JenkinsRule jenkins) throws Exception {
+        HttpServer server = HttpServer.create(new InetSocketAddress("127.0.0.1", 0), 0);
+        server.createContext("/", exchange -> {
+            exchange.sendResponseHeaders(502, -1);
+            exchange.close();
+        });
+        server.start();
+        try {
+            String report = ConnectionDiagnostics.run("http://127.0.0.1:" + server.getAddress().getPort(),
+                    new RuntimeException("boom"));
+
+            assertTrue(report.contains("-> HTTP 502"), report);
+            assertFalse(report.contains("expected here"), report);
+        } finally {
+            server.stop(0);
+        }
+    }
+
     /**
      * Starts a local server that records the {@code Proxy-Authorization} header
      * of the first request it receives and answers 200.
@@ -254,6 +274,7 @@ class ConnectionDiagnosticsTest {
         assertTrue(html.contains("Connection diagnostics"), html);
         assertTrue(html.contains("TCP connect: FAILED"), html);
         assertTrue(html.contains("Error chain:"), html);
+        assertTrue(html.contains("failed:</b> Jenkins could not reach the AI provider."), html);
     }
 
     @Test

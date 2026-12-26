@@ -177,7 +177,7 @@ the supported SCM services and the files it may change.
 |---|---|
 | No **Explain Error** button | The button appears on finished builds that did not succeed. Check that explanation is on, globally and for the job's folder, and that **Test Configuration** succeeds. On the Stages page it needs Pipeline Graph View 777 or newer. Asking for a new explanation needs the Job/Build permission |
 | Authentication or rate limit errors | The key, the provider's quota and plan, and the plugin's own [request quota](docs/usage-quota.md) |
-| **Test Configuration** fails | The connection diagnostics report under the error shows the proxy decision, DNS, TCP and HTTP probe; read it bottom-up to find the layer that fails, and include it when you report an issue |
+| **Test Configuration** fails | The first line says what to check. The connection diagnostics report under it shows the proxy decision, DNS, TCP and an HTTP probe, which sends no API key; include the report when you report an issue |
 
 For details, add a log recorder for `io.jenkins.plugins.explain_error` at level `FINE` under
 **Manage Jenkins → System Log**.

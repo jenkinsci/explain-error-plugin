@@ -134,6 +134,15 @@ public class OpenAICompatibleProvider extends ChatModelAIProvider {
     }
 
     @Override
+    protected String getNotFoundHint() {
+        boolean responses = getApiType() == ApiType.RESPONSES;
+        return "The request went to " + StringUtils.removeEnd(getUrl(), "/")
+                + (responses ? "/responses" : "/chat/completions")
+                + ". Many gateways need a URL that ends with a path such as /v1."
+                + (responses ? "" : " If yours only supports the Responses API, change API Type.");
+    }
+
+    @Override
     public boolean isNotValid(@CheckForNull TaskListener listener) {
         if (listener != null) {
             if (Util.fixEmptyAndTrim(getUrl()) == null) {

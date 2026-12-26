@@ -17,14 +17,15 @@ import org.junit.jupiter.api.Test;
 class ProviderFailureTest {
 
     private static final String REJECTED =
-            "The AI provider rejected the credentials. Check the API key in the plugin configuration.";
+            "The AI provider rejected the credentials. Check the API key in the plugin configuration, "
+                    + "and what the key is allowed to use.";
 
     @Test
     void namesTheFailuresTheExceptionIdentifies() {
         assertEquals(REJECTED, ProviderFailure.describe(new AuthenticationException("{\"code\": \"invalid_key\"}")));
         assertEquals("The AI provider is limiting requests, or its quota is used up. Try again later.",
                 ProviderFailure.describe(new RateLimitException("429")));
-        assertEquals("The AI provider does not know the configured model. Check the model name.",
+        assertEquals("The AI provider answered \"not found\". Check the model name and the provider URL.",
                 ProviderFailure.describe(new ModelNotFoundException("no such model")));
         assertEquals("The AI provider did not answer in time.",
                 ProviderFailure.describe(new HttpTimeoutException("request timed out")));
