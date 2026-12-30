@@ -16,9 +16,11 @@ import java.util.regex.Pattern;
 import java.util.regex.PatternSyntaxException;
 import jenkins.model.GlobalConfiguration;
 import jenkins.model.Jenkins;
+import net.sf.json.JSONObject;
 import org.jenkinsci.Symbol;
 import org.kohsuke.stapler.DataBoundSetter;
 import org.kohsuke.stapler.QueryParameter;
+import org.kohsuke.stapler.StaplerRequest2;
 import org.kohsuke.stapler.verb.POST;
 
 /**
@@ -70,6 +72,14 @@ public class GlobalConfigurationImpl extends GlobalConfiguration {
             return config;
         }
         return Jenkins.get().getDescriptorByType(GlobalConfigurationImpl.class);
+    }
+
+    @Override
+    public boolean configure(StaplerRequest2 req, JSONObject json) throws FormException {
+        boolean result = super.configure(req, json);
+        // The form sets the fields one by one and only the provider's setter saves
+        save();
+        return result;
     }
 
     public Object readResolve() {

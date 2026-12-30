@@ -170,6 +170,20 @@ class ConsoleExplainErrorActionTest {
         }
     }
     @Test
+    void aCachedAnswerStillLinksToTheFailureOutput() throws IOException {
+        try (JenkinsRule.WebClient client = rule.createWebClient()) {
+            URL url = new URL(rule.jenkins.getRootUrl() + build.getUrl() + "console-explain-error/explainConsoleError");
+            WebRequest request = new WebRequest(url, HttpMethod.POST);
+            JSONObject first = JSONObject.fromObject(client.getPage(request).getWebResponse().getContentAsString());
+            JSONObject cached = JSONObject.fromObject(client.getPage(request).getWebResponse().getContentAsString());
+
+            assertEquals(1, provider.getCallCount());
+            assertTrue(first.getString("url").endsWith(build.getUrl() + "console"), first.toString());
+            assertEquals(first.getString("url"), cached.optString("url"));
+        }
+    }
+
+    @Test
     void testExplainConsoleErrorSecondCallForceNew() throws IOException {
         try (JenkinsRule.WebClient client = rule.createWebClient()) {
             URL url = new URL(rule.jenkins.getRootUrl() + build.getUrl() + "console-explain-error/explainConsoleError");
