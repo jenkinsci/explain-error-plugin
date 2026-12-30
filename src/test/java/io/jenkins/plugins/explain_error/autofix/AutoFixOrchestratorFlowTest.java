@@ -543,6 +543,67 @@ class AutoFixOrchestratorFlowTest {
     }
 
     @Test
+    void answerAfterTheTimeout_createsNoBranchOrPullRequest() throws Exception {
+        CountDownLatch release = new CountDownLatch(1);
+        when(fixAssistant.suggestFix(anyString())).thenAnswer(invocation -> {
+            release.await(30, TimeUnit.SECONDS);
+            return suggestion(fileChange("pom.xml", "modify", POM_DIFF, "Bump version"));
+        });
+        stubRepository(true);
+        stubBranchCreation();
+        stubFileContent("pom.xml", POM);
+        stubCommitAndPullRequest();
+
+        AutoFixResult result = attempt(withToken("scm-token"), List.of("pom.xml"), 1, null);
+        release.countDown();
+
+        assertEquals(AutoFixStatus.TIMED_OUT, result.getStatus());
+        awaitLog(AutoFixOrchestrator.STOPPED);
+        assertEquals(0, server.getAllServeEvents().size(), "nothing is created once the build stopped waiting");
+    }
+
+    @Test
+    void timeoutAfterBranchCreation_deletesTheBranchOnceAndOpensNoPullRequest() throws Exception {
+        aiSuggests(fileChange("pom.xml", "modify", POM_DIFF, "Bump version"));
+        stubRepository(true);
+        stubBranchCreation();
+        // Reading the file outlasts the timeout, then answers
+        server.stubFor(get(urlEqualTo(REPO_API + "/contents/pom.xml?ref=main"))
+                .willReturn(okJson(contentJson(POM)).withFixedDelay(3_000)));
+        stubCommitAndPullRequest();
+        stubBranchDeletion(204);
+
+        AutoFixResult result = attempt(withToken("scm-token"), List.of("pom.xml"), 1, null);
+
+        assertEquals(AutoFixStatus.TIMED_OUT, result.getStatus());
+        awaitLog(AutoFixOrchestrator.STOPPED);
+        server.verify(1, deleteRequestedFor(urlPathMatching(REPO_API + "/git/refs/heads/" + BRANCH_PATTERN)));
+        server.verify(0, postRequestedFor(urlEqualTo(REPO_API + "/pulls")));
+    }
+
+    @Test
+    void interruptedWhileWaiting_createsNoBranchOrPullRequest() throws Exception {
+        CountDownLatch release = new CountDownLatch(1);
+        when(fixAssistant.suggestFix(anyString())).thenAnswer(invocation -> {
+            release.await(30, TimeUnit.SECONDS);
+            return suggestion(fileChange("pom.xml", "modify", POM_DIFF, "Bump version"));
+        });
+        stubRepository(true);
+        stubBranchCreation();
+        stubFileContent("pom.xml", POM);
+        stubCommitAndPullRequest();
+
+        Thread.currentThread().interrupt();
+        AutoFixResult result = attempt(withToken("scm-token"), List.of("pom.xml"), 30, null);
+        Thread.interrupted();
+        release.countDown();
+
+        assertEquals("Auto-fix interrupted.", result.getMessage());
+        awaitLog(AutoFixOrchestrator.STOPPED);
+        assertEquals(0, server.getAllServeEvents().size(), "nothing is created once the build was aborted");
+    }
+
+    @Test
     void timeoutCleanupFailure_isOnlyLogged() throws Exception {
         aiSuggests(fileChange("pom.xml", "modify", POM_DIFF, "Bump version"));
         stubRepository(true);
@@ -927,6 +988,13 @@ class AutoFixOrchestratorFlowTest {
 
     private String log() {
         return log.toString(StandardCharsets.UTF_8);
+    }
+
+    private void awaitLog(String line) throws InterruptedException {
+        for (int i = 0; i < 100 && !log().contains(line); i++) {
+            Thread.sleep(100);
+        }
+        assertTrue(log().contains(line), log());
     }
 
     private static AutoFixOrchestrator withToken(String token) {

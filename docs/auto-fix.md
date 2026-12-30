@@ -420,8 +420,8 @@ failures that cannot be automatically resolved. Check the explanation for root c
 
 ### Auto-fix timed out
 
-Increase `autoFixTimeoutSeconds` (default 120 s). The branch is deleted automatically on
-timeout so no orphaned branches are left behind.
+Increase `autoFixTimeoutSeconds` (default 120 s). After a timeout the work stops: no pull request is
+opened, and a branch that was already created is deleted.
 
 ### Draft PR not appearing as draft
 
