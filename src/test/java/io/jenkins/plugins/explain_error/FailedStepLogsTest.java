@@ -151,6 +151,21 @@ class FailedStepLogsTest {
     }
 
     @Test
+    void anErrorStepAfterAShellExitCodeIsOneFailedStep(JenkinsRule jenkins) throws Exception {
+        WorkflowRun run = build(jenkins, "return-status", "node { stage('Build') {\n"
+                + " def rc = sh(returnStatus: true, script: 'echo MAKE_OUTPUT; exit 3')\n"
+                + " if (rc != 0) { error 'make failed' } } }");
+
+        PipelineLogExtractor.ExtractionResult result = new PipelineLogExtractor(run, 100).extractFailedStepLog();
+
+        String sent = String.join("\n", result.logLines());
+        String error = PipelineLogExtractor.ERROR_PREFIX + "make failed";
+        assertTrue(sent.contains("MAKE_OUTPUT"), sent);
+        assertEquals(1, sent.split(Pattern.quote(error), -1).length - 1, sent);
+        assertEquals(1, result.failedStepCount(), sent);
+    }
+
+    @Test
     void theErrorIsSentBeforeJenkinsWritesItToTheConsole(JenkinsRule jenkins) throws Exception {
         // As explainError() in post { failure }: the build is still running, and its console does not have the
         // error yet

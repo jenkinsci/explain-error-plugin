@@ -66,6 +66,26 @@ final class LogRedactor {
      */
     private static final int MAX_KEY_LENGTH = 32 * 1024;
 
+    /** The value of an option in quotes: {@code 'p@ss w0rd'}. */
+    private static final String QUOTED = "(?<quote>[\"'])" + NOT_MASKED + NOT_A_REFERENCE
+            + "(?<secret>(?:(?!\\k<quote>)[^\\r\\n]){1,200}+)\\k<quote>";
+
+    /** ... and without quotes. */
+    private static final String BARE = NOT_MASKED + NOT_A_REFERENCE + "(?<secret>[^\\s\"'-][^\\s\"']{3,}+)";
+
+    /** A command-line option named like a secret: {@code --password}, {@code --token=}, {@code -storepass}. */
+    private static final String SECRET_OPTION = "(?i)(?<![\\w-])--?(?:password|passwd|passphrase|token|secret"
+            + "|api[_-]?key|(?:src|dest)?(?:store|key)pass)(?:=|[ \\t]++)";
+
+    /** The first {@code -p} of a command that logs in; elsewhere it is a port or {@code mkdir -p}. */
+    private static final String LOGIN_OPTION = "(?<![\\w-])(?:(?:docker|podman|nerdctl|buildah|skopeo|oras|crane"
+            + "|helm[ \\t]++registry|az)[ \\t]++login|sshpass|twine[ \\t]++upload)(?![\\w-])"
+            + "(?:(?![ \\t]-p[= \\t])[^\\r\\n|;&]){0,300}+[ \\t]-p(?:=|[ \\t]++)";
+
+    /** The {@code -p} of the MySQL clients, which takes the password without a space. */
+    private static final String MYSQL_OPTION = "(?<![\\w-])(?:mysql|mysqldump|mysqladmin|mariadb)(?![\\w-])"
+            + "(?:(?![ \\t]-p)[^\\r\\n|;&]){0,300}+[ \\t]-p";
+
     /** Secrets recognised by their shape alone. */
     private static final List<Pattern> TOKENS = List.of(
             // AWS access key IDs
@@ -85,6 +105,16 @@ final class LogRedactor {
                     + "[A-Za-z0-9_-]{20,}+"),
             // npm access tokens
             Pattern.compile("\\bnpm_[A-Za-z0-9]{36}\\b"),
+            // SonarQube user, project and global analysis tokens
+            Pattern.compile("\\bsq[upa]_[0-9a-f]{40}\\b"),
+            // HashiCorp Vault service tokens
+            Pattern.compile("\\bhvs\\.[A-Za-z0-9_-]{24,}+"),
+            // PyPI upload tokens
+            Pattern.compile("\\bpypi-AgE[A-Za-z0-9_-]{30,}+"),
+            // Docker Hub access tokens
+            Pattern.compile("\\bdckr_pat_[A-Za-z0-9_-]{20,}+"),
+            // Slack incoming webhooks: the path is the secret
+            Pattern.compile("\\bhooks\\.slack\\.com/services/(?<secret>[A-Za-z0-9/_-]{20,}+)"),
             // JSON Web Tokens: a header and a payload, both base64url JSON, and a signature
             Pattern.compile("\\beyJ[A-Za-z0-9_-]{8,}+\\.eyJ[A-Za-z0-9_-]{8,}+\\.[A-Za-z0-9_-]{8,}+"),
             // The credentials of an Authorization header, or of a bearer token on its own; a token has a digit
@@ -94,13 +124,12 @@ final class LogRedactor {
             // The password of a URL: https://user:password@host
             Pattern.compile("(?i)(?<![a-z0-9+.-])[a-z][a-z0-9+.-]{1,20}+://[^\\s:/@]{1,100}+:" + NOT_MASKED
                     + "(?<secret>[^\\s/@]{1,200}+)@"),
-            // A command-line option named like a secret, with its value quoted: --password 'p@ss w0rd'
-            Pattern.compile("(?i)(?<![\\w-])--?(?:password|passwd|passphrase|token|secret|api[_-]?key)"
-                    + "(?:=|[ \\t]++)(?<quote>[\"'])" + NOT_MASKED + NOT_A_REFERENCE
-                    + "(?<secret>(?:(?!\\k<quote>)[^\\r\\n]){1,200}+)\\k<quote>"),
-            // ... and without quotes: --password hunter2, --token=...
-            Pattern.compile("(?i)(?<![\\w-])--?(?:password|passwd|passphrase|token|secret|api[_-]?key)"
-                    + "(?:=|[ \\t]++)" + NOT_MASKED + NOT_A_REFERENCE + "(?<secret>[^\\s\"'-][^\\s\"']{3,}+)"));
+            Pattern.compile(SECRET_OPTION + QUOTED),
+            Pattern.compile(SECRET_OPTION + BARE),
+            Pattern.compile(LOGIN_OPTION + QUOTED),
+            Pattern.compile(LOGIN_OPTION + BARE),
+            Pattern.compile(MYSQL_OPTION + QUOTED),
+            Pattern.compile(MYSQL_OPTION + BARE));
 
     /**
      * The password of {@code -u user:password}, masked only after {@code curl} on the same line: docker and sudo
@@ -138,6 +167,9 @@ final class LogRedactor {
     /** Words that name a secret when they end a key: {@code DB_PASSWORD}, {@code clientSecret}. */
     private static final Set<String> SECRET_WORDS = Set.of("password", "passwd", "passphrase", "secret", "token",
             "apikey", "accesskey", "privatekey", "secretkey");
+
+    /** Short words for a password, which name one only after another word: {@code DB_PASS}, not {@code PWD}. */
+    private static final Set<String> SHORT_SECRET_WORDS = Set.of("pass", "pwd", "psw");
 
     /** Words that end a key written in capitals as one word: {@code PGPASSWORD}, {@code NPMTOKEN}. */
     private static final List<String> SECRET_ENDINGS = List.of("password", "passwd", "passphrase", "secret",
@@ -230,6 +262,9 @@ final class LogRedactor {
         String word = original.toLowerCase(Locale.ROOT);
         if (SECRET_WORDS.contains(word)) {
             return true;
+        }
+        if (SHORT_SECRET_WORDS.contains(word)) {
+            return last > 0;
         }
         if ("key".equals(word)) {
             return last > 0 && BEFORE_KEY.contains(words.get(last - 1).toLowerCase(Locale.ROOT));
