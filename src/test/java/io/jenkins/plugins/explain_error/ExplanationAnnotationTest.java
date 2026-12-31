@@ -71,6 +71,25 @@ class ExplanationAnnotationTest {
     }
 
     @Test
+    void theExplanationPageIsAPageOfTheBuild(JenkinsRule jenkins) throws Exception {
+        FreeStyleBuild build = jenkins.buildAndAssertSuccess(jenkins.createFreeStyleProject());
+        ErrorExplanationAction action = new ErrorExplanationAction("plain text", "", "line 1", "Ollama");
+        action.setStructuredData(new JenkinsLogAnalysis("summary", null, null, null, "Lock file is out of sync"));
+        build.addAction(action);
+        build.save();
+
+        HtmlPage page = jenkins.createWebClient().withJavaScriptEnabled(false).getPage(build, "error-explanation");
+
+        DomNode bar = page.querySelector(".app-build-bar");
+        assertNotNull(bar, "the page should have the bar of the build, with its tabs");
+        assertEquals(build.getDisplayName(), bar.querySelector("h1").getTextContent().trim());
+        assertNull(page.querySelector("#side-panel .task"), "the side panel of the classic build page");
+        assertEquals("Lock file is out of sync (Ollama)",
+                page.querySelector(".app-build-content .jenkins-app-bar h1").getTextContent().trim());
+        assertNotNull(page.getElementById("explain-error-url"));
+    }
+
+    @Test
     void aReusedExplanationSaysWhichBuildItCameFrom(JenkinsRule jenkins) throws Exception {
         FreeStyleBuild build = jenkins.buildAndAssertSuccess(jenkins.createFreeStyleProject());
         ErrorExplanationAction first = new ErrorExplanationAction("free text from the model", "", "line 1", "Ollama");
