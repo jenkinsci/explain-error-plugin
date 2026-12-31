@@ -3,8 +3,11 @@
   Shown on the build's own page, which is where people land when a build fails: the conclusion
   of the explanation and a link to the rest of it.
 -->
-<j:jelly xmlns:j="jelly:core" xmlns:t="/lib/hudson">
-    <j:if test="${it.hasValidExplanation()}">
+<j:jelly xmlns:j="jelly:core" xmlns:t="/lib/hudson" xmlns:l="/lib/layout">
+    <l:userExperimentalFlag var="newBuildPage"
+                            flagClassName="jenkins.model.experimentalflags.NewBuildPageUserExperimentalFlag"/>
+    <!-- the new build page shows this in its annotations card, see ExplanationAnnotation -->
+    <j:if test="${!newBuildPage and it.hasValidExplanation()}">
         <j:set var="explanationUrl" value="${rootURL}/${it.run.url}${it.urlName}/"/>
         <t:summary icon="symbol-sparkles-outline plugin-ionicons-api">
             <link rel="stylesheet" href="${resURL}/plugin/explain-error/css/explain-error.css" type="text/css"/>

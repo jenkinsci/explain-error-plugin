@@ -4,7 +4,10 @@
   reloads when the answer is in, and the explanation's own summary takes this one's place.
 -->
 <j:jelly xmlns:j="jelly:core" xmlns:t="/lib/hudson" xmlns:l="/lib/layout">
-    <j:if test="${it.explanationPending}">
+    <l:userExperimentalFlag var="newBuildPage"
+                            flagClassName="jenkins.model.experimentalflags.NewBuildPageUserExperimentalFlag"/>
+    <!-- the new build page shows this in its annotations card, see ExplanationAnnotation -->
+    <j:if test="${!newBuildPage and it.explanationPending}">
         <t:summary icon="symbol-sparkles-outline plugin-ionicons-api">
             <div id="explain-error-pending" data-status-url="${rootURL}/${it.run.url}${it.urlName}/checkBuildStatus">
                 <l:spinner text="${%Explaining this failure…}"/>

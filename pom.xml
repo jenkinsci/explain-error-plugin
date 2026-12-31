@@ -20,8 +20,9 @@
   <properties>
     <changelist>999999-SNAPSHOT</changelist>
     <gitHubRepo>jenkinsci/explain-error-plugin</gitHubRepo>
-    <jenkins.baseline>2.528</jenkins.baseline>
-    <jenkins.version>${jenkins.baseline}.3</jenkins.version>
+    <jenkins.baseline>2.592</jenkins.baseline>
+    <!-- 2.596 for the annotations card on the new build page -->
+    <jenkins.version>2.596</jenkins.version>
     <langchain4j.version>1.24.1</langchain4j.version>
     <ban-junit4-imports.skip>false</ban-junit4-imports.skip>
     <hpi.strictBundledArtifacts>true</hpi.strictBundledArtifacts>
@@ -69,7 +70,7 @@
       <dependency>
         <groupId>io.jenkins.tools.bom</groupId>
         <artifactId>bom-${jenkins.baseline}.x</artifactId>
-        <version>6607.v3ed3d8ddfed8</version>
+        <version>7758.v8b_26978a_ec79</version>
         <type>pom</type>
         <scope>import</scope>
       </dependency>

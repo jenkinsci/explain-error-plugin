@@ -26,6 +26,8 @@ import org.springframework.security.access.AccessDeniedException;
  */
 public class ConsoleExplainErrorAction implements RunAction2 {
 
+    static final String URL_NAME = "console-explain-error";
+
     private static final Logger LOGGER = Logger.getLogger(ConsoleExplainErrorAction.class.getName());
 
     /**
@@ -72,7 +74,7 @@ public class ConsoleExplainErrorAction implements RunAction2 {
 
     @Override
     public String getUrlName() {
-        return "console-explain-error";
+        return URL_NAME;
     }
 
     /**
