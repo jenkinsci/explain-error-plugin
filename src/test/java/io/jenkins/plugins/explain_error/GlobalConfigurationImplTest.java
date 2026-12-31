@@ -18,6 +18,7 @@ import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.util.List;
 import jenkins.model.Jenkins;
+import org.htmlunit.html.HtmlForm;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.jvnet.hudson.test.JenkinsRule;
@@ -27,9 +28,11 @@ import org.jvnet.hudson.test.junit.jupiter.WithJenkins;
 class GlobalConfigurationImplTest {
 
     private GlobalConfigurationImpl config;
+    private JenkinsRule jenkins;
 
     @BeforeEach
     void setUp(JenkinsRule jenkins) {
+        this.jenkins = jenkins;
         config = GlobalConfigurationImpl.get();
 
         // Reset to clean state for each test (no auto-population)
@@ -48,6 +51,25 @@ class GlobalConfigurationImplTest {
         assertNotNull(instance1);
         assertNotNull(instance2);
         assertSame(instance1, instance2); // Should be the same singleton instance
+    }
+
+    @Test
+    void savingTheFormOnceWritesEverySettingToDisk() throws Exception {
+        try (JenkinsRule.WebClient client = jenkins.createWebClient()) {
+            HtmlForm form = client.goTo("configure").getFormByName("config");
+            form.getInputByName("_.language").setValue("Chinese");
+            form.getInputByName("_.autoExplainMaxLogLines").setValue("321");
+            form.getTextAreaByName("_.customContext").setText("see the wiki");
+            form.getInputByName("_.redactSecrets").setChecked(false);
+            jenkins.submit(form);
+        }
+
+        // What Jenkins reads after a restart
+        GlobalConfigurationImpl restarted = new GlobalConfigurationImpl();
+        assertEquals("Chinese", restarted.getLanguage());
+        assertEquals(321, restarted.getAutoExplainMaxLogLines());
+        assertEquals("see the wiki", restarted.getCustomContext());
+        assertFalse(restarted.isRedactSecrets());
     }
 
     @Test

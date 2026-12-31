@@ -106,6 +106,7 @@ public class ConsoleExplainErrorAction implements RunAction2 {
             if (!forceNew && existingAction != null && existingAction.hasValidExplanation()) {
                 recordUsage(UsageEvent.Result.CACHE_HIT, existingAction.getProviderName(),
                         existingAction.getProviderModel(), startTimeNanos, existingAction.getInputLogLineCount());
+                this.urlString = existingAction.getUrlString();
                 // Return existing explanation with a flag indicating it's cached
                 writeJsonResponse(rsp, "success", existingAction.getProviderName(),
                         createCachedResponse(existingAction.getExplanation()), existingAction.getTitle());
