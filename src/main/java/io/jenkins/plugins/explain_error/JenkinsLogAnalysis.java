@@ -1,11 +1,13 @@
 package io.jenkins.plugins.explain_error;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import dev.langchain4j.model.output.structured.Description;
 import java.util.List;
 
 public record JenkinsLogAnalysis(
     @JsonProperty(required = true)
+    @JsonDeserialize(using = LinesDeserializer.class)
     @Description("What failed and why, in one or two sentences, or that the logs do not show why")
     String errorSummary,
 
@@ -16,9 +18,11 @@ public record JenkinsLogAnalysis(
     List<String> bestPractices,
 
     @Description("The few log lines that show the failure, copied verbatim, at most ten lines")
+    @JsonDeserialize(using = LinesDeserializer.class)
     String errorSignature,
     @Description("Title for the failure, at most 70 characters: name the root cause, not the symptom,"
             + " or say that the log does not show it. No trailing period.")
+    @JsonDeserialize(using = LinesDeserializer.class)
     String title
 ) {
     /** For callers and stored data from before the title existed. */
