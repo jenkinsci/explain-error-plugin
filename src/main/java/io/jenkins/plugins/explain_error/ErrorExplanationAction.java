@@ -333,7 +333,28 @@ public class ErrorExplanationAction implements RunAction2 {
      * @param errorLogs         the failure log of the other build
      */
     ErrorExplanationAction reuseFor(int sourceBuildNumber, String urlString, String errorLogs) {
-        ErrorExplanationAction reused = new ErrorExplanationAction(explanation, urlString, errorLogs,
+        return reuseFor(sourceBuildNumber, urlString, errorLogs, null);
+    }
+
+    /**
+     * As {@link #reuseFor(int, String, String)}, with the custom context the explanation was written with,
+     * whose addresses the notice does not flag.
+     */
+    ErrorExplanationAction reuseFor(int sourceBuildNumber, String urlString, String errorLogs,
+                                    @CheckForNull String customContext) {
+        // Checked against the new build's log, which also gives the notice to an explanation saved before the check
+        JenkinsLogAnalysis analysis = errorSummary != null
+                ? new JenkinsLogAnalysis(errorSummary, resolutionSteps, bestPractices, errorSignature, title)
+                : null;
+        ExplanationReview checked = analysis != null ? ExplanationReview.of(analysis, errorLogs, customContext) : review;
+        // The text starts with the notice of the build it was written for: it gets the new build's instead
+        ExplanationLabels labels = ExplanationLabels.forLanguage(language);
+        String oldNotice = review != null ? review.toText(labels) : "";
+        String body = explanation != null && explanation.startsWith(oldNotice)
+                ? explanation.substring(oldNotice.length())
+                : explanation;
+        String text = checked != null && body != null ? checked.toText(labels) + body : body;
+        ErrorExplanationAction reused = new ErrorExplanationAction(text, urlString, errorLogs,
                 providerName, providerModel, inputLogLineCount, timestamp);
         reused.errorSummary = errorSummary;
         reused.resolutionSteps = copyOf(resolutionSteps);
@@ -342,12 +363,7 @@ public class ErrorExplanationAction implements RunAction2 {
         reused.title = title;
         reused.language = language;
         reused.failureFingerprint = failureFingerprint;
-        // Checked against the new build's log, which also gives the notice to an explanation saved before the check
-        reused.setReview(errorSummary != null
-                ? ExplanationReview.of(
-                        new JenkinsLogAnalysis(errorSummary, resolutionSteps, bestPractices, errorSignature, title),
-                        errorLogs)
-                : review);
+        reused.setReview(checked);
         reused.reusedFromBuild = reusedFromBuild > 0 ? reusedFromBuild : sourceBuildNumber;
         return reused;
     }

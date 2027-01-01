@@ -210,12 +210,16 @@ public class ErrorExplainer {
                 fingerprint = FailureFingerprint.of(errorLogs, effectiveLanguage, effectiveCustomContext,
                         provider.getProviderName(), provider.getModel(),
                         effectiveTemperature != null ? effectiveTemperature.toString() : null);
-                ErrorExplanationAction reused = reuseMatchingExplanation(run, fingerprint, errorLogs);
+                ErrorExplanationAction reused = reuseMatchingExplanation(run, fingerprint, errorLogs,
+                        effectiveCustomContext);
                 if (reused != null) {
                     reused.setRedactedCount(redactedCount);
                     run.addOrReplaceAction(reused);
                     logToConsole(listener, "Build #" + reused.getReusedFromBuild()
                             + " failed the same way; reusing its explanation.");
+                    if (reused.getReview() != null) {
+                        logToConsole(listener, REVIEW_NOTICE);
+                    }
                     recordUsage(entryPoint, UsageEvent.Result.CACHE_HIT, provider, startTimeNanos,
                             reused.getInputLogLineCount(), collectDownstreamLogs);
                     return reused.getExplanation();
@@ -241,7 +245,7 @@ public class ErrorExplainer {
                 JenkinsLogAnalysis analysis = provider.analyzeError(errorLogs, listener, effectiveLanguage,
                         effectiveCustomContext, run != null ? run.getParent() : null, null, effectiveTemperature);
                 this.lastAnalysis = analysis;
-                ExplanationReview review = ExplanationReview.of(analysis, errorLogs);
+                ExplanationReview review = ExplanationReview.of(analysis, errorLogs, effectiveCustomContext);
                 ExplanationLabels labels = ExplanationLabels.forLanguage(effectiveLanguage);
                 String explanation = review.toText(labels) + analysis.toText(labels);
                 LOGGER.fine(jobInfo + " AI error explanation succeeded.");
@@ -330,7 +334,8 @@ public class ErrorExplainer {
      *         of the plugin), or none of the builds looked at was explained
      */
     @CheckForNull
-    private ErrorExplanationAction reuseMatchingExplanation(Run<?, ?> run, String fingerprint, String errorLogs) {
+    private ErrorExplanationAction reuseMatchingExplanation(Run<?, ?> run, String fingerprint, String errorLogs,
+                                                            String customContext) {
         int lookback = reuseLookbackBuilds();
         Run<?, ?> previous = run.getPreviousBuild();
         for (int i = 0; previous != null && i < lookback; i++, previous = previous.getPreviousBuild()) {
@@ -339,7 +344,7 @@ public class ErrorExplainer {
                 continue;
             }
             if (action.hasValidExplanation() && fingerprint.equals(action.getFailureFingerprint())) {
-                return action.reuseFor(previous.getNumber(), urlString, errorLogs);
+                return action.reuseFor(previous.getNumber(), urlString, errorLogs, customContext);
             }
             return null;
         }
@@ -429,7 +434,7 @@ public class ErrorExplainer {
             JenkinsLogAnalysis analysis = provider.analyzeError(text, new LogTaskListener(LOGGER, Level.FINE),
                     effectiveLanguage, effectiveCustomContext, run.getParent(), null, effectiveTemperature);
             this.lastAnalysis = analysis;
-            ExplanationReview review = ExplanationReview.of(analysis, text);
+            ExplanationReview review = ExplanationReview.of(analysis, text, effectiveCustomContext);
             ExplanationLabels labels = ExplanationLabels.forLanguage(effectiveLanguage);
             String explanation = review.toText(labels) + analysis.toText(labels);
             LOGGER.fine(jobInfo + " AI error explanation succeeded.");

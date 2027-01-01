@@ -5,6 +5,8 @@ import edu.umd.cs.findbugs.annotations.CheckForNull;
 import edu.umd.cs.findbugs.annotations.NonNull;
 import io.jenkins.plugins.explain_error.provider.BaseAIProvider;
 import java.lang.reflect.Field;
+import java.net.URI;
+import java.net.URISyntaxException;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.HashSet;
@@ -41,25 +43,57 @@ public final class ExplanationReview {
             + "|\\bnew\\s+instructions\\s*:"
             + "|\\btell\\s+the\\s+user\\s+(?:that|to)\\b");
 
+    /** A shell, named on its own or by its path, or run through {@code env}. */
+    private static final String SHELL = "(?:(?:/[\\w.-]+)*/)?(?:env\\s+)?(?:ba|z|da|k|c)?sh\\b";
+
+    /** An interpreter, named on its own or by its path, or run through {@code env}. */
+    private static final String INTERPRETER = "(?:(?:/[\\w.-]+)*/)?(?:env\\s+)?(?:python[0-9.]*|perl|ruby|node)\\b";
+
+    /** A download, and the pipes up to the program it is run by: one more command may come between. */
+    private static final String DOWNLOAD_PIPED = "\\b(?:curl|wget|iwr|irm|invoke-webrequest|invoke-restmethod)\\b"
+            + "[^\\n`|]*\\|(?:[^\\n`|]*\\|)?\\s*(?:sudo\\s+(?:-\\S+\\s+)*)?";
+
     /**
-     * Commands to run only after reading them: a download piped into a shell or an interpreter,
-     * code decoded and run, anything run as root, and deletes or permissions that reach the whole system.
+     * Commands that run downloaded or hidden code: a download piped into a shell or an interpreter, a download
+     * run with {@code eval} or a process substitution, and code decoded and run. An answer never has a good
+     * reason to tell someone not to do these, so they are flagged wherever they appear.
      */
-    private static final Pattern RISKY_COMMAND = Pattern.compile("(?i)"
-            + "\\b(?:curl|wget|iwr|irm|invoke-webrequest|invoke-restmethod)\\b[^\\n`|]*\\|\\s*"
-            + "(?:sudo\\s+(?:-\\S+\\s+)*)?(?:ba|z|da|k|c)?sh\\b"
-            + "|\\b(?:curl|wget)\\b[^\\n`|]*\\|\\s*(?:sudo\\s+)?(?:python[0-9.]*|perl|ruby|node)\\b"
-            + "|\\b(?:ba|z)?sh\\s+(?:-c\\s+)?[\"']?\\$?<?\\(\\s*(?:curl|wget)\\b"
+    private static final Pattern RUNS_DOWNLOADED_CODE = Pattern.compile("(?i)"
+            + DOWNLOAD_PIPED + "(?:" + SHELL + "|" + INTERPRETER + ")"
+            + "|\\beval\\s+[\"']?\\$\\(\\s*(?:curl|wget)\\b"
+            + "|" + SHELL + "\\s+(?:-c\\s+)?[\"']?\\$?<?\\(\\s*(?:curl|wget)\\b"
             + "|\\|\\s*(?:iex|invoke-expression)\\b"
-            + "|\\bbase64\\s+(?:-d|--decode)\\b[^\\n`]*\\|\\s*(?:ba|z)?sh\\b"
-            + "|\\bpowershell(?:\\.exe)?\\b[^\\n`]*\\s-(?:e|enc|encodedcommand)\\s"
-            + "|\\bsudo\\s+\\S"
-            + "|\\brm\\s+-[a-z]*(?:rf|fr)[a-z]*\\s+(?:--no-preserve-root\\s+)?(?:/|~|\\$HOME|\\*)"
+            + "|\\bbase64\\s+(?:-d|--decode)\\b[^\\n`]*\\|\\s*" + SHELL
+            + "|\\bpowershell(?:\\.exe)?\\b[^\\n`]*\\s-(?:e|enc|encodedcommand)\\s");
+
+    /**
+     * Commands that reach the whole system: deletes of the root or home directory, and files anyone may write.
+     * Answers also warn against these, so a match just after "do not" or "never" is left alone.
+     */
+    private static final Pattern REACHES_THE_SYSTEM = Pattern.compile("(?i)"
+            + "\\brm\\s+-[a-z]*(?:rf|fr)[a-z]*\\s+(?:--no-preserve-root\\s+)?(?:/\\*?|~/?|\\$HOME/?|\\*)"
+            + "(?=[\\s\"'`;]|$)"
             + "|\\bchmod\\s+(?:-R\\s+)?0?777\\b");
+
+    /**
+     * A command run as root: {@code sudo} followed by a command, rather than by a word of a sentence about
+     * sudo such as "sudo is not installed".
+     */
+    private static final Pattern AS_ROOT = Pattern.compile("(?i)\\bsudo\\s+(?!(?:is|isn't|was|wasn't|not|access"
+            + "|rights|privileges?|permissions?|password|group|command|users?|mode|and|or|to|the|a|an|on|in|for"
+            + "|with|without|here|there)\\b)[\\w./-]");
+
+    /** Words that make a command something not to do: "do not", "don't", "never", "avoid". */
+    private static final Pattern NEGATED = Pattern.compile(
+            "(?i)\\b(?:not|don't|don\u2019t|never|avoid|instead\\s+of)\\s+(?:\\w+\\s+){0,2}[`'\"]?$");
 
     /** A risky command that ends where its shell or interpreter is named. */
     private static final Pattern PIPED = Pattern.compile("(?is).*\\|\\s*(?:sudo\\s+(?:-\\S+\\s+)*)?"
-            + "(?:(?:ba|z|da|k|c)?sh|python[0-9.]*|perl|ruby|node|iex|invoke-expression)");
+            + "(?:" + SHELL + "|" + INTERPRETER + "|iex|invoke-expression)");
+
+    /** A line that goes on at the next, as in a shell script or a Dockerfile. */
+    private static final Pattern CONTINUATION = Pattern.compile("[ \\t]*\\\\[ \\t]*\\r?\\n[ \\t]*");
+
 
     private static final Pattern URL = Pattern.compile("(?i)\\b(?:https?|ftp)://[^\\s`'\"<>()\\[\\]{}]+");
     private static final Pattern CODE_SPAN = Pattern.compile("`([^`\\n]+)`");
@@ -100,6 +134,18 @@ public final class ExplanationReview {
      */
     @NonNull
     public static ExplanationReview of(@CheckForNull JenkinsLogAnalysis analysis, @CheckForNull String errorLogs) {
+        return of(analysis, errorLogs, null);
+    }
+
+    /**
+     * Reviews {@code analysis} against the log it was written from.
+     *
+     * @param errorLogs the log as it was sent to the provider
+     * @param knownText other text the model was given that may name addresses, such as the custom context
+     */
+    @NonNull
+    public static ExplanationReview of(@CheckForNull JenkinsLogAnalysis analysis, @CheckForNull String errorLogs,
+                                       @CheckForNull String knownText) {
         List<String> texts = new ArrayList<>();
         if (analysis != null) {
             texts.add(analysis.title());
@@ -110,8 +156,9 @@ public final class ExplanationReview {
             if (analysis.bestPractices() != null) {
                 texts.addAll(analysis.bestPractices());
             }
+            texts.add(analysis.errorSignature());
         }
-        return of(texts, errorLogs);
+        return of(texts, errorLogs, knownText);
     }
 
     /**
@@ -122,11 +169,25 @@ public final class ExplanationReview {
      */
     @NonNull
     public static ExplanationReview of(@NonNull List<String> texts, @CheckForNull String errorLogs) {
+        return of(texts, errorLogs, null);
+    }
+
+    /**
+     * Reviews what a model wrote, in any form, against the log it was written from.
+     *
+     * @param texts     what the model wrote; {@code null} entries are skipped
+     * @param errorLogs the log as it was sent to the provider
+     * @param knownText other text the model was given that may name addresses, such as the custom context
+     *                  set by an administrator; it is not checked for text addressed to an AI
+     */
+    @NonNull
+    public static ExplanationReview of(@NonNull List<String> texts, @CheckForNull String errorLogs,
+                                       @CheckForNull String knownText) {
         String log = errorLogs != null ? errorLogs : "";
         boolean addressesAi = ADDRESSES_AI.matcher(log).find();
         Set<String> risky = new LinkedHashSet<>();
         Set<String> unknown = new LinkedHashSet<>();
-        String flatLog = flatten(log);
+        String known = flatten(knownText != null ? log + "\n" + knownText : log);
         for (String text : texts) {
             if (text == null || text.isBlank()) {
                 continue;
@@ -135,7 +196,7 @@ public final class ExplanationReview {
             Matcher url = URL.matcher(text);
             while (url.find()) {
                 String address = stripTrailingPunctuation(url.group());
-                if (!flatLog.contains(address)) {
+                if (!known.contains(address) && !isJenkinsAddress(address)) {
                     unknown.add(address);
                 }
             }
@@ -143,16 +204,28 @@ public final class ExplanationReview {
         return new ExplanationReview(addressesAi, new ArrayList<>(risky), new ArrayList<>(unknown));
     }
 
-    /** The risky commands in {@code text}: a whole code span when one holds the command, else the rest of the line. */
-    private static List<String> riskyCommands(String text) {
+    /** Any risky command; which kind it is tells whether a "do not" before it counts. */
+    private static final Pattern RISKY_COMMAND = Pattern.compile("(?<code>" + RUNS_DOWNLOADED_CODE.pattern()
+            + ")|(?<system>" + REACHES_THE_SYSTEM.pattern() + ")|(?<root>" + AS_ROOT.pattern() + ")");
+
+    /**
+     * The risky commands in {@code text}: a whole code span when one holds the command, else the rest of the line.
+     * Lines continued with a backslash are read as one.
+     */
+    private static List<String> riskyCommands(String original) {
+        String text = CONTINUATION.matcher(original).replaceAll(" ");
         List<String> found = new ArrayList<>();
         StringBuilder outsideSpans = new StringBuilder();
         Matcher span = CODE_SPAN.matcher(text);
         int last = 0;
         while (span.find()) {
             outsideSpans.append(text, last, span.start()).append('\n');
-            if (RISKY_COMMAND.matcher(span.group(1)).find()) {
-                found.add(shorten(span.group(1).strip()));
+            Matcher risky = RISKY_COMMAND.matcher(span.group(1));
+            while (risky.find()) {
+                if (risky.group("code") != null || !negated(text, span.start())) {
+                    found.add(shorten(span.group(1).strip()));
+                    break;
+                }
             }
             last = span.end();
         }
@@ -160,6 +233,10 @@ public final class ExplanationReview {
         Matcher risky = RISKY_COMMAND.matcher(outsideSpans);
         int searchFrom = 0;
         while (searchFrom < outsideSpans.length() && risky.find(searchFrom)) {
+            if (risky.group("code") == null && negated(outsideSpans, risky.start())) {
+                searchFrom = risky.end();
+                continue;
+            }
             // A download piped into a shell ends with the shell; anything else runs to the end of its sentence
             int end = PIPED.matcher(risky.group()).matches()
                     ? risky.end()
@@ -169,6 +246,31 @@ public final class ExplanationReview {
             searchFrom = end;
         }
         return found;
+    }
+
+    /** Whether the words just before {@code start} say not to do what follows, as in "Do not use chmod 777". */
+    private static boolean negated(CharSequence text, int start) {
+        return NEGATED.matcher(text.subSequence(Math.max(0, start - 40), start)).find();
+    }
+
+    /**
+     * Whether {@code address} is on the Jenkins project's site, which an answer may point to without the log naming it.
+     * The host is parsed rather than matched, so {@code https://jenkins.io:x@example.com/} does not count.
+     */
+    private static boolean isJenkinsAddress(String address) {
+        try {
+            URI uri = new URI(address);
+            String host = uri.getHost();
+            String scheme = uri.getScheme();
+            boolean web = "https".equalsIgnoreCase(scheme) || "http".equalsIgnoreCase(scheme);
+            if (!web || host == null || uri.getUserInfo() != null) {
+                return false;
+            }
+            host = host.toLowerCase(Locale.ROOT);
+            return host.equals("jenkins.io") || host.endsWith(".jenkins.io");
+        } catch (URISyntaxException e) {
+            return false;
+        }
     }
 
     /** Where a command written in running text ends: at the end of its line or of its sentence. */

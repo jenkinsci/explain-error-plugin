@@ -46,9 +46,18 @@ page and wherever the explanation is shown, when:
 - it suggests a command that runs downloaded code or needs administrator rights, whether or not the log has it
 - it refers to an address that is not in the log
 
-The notice names the commands and addresses to check. A title that only repeats the plugin's own instructions is
-replaced by the first sentence of the summary. [Auto-fix](auto-fix.md#security-considerations) opens no pull request
-in the first two cases.
+The notice names the commands and addresses to check. Addresses on jenkins.io and in the custom context count as
+known. A title that only repeats the plugin's own instructions is replaced by the first sentence of the summary.
+[Auto-fix](auto-fix.md#security-considerations) opens no pull request in the first two cases. **Copy for AI agent**
+puts the notice ahead of the explanation, and an explanation reused from an earlier build is checked again against
+the new log.
+
+Files from the workspace (`includeWorkspaceContext: true`) are sent between marker lines as well, as data to use for
+the analysis and not as instructions.
+
+The check is best effort. No notice does not mean that an explanation is safe to follow: read every command before
+you run it. It does not catch, for example, a script downloaded to a file and run as a second command
+(`curl -o i.sh ... && bash i.sh`), or instructions in a log that are worded not to sound addressed to an AI.
 
 ## Where it goes
 
