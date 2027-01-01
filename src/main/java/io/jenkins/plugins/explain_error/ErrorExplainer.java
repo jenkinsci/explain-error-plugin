@@ -42,6 +42,10 @@ public class ErrorExplainer {
     /** What the Explain Error button gets back when explanation is turned off for the job. */
     static final String TURNED_OFF = "AI error explanation is turned off for this job.";
 
+    /** Said in the console when the explanation carries a notice to check it before acting on it. */
+    static final String REVIEW_NOTICE = "The explanation suggests commands or addresses, or comes from a log"
+            + " addressed to an AI assistant: check it before acting on it.";
+
     public ErrorExplainer() {
         this(UsageRecorders.get());
     }
@@ -237,7 +241,9 @@ public class ErrorExplainer {
                 JenkinsLogAnalysis analysis = provider.analyzeError(errorLogs, listener, effectiveLanguage,
                         effectiveCustomContext, run != null ? run.getParent() : null, null, effectiveTemperature);
                 this.lastAnalysis = analysis;
-                String explanation = analysis.toText(ExplanationLabels.forLanguage(effectiveLanguage));
+                ExplanationReview review = ExplanationReview.of(analysis, errorLogs);
+                ExplanationLabels labels = ExplanationLabels.forLanguage(effectiveLanguage);
+                String explanation = review.toText(labels) + analysis.toText(labels);
                 LOGGER.fine(jobInfo + " AI error explanation succeeded.");
                 logToConsole(listener, "AI request completed successfully.");
 
@@ -252,11 +258,15 @@ public class ErrorExplainer {
                 ErrorExplanationAction action = new ErrorExplanationAction(explanation, urlString, errorLogs,
                         provider.getProviderName(), provider.getModel(), inputLogLineCount);
                 action.setStructuredData(analysis);
+                action.setReview(review);
                 action.setLanguage(effectiveLanguage);
                 action.setFailureFingerprint(fingerprint);
                 action.setRedactedCount(redactedCount);
                 run.addOrReplaceAction(action);
                 logToConsole(listener, buildSavedExplanationMessage(run, action));
+                if (!review.isEmpty()) {
+                    logToConsole(listener, REVIEW_NOTICE);
+                }
                 recordUsage(entryPoint, UsageEvent.Result.SUCCESS, provider, startTimeNanos, inputLogLineCount,
                         collectDownstreamLogs);
 
@@ -419,12 +429,15 @@ public class ErrorExplainer {
             JenkinsLogAnalysis analysis = provider.analyzeError(text, new LogTaskListener(LOGGER, Level.FINE),
                     effectiveLanguage, effectiveCustomContext, run.getParent(), null, effectiveTemperature);
             this.lastAnalysis = analysis;
-            String explanation = analysis.toText(ExplanationLabels.forLanguage(effectiveLanguage));
+            ExplanationReview review = ExplanationReview.of(analysis, text);
+            ExplanationLabels labels = ExplanationLabels.forLanguage(effectiveLanguage);
+            String explanation = review.toText(labels) + analysis.toText(labels);
             LOGGER.fine(jobInfo + " AI error explanation succeeded.");
             LOGGER.fine("Explanation length: " + explanation.length());
             ErrorExplanationAction action = new ErrorExplanationAction(explanation, url, text,
                     provider.getProviderName(), provider.getModel(), inputLogLineCount);
             action.setStructuredData(analysis);
+            action.setReview(review);
             action.setLanguage(effectiveLanguage);
             action.setRedactedCount(redactedCount);
             run.addOrReplaceAction(action);

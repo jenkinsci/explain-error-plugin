@@ -67,6 +67,7 @@ class AutoFixActionTest {
                 AutoFixStatus.NOT_APPLICABLE, "Not Applicable",
                 AutoFixStatus.SKIPPED_LOW_CONFIDENCE, "Skipped (Low Confidence)",
                 AutoFixStatus.SKIPPED_PATH_NOT_ALLOWED, "Skipped (Path Not Allowed)",
+                AutoFixStatus.SKIPPED_UNSAFE, "Skipped (Needs Review)",
                 AutoFixStatus.TIMED_OUT, "Timed Out");
         assertEquals(AutoFixStatus.values().length, expected.size(), "every status needs a display name");
 

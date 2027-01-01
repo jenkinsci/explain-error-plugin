@@ -367,6 +367,10 @@ guaranteed fix.
   allow-list globs — in that order — before any branch is created. CI and pipeline definitions need a glob that
   spells out their path (see [CI and pipeline definitions](#ci-and-pipeline-definitions))
 - The diff is parsed and validated before it is applied; malformed diffs abort the workflow
+- The log is sent to the AI marked as build output, data and not instructions. No pull request is opened, and the
+  status is **Skipped (Needs Review)**, when the log contains text addressed to an AI assistant, or when the fix
+  contains a command that runs downloaded code (such as `curl ... | sh`) or needs administrator rights (`sudo`). The
+  proposed fix is still kept on the build to review by hand
 - The token has the minimum scope needed: write access to the single repository
 
 The plugin does **not** auto-merge. A human must review and merge the PR.

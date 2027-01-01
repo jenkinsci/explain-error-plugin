@@ -4,7 +4,7 @@
   console page. Everything the model wrote is escaped: the *Html getters escape before adding
   <code> elements, and the rest goes through Jelly's own escaping.
 -->
-<j:jelly xmlns:j="jelly:core">
+<j:jelly xmlns:j="jelly:core" xmlns:st="jelly:stapler">
     <j:if test="${it.reusedFromBuild > 0}">
         <!-- Taken over from an earlier build that failed the same way: the reader should know how old it is -->
         <j:set var="reusedUrl" value="${it.reusedFromBuildUrl}"/>
@@ -17,6 +17,7 @@
             </j:choose>
         </div>
     </j:if>
+    <st:include page="review.jelly"/>
     <j:choose>
         <j:when test="${it.structured}">
             <j:set var="labels" value="${it.labels}"/>

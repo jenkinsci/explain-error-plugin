@@ -47,6 +47,8 @@ public class ErrorExplanationAction implements RunAction2 {
     private int reusedFromBuild;
     /** How many secrets were masked in what was sent; 0 also for explanations of older plugin versions. */
     private int redactedCount;
+    /** What to check before acting on the explanation; null for none, and for older plugin versions. */
+    private ExplanationReview review;
 
     public ErrorExplanationAction(String explanation, String urlString, String originalErrorLogs, String providerName) {
         this(explanation, urlString, originalErrorLogs, providerName, null,
@@ -137,6 +139,36 @@ public class ErrorExplanationAction implements RunAction2 {
 
     void setRedactedCount(int redactedCount) {
         this.redactedCount = Math.max(0, redactedCount);
+    }
+
+    void setReview(@CheckForNull ExplanationReview review) {
+        this.review = review == null || review.isEmpty() ? null : review;
+    }
+
+    /** What to check before acting on this explanation, or {@code null} when nothing was found. */
+    @CheckForNull
+    public ExplanationReview getReview() {
+        return review;
+    }
+
+    /** Whether the build log contains text addressed to an AI assistant, which the explanation may follow. */
+    @Exported(visibility = 1)
+    public boolean isLogAddressesAi() {
+        return review != null && review.isLogAddressesAi();
+    }
+
+    /** Commands in the explanation that run downloaded code or need administrator rights. */
+    @Exported(visibility = 1)
+    @NonNull
+    public List<String> getRiskyCommands() {
+        return review != null ? review.getRiskyCommands() : List.of();
+    }
+
+    /** Addresses in the explanation that are not in the build log. */
+    @Exported(visibility = 1)
+    @NonNull
+    public List<String> getUnknownAddresses() {
+        return review != null ? review.getUnknownAddresses() : List.of();
     }
 
     void setLanguage(@CheckForNull String language) {
@@ -310,6 +342,12 @@ public class ErrorExplanationAction implements RunAction2 {
         reused.title = title;
         reused.language = language;
         reused.failureFingerprint = failureFingerprint;
+        // Checked against the new build's log, which also gives the notice to an explanation saved before the check
+        reused.setReview(errorSummary != null
+                ? ExplanationReview.of(
+                        new JenkinsLogAnalysis(errorSummary, resolutionSteps, bestPractices, errorSignature, title),
+                        errorLogs)
+                : review);
         reused.reusedFromBuild = reusedFromBuild > 0 ? reusedFromBuild : sourceBuildNumber;
         return reused;
     }

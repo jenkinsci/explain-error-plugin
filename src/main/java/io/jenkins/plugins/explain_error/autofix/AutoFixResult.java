@@ -62,6 +62,14 @@ public class AutoFixResult {
                 "Skipped: file path is not allowed for automatic modification: " + filePath);
     }
 
+    public static AutoFixResult skippedUnsafe(String reason) {
+        return new AutoFixResult(
+                AutoFixStatus.SKIPPED_UNSAFE,
+                null,
+                null,
+                "Skipped: " + reason + ". Review the proposed fix before applying it by hand.");
+    }
+
     public static AutoFixResult timedOut() {
         return new AutoFixResult(
                 AutoFixStatus.TIMED_OUT, null, null, "Timed out while attempting to apply automatic fix.");

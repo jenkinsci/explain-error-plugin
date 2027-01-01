@@ -256,6 +256,7 @@ public class AutoFixAction implements RunAction2 {
             case NOT_APPLICABLE -> "Not Applicable";
             case SKIPPED_LOW_CONFIDENCE -> "Skipped (Low Confidence)";
             case SKIPPED_PATH_NOT_ALLOWED -> "Skipped (Path Not Allowed)";
+            case SKIPPED_UNSAFE -> "Skipped (Needs Review)";
             case TIMED_OUT -> "Timed Out";
         };
     }
