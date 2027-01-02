@@ -45,6 +45,7 @@ import java.util.regex.Pattern;
 import java.util.concurrent.ExecutionException;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.TimeoutException;
+import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.concurrent.atomic.AtomicReference;
 import java.util.logging.Level;
 import java.util.logging.Logger;
@@ -65,6 +66,8 @@ public class AutoFixOrchestrator {
      * Dedicated thread pool for auto-fix operations. Uses daemon threads so the pool
      * does not prevent JVM shutdown; avoids polluting the ForkJoinPool.commonPool().
      */
+    static final String STOPPED = "[AutoFix] Stopped: the build is no longer waiting for the fix.";
+
     private static final ExecutorService EXECUTOR = Executors.newCachedThreadPool(r -> {
         Thread t = new Thread(r, "jenkins-autofix");
         t.setDaemon(true);
@@ -194,15 +197,17 @@ public class AutoFixOrchestrator {
             String prTemplate,
             AtomicReference<FixSuggestion> suggestionRef) {
 
-        // We keep track of the branch name so we can clean up on timeout/failure.
-        final String[] createdBranchRef = {null};
+        // The branch to clean up on timeout; whoever takes it out deletes it, so it is deleted once.
+        AtomicReference<String> createdBranchRef = new AtomicReference<>();
+        // Set when nobody waits for the result any more: the work must not go on to change the repository
+        AtomicBoolean abandoned = new AtomicBoolean();
 
         CompletableFuture<AutoFixResult> future = CompletableFuture.supplyAsync(() -> {
             try {
                 return doAttemptAutoFix(
                         run, errorLogs, aiProvider, credentialsId, remoteUrl,
                         scmTypeOverride, githubEnterpriseUrl, gitlabUrl, bitbucketUrl,
-                        allowedPathGlobs, draftPr, listener, createdBranchRef, prTemplate, suggestionRef);
+                        allowedPathGlobs, draftPr, listener, createdBranchRef, prTemplate, suggestionRef, abandoned);
             } catch (Exception e) {
                 LOGGER.log(Level.WARNING, "Auto-fix failed with exception", e);
                 listener.getLogger().println("[AutoFix] Error: " + e.getMessage());
@@ -213,10 +218,11 @@ public class AutoFixOrchestrator {
         try {
             return future.get(timeoutSeconds, TimeUnit.SECONDS);
         } catch (TimeoutException e) {
-            future.cancel(true);
+            abandoned.set(true);
             listener.getLogger().println("[AutoFix] Timed out after " + timeoutSeconds + " seconds.");
             // Best-effort branch cleanup
-            if (createdBranchRef[0] != null) {
+            String createdBranch = createdBranchRef.getAndSet(null);
+            if (createdBranch != null) {
                 try {
                     String resolvedUrl = (remoteUrl != null && !remoteUrl.isBlank())
                             ? remoteUrl : extractRemoteUrl(run);
@@ -225,7 +231,7 @@ public class AutoFixOrchestrator {
                         ScmRepo repo = buildScmRepo(resolvedUrl, token,
                                 scmTypeOverride, githubEnterpriseUrl, gitlabUrl, bitbucketUrl);
                         ScmApiClient client = ScmClientFactory.create(repo);
-                        client.deleteBranch(createdBranchRef[0]);
+                        client.deleteBranch(createdBranch);
                     }
                 } catch (Exception ex) {
                     LOGGER.log(Level.WARNING, "Failed to clean up branch after timeout", ex);
@@ -233,6 +239,7 @@ public class AutoFixOrchestrator {
             }
             return AutoFixResult.timedOut();
         } catch (InterruptedException e) {
+            abandoned.set(true);
             Thread.currentThread().interrupt();
             return AutoFixResult.failed("Auto-fix interrupted.");
         } catch (ExecutionException e) {
@@ -259,9 +266,10 @@ public class AutoFixOrchestrator {
             List<String> allowedPathGlobs,
             boolean draftPr,
             TaskListener listener,
-            String[] createdBranchRef,
+            AtomicReference<String> createdBranchRef,
             String prTemplate,
-            AtomicReference<FixSuggestion> suggestionRef) throws Exception {
+            AtomicReference<FixSuggestion> suggestionRef,
+            AtomicBoolean abandoned) throws Exception {
 
         listener.getLogger().println("[AutoFix] Requesting fix suggestion from AI provider...");
 
@@ -276,6 +284,9 @@ public class AutoFixOrchestrator {
         LOGGER.fine("Raw AI response: " + rawJson);
         FixSuggestion suggestion = parseFixSuggestion(rawJson);
         suggestionRef.set(suggestion);
+        if (abandoned.get()) {
+            return stopped(null, createdBranchRef, listener);
+        }
 
         listener.getLogger().println("[AutoFix] AI suggestion: fixable=" + suggestion.fixable()
                 + ", confidence=" + suggestion.confidence()
@@ -364,7 +375,10 @@ public class AutoFixOrchestrator {
         if (!branchName.equals(requestedBranch)) {
             listener.getLogger().println("[AutoFix] Branch already exists, created: " + branchName);
         }
-        createdBranchRef[0] = branchName;
+        createdBranchRef.set(branchName);
+        if (abandoned.get()) {
+            return stopped(client, createdBranchRef, listener);
+        }
 
         // Step 9 — Apply diffs, collect new file contents
         Map<String, String> fileContents = new LinkedHashMap<>();
@@ -397,6 +411,10 @@ public class AutoFixOrchestrator {
             }
         }
 
+        if (abandoned.get()) {
+            return stopped(client, createdBranchRef, listener);
+        }
+
         // Commit all changes atomically
         String commitMessage = commitMessage(run, suggestion.title());
         try {
@@ -405,6 +423,10 @@ public class AutoFixOrchestrator {
             String msg = "Failed to commit files: " + e.getMessage();
             rollbackBranch(client, branchName, listener);
             return AutoFixResult.failed(msg);
+        }
+
+        if (abandoned.get()) {
+            return stopped(client, createdBranchRef, listener);
         }
 
         // Step 10 — Create PR
@@ -949,6 +971,17 @@ public class AutoFixOrchestrator {
     /**
      * Attempts to delete the given branch for rollback purposes. Logs but does not throw on failure.
      */
+    /** Ends the work after a timeout or an abort, removing the branch unless the timeout already did. */
+    private AutoFixResult stopped(@CheckForNull ScmApiClient client, AtomicReference<String> createdBranchRef,
+                                  TaskListener listener) {
+        String branchName = createdBranchRef.getAndSet(null);
+        if (client != null && branchName != null) {
+            rollbackBranch(client, branchName, listener);
+        }
+        listener.getLogger().println(STOPPED);
+        return AutoFixResult.timedOut();
+    }
+
     private void rollbackBranch(ScmApiClient client, String branchName, TaskListener listener) {
         try {
             listener.getLogger().println("[AutoFix] Rolling back branch: " + branchName);
