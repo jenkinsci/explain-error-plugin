@@ -3,10 +3,10 @@
  *
  * The card, and everything it does once the button is clicked, is the console page's: see
  * explain-error-footer.js. This file only decides when the button is there and where the card
- * goes. Both follow the stage or step selected in the graph.
+ * goes. Both follow the stage selected in the graph.
  *
  * Graph View offers no extension point for this, so the selection is read from its page: the
- * selected-node URL parameter and the tree item it marks active. If that markup changes, the
+ * tree item it marks active, or the selected-node URL parameter. If that markup changes, the
  * button does not show; nothing else on the page depends on it.
  */
 (function () {
@@ -54,15 +54,14 @@
       .catch(error => console.warn('Explain Error: could not check the build status', error));
   }
 
-  // Graph View puts the selection in the URL once something has been clicked. Until then it picks
-  // a stage itself, the failed one if there is one, and only marks it in the tree.
+  // The stage shown is the one the tree marks. The URL names it too, until a step is clicked and
+  // takes its place there, so the URL is only read where the tree is not shown.
   function currentNode() {
-    const fromUrl = new URLSearchParams(window.location.search).get('selected-node');
-    if (fromUrl) {
-      return fromUrl;
-    }
     const active = document.querySelector('a.pgv-tree-item--active[href*="selected-node="]');
-    return active ? new URL(active.href).searchParams.get('selected-node') : null;
+    if (active) {
+      return new URL(active.href).searchParams.get('selected-node');
+    }
+    return new URLSearchParams(window.location.search).get('selected-node');
   }
 
   function followSelection() {
