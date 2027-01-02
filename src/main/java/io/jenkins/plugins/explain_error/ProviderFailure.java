@@ -11,13 +11,16 @@ import java.net.ConnectException;
 import java.net.SocketTimeoutException;
 import java.net.UnknownHostException;
 import java.net.http.HttpTimeoutException;
+import org.kohsuke.accmod.Restricted;
+import org.kohsuke.accmod.restrictions.NoExternalUse;
 
 /**
  * Says in plain words why a request to an AI provider failed, for the cases the exception
  * identifies. What providers send back is often a raw response body; that stays available
  * as the detail, and this is the line a reader sees first.
  */
-final class ProviderFailure {
+@Restricted(NoExternalUse.class)
+public final class ProviderFailure {
 
     private static final int MAX_CAUSE_DEPTH = 10;
 
@@ -28,7 +31,7 @@ final class ProviderFailure {
      * @return a sentence describing the failure, or {@code null} when the exception does not tell
      */
     @CheckForNull
-    static String describe(@CheckForNull Throwable failure) {
+    public static String describe(@CheckForNull Throwable failure) {
         Throwable current = failure;
         for (int depth = 0; current != null && depth < MAX_CAUSE_DEPTH; depth++) {
             String reason = describeOne(current);
@@ -43,13 +46,15 @@ final class ProviderFailure {
     @CheckForNull
     private static String describeOne(Throwable failure) {
         if (failure instanceof AuthenticationException) {
-            return "The AI provider rejected the credentials. Check the API key in the plugin configuration.";
+            return "The AI provider rejected the credentials. Check the API key in the plugin configuration, "
+                    + "and what the key is allowed to use.";
         }
         if (failure instanceof RateLimitException) {
             return "The AI provider is limiting requests, or its quota is used up. Try again later.";
         }
         if (failure instanceof ModelNotFoundException) {
-            return "The AI provider does not know the configured model. Check the model name.";
+            // LangChain4j reports every HTTP 404 this way, also one caused by a wrong URL.
+            return "The AI provider answered \"not found\". Check the model name and the provider URL.";
         }
         if (failure instanceof TimeoutException || failure instanceof HttpTimeoutException
                 || failure instanceof SocketTimeoutException) {

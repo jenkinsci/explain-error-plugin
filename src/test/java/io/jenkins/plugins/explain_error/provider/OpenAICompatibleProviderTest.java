@@ -1,6 +1,7 @@
 package io.jenkins.plugins.explain_error.provider;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
@@ -281,6 +282,32 @@ class OpenAICompatibleProviderTest {
                 "http://127.0.0.1:" + server.getAddress().getPort(), "gateway-model", "BOGUS");
         assertEquals(FormValidation.Kind.OK, unknownType.kind, unknownType.getMessage());
         assertEquals("/chat/completions", requestPath.get(), "an unknown API type falls back to Chat Completions");
+    }
+
+    @Test
+    void failedTestConfigurationStartsWithWhatToCheck(JenkinsRule jenkins) throws Exception {
+        AtomicReference<Integer> status = new AtomicReference<>(404);
+        server.createContext("/", exchange -> sendResponse(exchange, status.get(), "{\"error\":\"gateway says no\"}"));
+        OpenAICompatibleProvider.DescriptorImpl descriptor =
+                Jenkins.get().getDescriptorByType(OpenAICompatibleProvider.DescriptorImpl.class);
+        String url = "http://127.0.0.1:" + server.getAddress().getPort();
+
+        String chat = descriptor.doTestConfiguration(null, Secret.fromString("key"), url + "/", "gateway-model",
+                "CHAT_COMPLETIONS").renderHtml();
+        String responses = descriptor.doTestConfiguration(null, Secret.fromString("key"), url, "gateway-model",
+                "RESPONSES").renderHtml();
+        status.set(401);
+        String unauthorized = descriptor.doTestConfiguration(null, Secret.fromString("wrong"), url, "gateway-model",
+                "CHAT_COMPLETIONS").renderHtml();
+
+        assertTrue(chat.contains("Check the model name and the provider URL. The request went to "
+                + url + "/chat/completions."), chat);
+        assertTrue(chat.contains("change API Type"), chat);
+        assertTrue(chat.contains("gateway says no"), "the provider's own words stay: " + chat);
+        assertTrue(responses.contains("The request went to " + url + "/responses."), responses);
+        assertFalse(responses.contains("change API Type"), responses);
+        assertTrue(unauthorized.contains("failed:</b> The AI provider rejected the credentials."), unauthorized);
+        assertFalse(unauthorized.contains("The request went to"), unauthorized);
     }
 
     @Test

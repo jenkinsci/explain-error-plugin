@@ -170,7 +170,8 @@ class ExplainCardStatesTest {
             JSONObject response = post(client, build, "explainConsoleError");
 
             assertEquals("error", response.getString("status"));
-            assertEquals("The AI provider rejected the credentials. Check the API key in the plugin configuration.",
+            assertEquals("The AI provider rejected the credentials. Check the API key in the plugin configuration, "
+                    + "and what the key is allowed to use.",
                     response.getString("reason"));
             assertEquals("API request failed: " + REJECTED_KEY, response.getString("message"));
         }
@@ -252,7 +253,8 @@ class ExplainCardStatesTest {
             page.<HtmlButton>querySelector(".explain-error-btn").click();
             client.waitForBackgroundJavaScript(10_000);
 
-            assertEquals("The AI provider rejected the credentials. Check the API key in the plugin configuration.",
+            assertEquals("The AI provider rejected the credentials. Check the API key in the plugin configuration, "
+                    + "and what the key is allowed to use.",
                     page.getElementById("explain-error-failure-headline").getTextContent());
             assertFalse(hidden(page.getElementById("explain-error-failure-details")));
             assertEquals("API request failed: " + REJECTED_KEY,
