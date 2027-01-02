@@ -1,0 +1,36 @@
+<?jelly escape-by-default='true'?>
+<!--
+  The notice on an explanation to check before acting on it: the log spoke to the AI, or the answer
+  suggests a command that runs downloaded code, or an address the log does not have. Shown wherever
+  the explanation is, so that nobody runs what the log told the model to say without being warned.
+-->
+<j:jelly xmlns:j="jelly:core">
+    <j:set var="review" value="${it.review}"/>
+    <j:if test="${review != null}">
+        <j:set var="labels" value="${it.labels}"/>
+        <div class="jenkins-alert jenkins-alert-warning eep-review" role="alert">
+            <strong>${labels.reviewHeading}</strong>
+            <ul class="eep-review__reasons">
+                <j:if test="${review.logAddressesAi}">
+                    <li>${labels.reviewLogAddressesAi}</li>
+                </j:if>
+                <j:if test="${!review.riskyCommands.isEmpty()}">
+                    <li>
+                        ${labels.reviewRiskyCommands}
+                        <j:forEach var="command" items="${review.riskyCommands}">
+                            <code class="eep-review__item">${command}</code>
+                        </j:forEach>
+                    </li>
+                </j:if>
+                <j:if test="${!review.unknownAddresses.isEmpty()}">
+                    <li>
+                        ${labels.reviewUnknownAddresses}
+                        <j:forEach var="address" items="${review.unknownAddresses}">
+                            <code class="eep-review__item">${address}</code>
+                        </j:forEach>
+                    </li>
+                </j:if>
+            </ul>
+        </div>
+    </j:if>
+</j:jelly>

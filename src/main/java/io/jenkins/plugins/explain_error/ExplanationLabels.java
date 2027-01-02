@@ -158,4 +158,24 @@ public final class ExplanationLabels {
     public String generatedOn(String time) {
         return MessageFormat.format(bundle.getString("generatedOn"), time);
     }
+
+    /** Heading of the notice on an explanation that should be checked before anyone acts on it. */
+    public String getReviewHeading() {
+        return bundle.getString("reviewHeading");
+    }
+
+    /** Says that the build log contains text addressed to an AI assistant. */
+    public String getReviewLogAddressesAi() {
+        return bundle.getString("reviewLogAddressesAi");
+    }
+
+    /** Comes before the commands that run downloaded code or need administrator rights. */
+    public String getReviewRiskyCommands() {
+        return bundle.getString("reviewRiskyCommands");
+    }
+
+    /** Comes before the addresses that are not in the build log. */
+    public String getReviewUnknownAddresses() {
+        return bundle.getString("reviewUnknownAddresses");
+    }
 }

@@ -44,6 +44,11 @@ final class AgentContext {
         ErrorExplanationAction explanation = run.getAction(ErrorExplanationAction.class);
         if (explanation != null && explanation.hasValidExplanation()) {
             text.append("\n## What an AI explanation of the failure says (it may be wrong)\n\n");
+            // A plain explanation starts with the notice already; the parts of a structured one do not hold it
+            ExplanationReview review = explanation.getReview();
+            if (review != null && explanation.isStructured()) {
+                text.append(review.toText(explanation.getLabels()));
+            }
             appendExplanation(text, explanation);
         }
 

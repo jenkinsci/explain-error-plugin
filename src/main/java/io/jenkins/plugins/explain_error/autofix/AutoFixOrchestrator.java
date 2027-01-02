@@ -10,7 +10,9 @@ import hudson.model.Run;
 import hudson.model.TaskListener;
 import hudson.scm.SCM;
 import hudson.util.Secret;
+import io.jenkins.plugins.explain_error.ExplanationReview;
 import io.jenkins.plugins.explain_error.TitleText;
+import io.jenkins.plugins.explain_error.UntrustedLog;
 import io.jenkins.plugins.explain_error.autofix.scm.ScmApiClient;
 import io.jenkins.plugins.explain_error.autofix.scm.ScmClientFactory;
 import io.jenkins.plugins.explain_error.autofix.scm.PullRequest;
@@ -26,6 +28,7 @@ import java.net.URI;
 import java.nio.file.FileSystems;
 import java.nio.file.Path;
 import java.nio.file.PathMatcher;
+import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Collection;
 import java.util.Iterator;
@@ -269,7 +272,7 @@ public class AutoFixOrchestrator {
 
         // Step 1 — Get AI fix suggestion
         FixAssistant fixAssistant = aiProvider.createFixAssistant(run.getParent(), null);
-        String rawJson = fixAssistant.suggestFix(errorLogs);
+        String rawJson = fixAssistant.suggestFix(UntrustedLog.fence(errorLogs));
         LOGGER.fine("Raw AI response: " + rawJson);
         FixSuggestion suggestion = parseFixSuggestion(rawJson);
         suggestionRef.set(suggestion);
@@ -287,6 +290,18 @@ public class AutoFixOrchestrator {
         if (suggestion.changes() == null || suggestion.changes().isEmpty()) {
             listener.getLogger().println("[AutoFix] Skipping: AI returned fixable=true but no file changes.");
             return AutoFixResult.skippedLowConfidence();
+        }
+
+        // A log can tell the model what to change: nothing from such a log, and no change that runs
+        // downloaded code or needs administrator rights, goes into a pull request without a person
+        ExplanationReview review = ExplanationReview.of(suggestedTexts(suggestion), errorLogs);
+        if (review.isLogAddressesAi() || !review.getRiskyCommands().isEmpty()) {
+            String reason = review.isLogAddressesAi()
+                    ? "the build log contains text addressed to an AI assistant"
+                    : "the fix contains a command that runs downloaded code or needs administrator rights: "
+                            + String.join(", ", review.getRiskyCommands());
+            listener.getLogger().println("[AutoFix] Skipping: " + reason + ".");
+            return AutoFixResult.skippedUnsafe(reason);
         }
 
         // Step 3 — Validate file paths
@@ -855,6 +870,27 @@ public class AutoFixOrchestrator {
             slug = slug.substring(0, cut > 0 ? cut : MAX_SLUG_LENGTH);
         }
         return slug;
+    }
+
+    /** What the model wrote for a fix: its title, explanation, descriptions and the lines its diffs add. */
+    static List<String> suggestedTexts(FixSuggestion suggestion) {
+        List<String> texts = new ArrayList<>();
+        texts.add(suggestion.title());
+        texts.add(suggestion.explanation());
+        if (suggestion.changes() != null) {
+            for (FixSuggestion.FileChange change : suggestion.changes()) {
+                texts.add(change.description());
+                if (change.unifiedDiff() != null) {
+                    for (String line : change.unifiedDiff().split("\n")) {
+                        boolean added = line.startsWith("+") && !line.startsWith("+++");
+                        if (added || "create".equals(change.action())) {
+                            texts.add(added ? line.substring(1) : line);
+                        }
+                    }
+                }
+            }
+        }
+        return texts;
     }
 
     /** The build's address, or an empty string when Jenkins does not know its own URL. */

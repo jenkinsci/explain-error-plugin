@@ -5,6 +5,7 @@ import edu.umd.cs.findbugs.annotations.NonNull;
 import hudson.Extension;
 import hudson.util.Secret;
 import io.jenkins.plugins.explain_error.JenkinsLogAnalysis;
+import io.jenkins.plugins.explain_error.UntrustedLog;
 
 import org.jenkinsci.Symbol;
 import org.kohsuke.stapler.DataBoundConstructor;
@@ -19,6 +20,7 @@ public class FakeAIProvider extends OpenAIProvider {
     
     // Captured parameters from last analyzeLogs call
     private String lastErrorLogs;
+    private String lastPromptLogs;
     private String lastLanguage;
     private String lastCustomContext;
     private Double lastTemperature;
@@ -39,7 +41,9 @@ public class FakeAIProvider extends OpenAIProvider {
                     throw new RuntimeException("Request failed.");
                 }
                 // Capture parameters for test verification
-                lastErrorLogs = errorLogs;
+                // The log as the build wrote it; the prompt gets it between the lines that mark it as data
+                lastPromptLogs = errorLogs;
+                lastErrorLogs = UntrustedLog.unfence(errorLogs);
                 lastLanguage = language;
                 lastCustomContext = customContext;
                 lastTemperature = temperature;
@@ -82,6 +86,11 @@ public class FakeAIProvider extends OpenAIProvider {
         return lastErrorLogs;
     }
     
+    /** The log as it was put in the prompt, with the lines around it. */
+    public String getLastPromptLogs() {
+        return lastPromptLogs;
+    }
+
     public String getLastLanguage() {
         return lastLanguage;
     }

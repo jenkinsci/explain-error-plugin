@@ -6,5 +6,7 @@ public enum AutoFixStatus {
     NOT_APPLICABLE,
     SKIPPED_LOW_CONFIDENCE,
     SKIPPED_PATH_NOT_ALLOWED,
+    /** The log spoke to the AI, or the fix runs downloaded code or needs administrator rights. */
+    SKIPPED_UNSAFE,
     TIMED_OUT
 }

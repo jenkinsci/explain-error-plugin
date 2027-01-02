@@ -35,7 +35,8 @@
   white-space: pre-line;
 }
 
-.eep-explanation code {
+.eep-explanation code,
+.eep-review code {
   padding: 0.1em 0.35em;
   border-radius: 0.3em;
   background: var(--button-background, rgba(128, 128, 128, 0.15));
@@ -133,4 +134,18 @@
   align-items: center;
   justify-content: space-between;
   gap: 0.5rem;
+}
+
+/* An explanation to check before acting on it: the log spoke to the AI, or it suggests something risky. */
+.eep-review {
+  margin: 0 0 1rem;
+}
+
+.eep-review__reasons {
+  margin: 0.25rem 0 0;
+  padding-left: 1.25rem;
+}
+
+.eep-review__item {
+  margin-right: 0.35em;
 }
