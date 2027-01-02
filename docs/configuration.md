@@ -38,16 +38,18 @@ With **Mask secrets before sending** on, these are replaced with `[REDACTED]`:
 | What | Example | Sent as |
 |---|---|---|
 | AWS access key IDs | `AKIA…` | `[REDACTED]` |
-| GitHub, GitLab, Slack, Google, Stripe, OpenAI, Anthropic and npm tokens | `ghp_…`, `github_pat_…`, `glpat-…`, `xoxb-…`, `AIza…`, `sk_live_…`, `sk-proj-…`, `sk-ant-…`, `npm_…` | `[REDACTED]` |
+| GitHub, GitLab, Slack, Google, Stripe, OpenAI, Anthropic, npm, SonarQube, Vault, PyPI and Docker Hub tokens | `ghp_…`, `github_pat_…`, `glpat-…`, `xoxb-…`, `AIza…`, `sk_live_…`, `sk-proj-…`, `sk-ant-…`, `npm_…`, `squ_…`, `hvs.…`, `pypi-…`, `dckr_pat_…` | `[REDACTED]` |
+| Slack incoming webhooks | `https://hooks.slack.com/services/T…/B…/…` | `https://hooks.slack.com/services/[REDACTED]` |
 | JSON Web Tokens | `eyJ….eyJ….…` | `[REDACTED]` |
 | Private keys, PEM and PGP, from their first line to their last, whatever comes before each line (a timestamp, a BuildKit step) and also inside a JSON string. A key whose first or last line is not in the lines sent is masked as far as its base64 lines go, when nothing comes before them; a key header printed on its own, as a secret scanner does, is masked alone | `-----BEGIN … PRIVATE KEY-----` to `-----END … PRIVATE KEY-----` | `[REDACTED]` |
 | The credentials of an `Authorization` header or a bearer token | `Authorization: Bearer abc123…` | `Authorization: Bearer [REDACTED]` |
 | The password of a URL, or of `curl -u` (not `docker run -u 1000:1000`) | `https://deploy:s3cret@git.example.com`, `curl -u admin:s3cret` | `https://deploy:[REDACTED]@git.example.com` |
-| A value given to a key whose last word is `password`, `passwd`, `passphrase`, `secret` or `token`, or `key` after `api`, `access`, `private`, `secret`, `account`, `client` and the like; a key in capitals may run the words together (`PGPASSWORD`). As `KEY=value`, `key: value`, JSON, XML or a command-line option | `DB_PASSWORD=hunter2`, `"clientSecret": "…"`, `<password>…</password>`, `--token=…`, `-Dgpg.passphrase=…`, `AccountKey=…` | `DB_PASSWORD=[REDACTED]` |
+| A value given to a key whose last word is `password`, `passwd`, `passphrase`, `secret` or `token`, or `key` after `api`, `access`, `private`, `secret`, `account`, `client` and the like, or `pass`, `pwd` or `psw` after another word; a key in capitals may run the words together (`PGPASSWORD`). As `KEY=value`, `key: value`, JSON, XML or a command-line option | `DB_PASSWORD=hunter2`, `DB_PASS=…`, `MYSQL_PWD=…`, `"clientSecret": "…"`, `<password>…</password>`, `--token=…`, `-Dgpg.passphrase=…`, `-storepass …`, `AccountKey=…` | `DB_PASSWORD=[REDACTED]` |
+| The `-p` of a command that logs in: `docker login` and the like, `helm registry login`, `az login`, `sshpass`, `twine upload` and the MySQL clients (not `ssh -p 22` or `mkdir -p`) | `docker login -u ci -p s3cret`, `mysql -uroot -ps3cret` | `docker login -u ci -p [REDACTED]` |
 
 The key stays, so the model still sees what the value was for. The key's last word has to be one of those, so
-`TokenService.java:42`, `password_reset.py`, `io.jsonwebtoken:jjwt`, `token-service:` and `"max_tokens": 4096` are
-left alone. In a sentence, a key of one word followed by a colon and a single word is not taken for a value:
+`TokenService.java:42`, `password_reset.py`, `io.jsonwebtoken:jjwt`, `token-service:`, `"max_tokens": 4096` and
+`PWD=/home/jenkins` are left alone. In a sentence, a key of one word followed by a colon and a single word is not taken for a value:
 `Invalid token: expired` says what went wrong, where `password: changeme` on a line of YAML is masked. A reference
 such as `${PASSWORD}`, a value that says there is none (`null`, `undefined`, `none`) and a value Jenkins already
 masked (`****`) are left as they are too. The rules only find secrets by

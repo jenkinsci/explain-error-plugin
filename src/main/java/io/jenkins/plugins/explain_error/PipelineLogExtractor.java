@@ -661,6 +661,8 @@ public class PipelineLogExtractor {
             if ((logAction == null || !hasLogContent(logAction)) && errorAction != null) {
                 FlowNode immediateParent = findImmediateParentWithLog(origin);
                 if (immediateParent != null && !seenOriginIds.contains(immediateParent.getId())) {
+                    // The nodes after it carry the same error: they must not bring this origin back
+                    seenOriginIds.add(origin.getId());
                     origin = immediateParent;
                     logAction = immediateParent.getAction(LogAction.class);
                 }

@@ -30,6 +30,10 @@ class LogRedactorTest {
     static final String JWT = "eyJ" + "hbGciOiJIUzI1NiJ9.eyJ" + "zdWIiOiIxMjM0NTY3ODkwIn0.dozjgNryP4J3jVmNHl0w5N";
     static final String OPENAI_KEY = "sk-" + "proj-" + "Ab3dEf6hIj9kLm2nOp5qRs8tUv1w";
     static final String ANTHROPIC_KEY = "sk-" + "ant-api03-" + "Ab3dEf6hIj9kLm2nOp5qRs8tUv1w";
+    static final String SONAR_TOKEN = "squ" + "_" + "0123456789abcdef0123456789abcdef01234567";
+    static final String VAULT_TOKEN = "hvs" + "." + "CAESIJ1a2B3c4D5e6F7g8H9i0JkLmNoPqRsTuV";
+    static final String PYPI_TOKEN = "pypi" + "-AgEIcHlwaS5vcmc" + "CJDEyMzQ1Njc4OTAxMjM0NTY3ODkw";
+    static final String DOCKER_TOKEN = "dckr" + "_pat_" + "a1B2c3D4e5F6g7H8i9J0k1L2m3N";
 
     private static final String KEY_BODY = "MIIEowIBAAKCAQEA7yn3bRHQ5FHMQ\nTW9yZSBiYXNlNjQgdGV4dCBoZXJl\nAB12";
 
@@ -43,11 +47,57 @@ class LogRedactorTest {
 
     @ParameterizedTest
     @ValueSource(strings = {AWS_KEY_ID, GITHUB_TOKEN, GITLAB_TOKEN, SLACK_TOKEN, GOOGLE_KEY, JWT, OPENAI_KEY,
-        ANTHROPIC_KEY})
+        ANTHROPIC_KEY, SONAR_TOKEN, VAULT_TOKEN, PYPI_TOKEN, DOCKER_TOKEN})
     void tokensOfAKnownShapeAreMasked(String token) {
         String masked = redact("+ echo " + token + " done");
 
         assertEquals("+ echo " + MASK + " done", masked);
+    }
+
+    @Test
+    void aSlackWebhookKeepsItsHost() {
+        String url = "https://hooks.slack.com/services/";
+
+        assertEquals("+ curl -d @msg.json " + url + MASK,
+                redact("+ curl -d @msg.json " + url + "T00000000/B00000000/" + "a1B2c3D4e5F6g7H8i9J0k1L2"));
+    }
+
+    @Test
+    void aShortNameForAPasswordCountsAfterAnotherWord() {
+        String log = String.join("\n",
+                "DB_PASS=hunter2hunter2",
+                "smtp_pass: hunter2hunter2",
+                "MYSQL_PWD=hunter2hunter2",
+                "NEXUS_PSW=hunter2hunter2",
+                "ansible-playbook site.yml -e ansible_become_pass=hunter2hunter2");
+
+        assertEquals(String.join("\n",
+                "DB_PASS=" + MASK,
+                "smtp_pass: " + MASK,
+                "MYSQL_PWD=" + MASK,
+                "NEXUS_PSW=" + MASK,
+                "ansible-playbook site.yml -e ansible_become_pass=" + MASK), redact(log));
+    }
+
+    @Test
+    void thePasswordOptionOfACommandThatLogsInIsMasked() {
+        String log = String.join("\n",
+                "+ docker login -u ci -p hunter2hunter2 registry.example.com",
+                "+ helm registry login -u ci -p 'hunter2 hunter2' registry.example.com",
+                "+ sshpass -p hunter2hunter2 ssh -p 2222 deploy@host",
+                "+ az login --service-principal -u 1a2b3c -p hunter2~hunter2 --tenant acme",
+                "+ mysql -uroot -phunter2hunter2 -h db -e 'select 1'",
+                "+ jarsigner -storepass hunter2hunter2 -keypass hunter2hunter2 app.jar ci",
+                "+ keytool -importkeystore -srcstorepass hunter2hunter2 -deststorepass hunter2hunter2");
+
+        assertEquals(String.join("\n",
+                "+ docker login -u ci -p " + MASK + " registry.example.com",
+                "+ helm registry login -u ci -p '" + MASK + "' registry.example.com",
+                "+ sshpass -p " + MASK + " ssh -p 2222 deploy@host",
+                "+ az login --service-principal -u 1a2b3c -p " + MASK + " --tenant acme",
+                "+ mysql -uroot -p" + MASK + " -h db -e 'select 1'",
+                "+ jarsigner -storepass " + MASK + " -keypass " + MASK + " app.jar ci",
+                "+ keytool -importkeystore -srcstorepass " + MASK + " -deststorepass " + MASK), redact(log));
     }
 
     @Test
@@ -264,7 +314,20 @@ class LogRedactorTest {
         "\"prompt_tokens\": 1520, \"completion_tokens\": 3001, \"total_tokens\": 4521",
         "remaining tokens: 12000",
         "MAX_TOKENS=4096",
-        "image: ghcr.io/external-secrets/external-secrets:v0.9.11"})
+        "image: ghcr.io/external-secrets/external-secrets:v0.9.11",
+        "OLDPWD=/home/jenkins/workspace",
+        "pass: 1280, fail: 3",
+        "bypass=enabled",
+        "ssh -p 2222 deploy@host",
+        "docker run -p 8080:8080 app",
+        "docker login -u ci -p $DOCKER_PASSWORD registry.example.com",
+        "docker login -u ci -p **** registry.example.com",
+        "sshpass -p $SSH_PASSWORD ssh -p 2222 deploy@host",
+        "docker login registry.example.com && mkdir -p build/output",
+        "docker login registry.example.com\nmkdir -p build/output",
+        "mysql -u root -p -h db.example.com",
+        "mysql -P 3306 -h db.example.com",
+        "mysqldump --protocol=tcp app"})
     void whatIsNotASecretIsLeftAsItIs(String line) {
         LogRedactor redactor = LogRedactor.builtIn();
 
@@ -275,7 +338,7 @@ class LogRedactorTest {
     @ParameterizedTest
     @ValueSource(strings = {"DB_PASSWORD", "clientSecret", "apiKey", "API_KEY", "AccountKey", "SharedAccessKey",
         "AWS_SECRET_ACCESS_KEY", "SECRET_KEY_BASE", "_authToken", "gpg.passphrase", "DBPassword", "ns:password",
-        "PGPASSWORD", "KEYSTOREPASSWORD", "NPMTOKEN"})
+        "PGPASSWORD", "KEYSTOREPASSWORD", "NPMTOKEN", "DB_PASS", "ansible_become_pass", "MYSQL_PWD", "NEXUS_PSW"})
     void keysNamedLikeASecret(String key) {
         assertTrue(LogRedactor.isSecretKey(key), key);
     }
@@ -283,7 +346,7 @@ class LogRedactorTest {
     @ParameterizedTest
     @ValueSource(strings = {"TokenService.java", "password_reset", "jsonwebtoken", "DB_PASSWORD_FILE",
         "token_type", "secretName", "secretsmanager", "tokenizers", "credentialsId", "PWD", "key", "monkey",
-        "max_tokens", "MAX_TOKENS", "external-secrets", "tiktoken"})
+        "max_tokens", "MAX_TOKENS", "external-secrets", "tiktoken", "pass", "OLDPWD", "bypass"})
     void keysThatAreNot(String key) {
         assertFalse(LogRedactor.isSecretKey(key), key);
     }
