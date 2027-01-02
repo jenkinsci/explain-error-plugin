@@ -7,6 +7,8 @@ import hudson.model.Run;
 import java.util.ArrayList;
 import java.util.List;
 import jenkins.model.RunAction2;
+import org.kohsuke.accmod.Restricted;
+import org.kohsuke.accmod.restrictions.NoExternalUse;
 import org.kohsuke.stapler.Stapler;
 import org.kohsuke.stapler.StaplerRequest2;
 import org.kohsuke.stapler.export.Exported;
@@ -367,6 +369,16 @@ public class ErrorExplanationAction implements RunAction2 {
      * @return the run this action is attached to
      */
     public Run<?, ?> getRun() {
+        return run;
+    }
+
+    /**
+     * The build of this explanation, for the bar and the tabs of the build ({@code l:run-subpage}) that frame the
+     * page of the explanation.
+     * @return the run this action is attached to
+     */
+    @Restricted(NoExternalUse.class)
+    public Run<?, ?> getObject() {
         return run;
     }
 

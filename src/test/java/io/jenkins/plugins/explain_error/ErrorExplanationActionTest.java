@@ -312,6 +312,17 @@ class ErrorExplanationActionTest {
     }
 
     @Test
+    void pageHasTheSidePanelOfTheBuild(JenkinsRule jenkins) throws Exception {
+        FreeStyleBuild build = buildWith(jenkins, structuredAction());
+
+        HtmlPage page = jenkins.createWebClient().getPage(build, "error-explanation");
+
+        assertNotNull(page.querySelector("#side-panel a[href$='" + build.getUrl() + "console']"),
+                "the side panel should link to the console of the build");
+        assertNull(page.querySelector(".app-build-bar"));
+    }
+
+    @Test
     void pageFallsBackToPlainTextForExplanationsWithoutFields(JenkinsRule jenkins) throws Exception {
         FreeStyleBuild build = buildWith(jenkins, action);
 

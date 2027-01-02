@@ -1,0 +1,10 @@
+<?jelly escape-by-default='true'?>
+<!--
+  While the failure is being explained: the page reloads when the explanation is in, and it takes this one's place.
+-->
+<j:jelly xmlns:j="jelly:core" xmlns:l="/lib/layout">
+    <div id="explain-error-pending" data-status-url="${it.statusUrl}">
+        <l:spinner/>
+    </div>
+    <script src="${rootURL}/plugin/explain-error/js/explain-error-pending.js" type="text/javascript"/>
+</j:jelly>

@@ -37,7 +37,7 @@ through a long console to find the one line that matters.
 
 ## Getting started
 
-Requirements: Jenkins 2.528.3 or newer, and for explanations an AI provider you can reach from the controller.
+Requirements: Jenkins 2.596 or newer, and for explanations an AI provider you can reach from the controller.
 [Copy for AI agent](#with-a-coding-agent) works as soon as the plugin is installed, with no provider and no key.
 
 1. Install **Explain Error** from **Manage Jenkins → Plugins → Available plugins**. Without internet access, download
@@ -146,7 +146,7 @@ reuses that explanation. A job can opt out, or opt in while the global toggle is
 ## Where explanations appear
 
 The build page shows the title and the summary, with a link to the whole explanation; the full page is under **AI Error
-Explanation** in the build's sidebar.
+Explanation** in the build's sidebar. On the new build page of Jenkins, the explanation is in the **Annotations** card.
 
 ![The explanation on the build page](docs/images/build-page.png)
 

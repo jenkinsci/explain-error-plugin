@@ -27,7 +27,7 @@ proposed is kept on the build's **"AI Auto-Fix"** page, so the fix can still be 
 
 | Requirement | Details |
 |-------------|---------|
-| Jenkins | 2.528.3 or higher |
+| Jenkins | 2.596 or higher |
 | Java | 17+ |
 | AI provider | Any [supported provider](providers.md), configured globally or for the job's folder |
 | SCM | GitHub.com, GitHub Enterprise, GitLab.com, GitLab self-managed, Bitbucket Cloud, or Bitbucket Server / Data Center |
