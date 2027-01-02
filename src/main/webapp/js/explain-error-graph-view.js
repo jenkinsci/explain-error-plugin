@@ -143,7 +143,11 @@
   // Without the pane the card goes to the end of the page content.
   function placeCard() {
     const pane = document.getElementById('stage-view-pane');
-    const header = pane && pane.querySelector('.pgv-stage-details');
+    // Graph View 1112 put the header in a row of its own: the card goes after what the pane holds
+    let header = pane && pane.querySelector('.pgv-stage-details');
+    while (header && header.parentElement !== pane) {
+      header = header.parentElement;
+    }
     if (header) {
       if (header.nextElementSibling !== container) {
         header.after(container);
